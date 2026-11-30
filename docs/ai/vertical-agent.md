@@ -1,66 +1,103 @@
-# 系统级内置 Agent 与 ACP 派单
+# Agent 总览与模型接入
 
-Clado 不止是一个被外部 AI 调用的被动 MCP 画布——它还内置了面向**研发设计 / 架构走查 / 测试用例 / 变更验收**的系统级垂直 Agent（`clado.agent`），并支持通过 **ACP（Agent Client Protocol）** 把开发任务一键派发给外部 Coding Agent。
+Clado 从最初「面向外部 AI 的可视化上下文底座」演进为完整的**空间化研发 Agent 平台（界面名：灵感 `clado.agent`）**。它不仅让画布成为人类的主观察面，也自带完整的 **4 段式缓存上下文引擎、平级分身协作群、读写分离规划、受控命令行执行与全开放调优面板**。
 
-## 端到端研发协作闭环
+---
+
+## 一、核心架构全景
 
 ```mermaid
-flowchart LR
-  subgraph IN["Clado 独立垂直 Agent（画布内完成）"]
-    S1["1. 读本地存量代码\n（只读代码探针）"]
-    S2["2. 需求 / 架构 / 调用链\n（卡片视图拍板）"]
-    S3["3. 测试用例树\n（脑图视图评审）"]
-    S5["5. Diff 验收与系统归档\n（Git Diff ⇄ 画布契约）"]
+flowchart TB
+  subgraph UI["画布空间交互层（30% 晶透毛玻璃）"]
+    BAR["常驻极简输入条 + 30s 呼吸分身胶囊群"]
+    SINGLE["单人视角详情抽屉（点击分身按需展开）"]
+    CFG["全开放配置与缓存透视面板"]
   end
 
-  subgraph OUT["外部执行器插件（ACP Executor Plugins）"]
-    S4["4. 一键派发代码开发\n（ZCode / Claude Code / Codex）\n· 面板实时流式看进度 · 免切窗口"]
+  subgraph HARNESS["Clado 原生 Agent Harness（src/agent/）"]
+    CTX["4 段式前缀缓存上下文组装器\n冰封头 -> 全局目录图 -> 只追加历史 -> 尾部画布增量"]
+    LOOP["控制循环：Plan/Act 读写分离 · 运行中插话纠偏 · Checkpoint 回退"]
+    PEERS["平级分身团队信箱（spawn_peer / message_peer · 默认留存 24h）"]
+    GATE["三级安全权限门禁（只读免审 / 写入轻气泡确认 / 高危拦截）"]
   end
 
-  S1 --> S2 --> S3 -->|"打包规格 .md + 测试用例\n通过 ACP 派单"| S4
-  S4 -->|"开发完成 · 回传结果"| S5
-  S5 -->|"更新画布与归档"| S1
+  subgraph BUS["Layer 1 统一插件与工具总线"]
+    DOCS["内置文档与画布工具\nclado.docs / clado.canvas"]
+    PROBE["只读代码探针与受控 Shell\nprobe_* / run_command"]
+    EXT["外部插件与多实例对象\n便签 / 自定义组件 / ACP 执行器"]
+  end
+
+  UI --> HARNESS --> BUS
 ```
 
-## 原生双协议流式引擎
+---
 
-点击画布右下角 **「灵感」** 即可打开对话面板（移动端自动转为全宽 Bottom Sheet），内置引擎支持：
+## 二、双协议原生流式引擎接入
 
-- **OpenAI 兼容 & Anthropic 原生双协议真 Token 流式输出**：支持自定义 `baseUrl`、`apiKey`、`model`，自动启用 Anthropic Prompt Caching 与可折叠的「思考过程」实时渲染。
-- **4 种工作模式 + 3 套内置人设**：
-  - `架构设计`（研发架构师）：先用只读探针查本地代码，再按模板画调用链与数据契约；
-  - `测试用例`（QA 测试专家）：优先结合 `test-cases` 模板生成脑图测试用例树；
-  - `Diff 验收`（验收审计官）：读取本地真实 `git diff` 逐项比对设计契约与遗漏点；
-  - `派发开发`（ACP 执行器）：把拍板的画布规格与测试用例直接派发给外部 Coding Agent 执行。
-- **持久化多会话与上下文压缩**：对话自动保存在 `.clado/sessions/`，支持在面板顶部「历史」抽屉中随时切换、删除或恢复挂起的待确认会话。
+灵感内置双协议流式适配器，无需额外部署中间网关即可直连主流大模型：
 
-## 本地只读代码探针（拒绝编造）
+| 协议类型 | 适用厂商与接口 | 原生特性支持 |
+| --- | --- | --- |
+| **`anthropic`（Messages API）** | Anthropic Claude 官方及兼容网关（`/v1/messages`） | 原生支持 **最多 4 断点滚动 Prompt Caching（`cache_control`）**、`thinking_delta` 推理流与 `tool_use` 增量流式解析 |
+| **`openai`（Chat Completions）** | OpenAI、DeepSeek、Kimi、Qwen、Ollama 等兼容接口（`/v1/chat/completions`） | 原生支持**自动块前缀缓存（Prefix KV Cache）**、`reasoning_content` 思考流与并行 `tool_calls` 聚合 |
 
-内置 Agent 配备 4 个严格只读的本地仓库探针（自动尊重 `.gitignore` 并拒绝越界访问）：
-
-| 探针工具 | 作用 |
-| --- | --- |
-| `probe_tree` | 扫描项目目录树与分层结构（Controller / Service / Repository / Test） |
-| `probe_search` | 基于正则检索真实类名、方法名、符号与调用点 |
-| `probe_read` | 按行号区间精准读取源码片段，与画布代码卡片保持一致 |
-| `probe_git_diff` | 读取真实 `git status` 与 `git diff`，支撑老需求影响面分析与开发后验收 |
-
-## 配置文件说明
-
-在 `~/.clado/inspiration.json` 中可配置原生 LLM 与外部 ACP 执行器：
+### 全局配置文件（`~/.clado/inspiration.json`）
 
 ```json
 {
   "engine": "builtin",
   "provider": "anthropic",
+  "baseUrl": "https://api.anthropic.com/v1",
   "model": "claude-sonnet-4-20250514",
-  "apiKey": "sk-...",
+  "apiKey": "sk-ant-...",
+  "context": {
+    "canvasInjection": "smart",
+    "reanchorDriftRatio": 0.4,
+    "workspaceMap": true,
+    "persistentMemory": true,
+    "timeInjection": "date-only",
+    "compactionThreshold": 0.75,
+    "keepRecentTurns": 6
+  },
+  "peers": {
+    "retentionHours": 24,
+    "maxConcurrentPeers": 5,
+    "maxPeerHopsWithoutHuman": 8
+  },
+  "permissions": {
+    "shellPolicy": "tiered"
+  },
   "executors": [
     { "id": "zcode", "name": "ZCode", "command": "zcode", "args": ["--acp"] }
   ]
 }
 ```
 
-::: tip 两种运行模式
-既可以在配置原生 LLM 凭据后启用内置双协议流式引擎，也可以在未填写 API Key 时直接以本地 ACP 执行器模式运行（默认预设 ZCode）。关于面板外观与交互细节，请参阅 [`clado.agent` 插件详解](/plugins/agent)。
-:::
+> [!TIP] 开箱即用默认策略 + 面板随时调优
+> 上述所有上下文开关、压缩提示词、人设模板与分身留存参数均提供经过验证的默认值，并可在画布内的 **[配置与调试面板](/ai/configuration-panel)** 中直接可视化修改与实时预览缓存命中率。
+
+---
+
+## 三、工作区状态目录结构（`.clado/`）
+
+为了保持项目根目录纯净且天然适配 Git 协作，Agent 产生的所有状态与记忆统一收纳在子工作区 `.clado/` 目录下：
+
+| 路径 | 是否建议提交 Git | 用途说明 |
+| --- | :---: | --- |
+| **`.clado/memory.md`** | ✅ 推荐 | 工作区持久记忆与架构约定（同时自动兼容只读加载根目录 `AGENTS.md` / `CLAUDE.md`） |
+| **`.clado/rules/*.md`** | ✅ 推荐 | 模块化项目规范与领域约束，自动进入第 1 段冰封静态缓存头 |
+| **`.clado/templates/`** | ✅ 推荐 | 工作区专属画布与测试用例模板 |
+| **`.clado/objects/`** | 按需 | 多实例画布插件对象数据（如便签实例 `#note-1`） |
+| **`.clado/sessions/`** | ❌ 忽略 | 单人及各平级分身的持久化对话记录、挂起态与 `24h` 待命状态 |
+| **`.clado/checkpoints/`** | ❌ 忽略 | 每轮文件/画布写入前的轻量回退快照锚点 |
+
+---
+
+## 四、章节导览
+
+1. **[工作模式、读写分离与运行纠偏](/ai/modes-and-workflow)**：`Plan / Act` 硬隔离、随时插话纠偏（Steering）与一键检查点回退；
+2. **[记忆体系、画布感知与缓存分段](/ai/memory-and-context)**：4 段式防破缓存架构、多文件轻量地图与「首轮基线 + 尾部增量」实时画布注入；
+3. **[平级分身团队与子代理](/ai/peer-agents)**：`30 秒` 活跃缩放呼吸群、收起只露名字、点开单人视角、`1 天` 默认留存与同伴实时信箱；
+4. **[工具总线、命令行与安全权限](/ai/tools-and-permissions)**：统一插件工具调用、受控终端命令与三级轻气泡审批；
+5. **[配置与调试面板指南](/ai/configuration-panel)**：人设、压缩提示词、时间/画布开关自定义与缓存透视镜；
+6. **[实时现场感与人机拍板](/ai/live-collaboration)** & **[外部接入：MCP 协议与 ACP](/ai/mcp-protocol)**。

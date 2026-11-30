@@ -59,6 +59,6 @@ flowchart LR
 | `src/workspace/` | 多子工作区存储引擎：递归扫描、按工作区隔离的并发写锁、原子写盘、跨文档引用重写与多实例对象存储 |
 | `src/html/` | 画布编译与浏览器运行时：三大视图、Tag 左侧边槽与连线、画布内双指缩放、两级长按上下文菜单宿主、统一选区渲染与 Lens |
 | `src/server/` | HTTP 预览服务、SSE 实时推送、Streamable HTTP MCP 适配器、插件沙箱宿主、统一工具路由与多源插件市场引擎 |
-| `src/agent/` | 独立垂直 Agent 运行时：OpenAI / Anthropic 双协议流式、本地只读代码探针、`ask_user` / `canvas_focus`、多会话持久化与 ACP 派单 |
+| `src/agent/` | 空间化研发 Agent 内核：OpenAI / Anthropic 双协议流式、4 段式防破缓存上下文与画布基线+增量注入、平级分身非阻塞实时信箱（默认 24h 留存）、`Plan/Act` 读写硬隔离、运行中插话纠偏、检查点回退与三级命令审批门禁 |
 | `plugins/` | 四大官方内置 30% 晶透毛玻璃插件包（`brand` / `view-controls` / `directory` / `agent`） |
 | `templates/` & `skills/` | 7 套官方研发/测试模板与单文件 AI `SKILL.md` |
