@@ -1,13 +1,13 @@
-# Peer Agent Teams & Unified Session Pool
+# Peer Agent Teams & Unified Session Strip
 
-Clado unifies **new sessions, older sessions, and peer agents** into a single real-time session pool — dynamically sorted by activity recency, free of separate "history" vs "clone" silos, and supporting 1-click archive or deletion anywhere.
+Clado unifies **new sessions, older sessions, and peer agents** into a single left-aligned horizontal session strip — dynamically sorted by activity recency with FLIP spring motion and uniform **30% crystal frosted glass**.
 
-## Single-Row Draggable Session Strip & Right-Aligned Manage
+## Bottom-Bar Tint Pills & Long-Press Session Menu
 
-- **Dynamic Activity Order**: Active sessions (`< 30s`) rank first and expand to show `Name + 1-line live status`; idle older sessions (`> 30s`) follow in descending recency order and shrink to show **only their name**. Waking any session immediately moves it to position #1.
-- **Left-Aligned Single Row + Right-Aligned `Manage`**: Sessions stay in a single left-aligned horizontal row (draggable via touch or mouse) while `Manage (N)` stays pinned on the right. `＋ New Session` lives cleanly inside the `Manage` drawer alongside all active, older, and archived sessions.
-- **Archive, Restore & Delete**: Sessions can be archived, restored, or deleted from the single-session header, via long-press / right-click on a pill, or inside `Manage` (`24h` default auto-archive).
+- **Uniform 30% Crystal Glass & Muted Bottom Bar**: Every pill (active or idle) shares the exact 30% crystal glass material of the input bar, omitting leading dots to save space. At rest, each pill shows a calm, low-saturation bottom color bar; **when clicked, the bottom bar smoothly expands upward into a higher-saturation full-frame glass tint**.
+- **Activity Sorting**: Active sessions (`< 30s`) rank first showing `Name · live status`; idle sessions (`> 30s`) glide rightward and collapse status text to show **only their name** (pulling out on hover).
+- **Long-Press / Right-Click Session Menu**: No separate outer `Manage` button clutters the strip — long-pressing or right-clicking any session pill opens **`＋ New Session`**, **`Archive Session`**, **`Restore Archived`**, and **`Delete Session`**.
 
-## Non-Blocking Peer Mailbox & Guards
+## Restrained Peer Call Indicator
 
-- **`spawn_peer` & `message_peer`**: Peers send `handoff` or `notify` messages mid-task without blocking; `notify` forbids ack loops and an **8-hop cap** prevents autonomous ping-pong.
+- When Caller A messages Callee B (`message_peer`), **Callee B's bottom bar softly illuminates in Caller A's single solid color for a few seconds** as it glides to position #1 (no rainbow or flying particles), backed by `notify` no-ack rules and an **8-hop loop guard**.
