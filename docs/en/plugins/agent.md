@@ -1,67 +1,35 @@
 # `clado.agent` · Inspiration Agent
 
-`clado.agent` is the **native vertical AI engineering workbench** pinned to the bottom-right corner of the canvas. Deeply aware of your active document, selected cards, and semantic Tags, it orchestrates architecture design, test case authoring, Diff auditing, and ACP coding dispatch inside one workspace.
+`clado.agent` is Clado's **native vertical AI engineering workbench**. Built around an Agent-First workflow, it uses an **Always-On Ambient Bar + Progressive Disclosure** interaction so your canvas stays unobstructed while live plugin/tool calls remain transparent at a glance.
 
 <div class="plugin-meta">
   <div class="plugin-meta-item"><span>Plugin ID</span><code>clado.agent</code></div>
-  <div class="plugin-meta-item"><span>Mount Slot</span><strong>bottom-right</strong></div>
+  <div class="plugin-meta-item"><span>Default Form</span><strong>Always-On Ambient Bottom Bar</strong></div>
   <div class="plugin-meta-item"><span>Protection</span><strong>Built-in Protected (clado.*)</strong></div>
-  <div class="plugin-meta-item"><span>Mobile Layout</span><strong>86dvh Bottom Sheet</strong></div>
+  <div class="plugin-meta-item"><span>Minimized Form</span><strong>Floating Frosted-Glass Orb</strong></div>
 </div>
 
-<img src="/images/plugin-agent.png" alt="clado.agent Inspiration workbench with bottom-center feathered AI aura" class="plugin-shot" />
+<img src="/images/plugin-agent.png" alt="clado.agent 30% crystal frosted glass panel with bespoke readable Persona dropdown" class="plugin-shot" />
 
 ---
 
-## Position & Appearance
+## 1. Three-State Progressive Disclosure
 
-- **Desktop Slot**: Pinned to `bottom-right`.
-- **Collapsed State**: A compact frosted pill with a spark-bulb icon that stays unobtrusive during reading.
-- **Expanded State**: Opens upward into a floating frosted workbench (`#clado-agent-panel`) with header controls, workflow chips, persona selector, streaming transcript, and adaptive composer.
-- **Active AI Processing Aura**: Strictly while the Agent is streaming, reasoning, or mutating the canvas, a **≥ 80% wide, soft-feathered luminous glow** breathes softly along the bottom center edge of the panel—disappearing completely when idle.
-- **Mobile Layout**: Automatically expands into an `86dvh` Bottom Sheet respecting virtual keyboard insets and safe-area margins.
+1. **Always-On Ambient Bar (Default)**: A slim 30% crystal-glass composer stays pinned at the bottom with a live **Plugin/Tool Call Chip** directly above it (e.g., `✓ acme.sticky · read #note-1 ↗`). Clicking any chip smoothly pans the camera to that target card or plugin instance.
+2. **Progressive Reveal Expanded View**: Workflow tabs (`Design | QA | Diff Audit | Dispatch`), Persona selector, Follow-AI toggle, session history, and the full transcript stay tucked away during reading—fading in smoothly on hover/focus (desktop) or tap/swipe-up (mobile).
+3. **Minimized Orb**: Collapses into a refined frosted-glass orb with an ambient status dot for pure full-screen reading or presentations.
+4. **Active AI Bottom Aura**: Strictly while AI is streaming or mutating objects, a ≥80% wide feathered luminous glow breathes along the bottom edge.
 
 ---
 
-## Key Features
+## 2. Bespoke Frosted-Glass Persona & Executor Picker
 
-### 1. Header Controls
+Replaces native OS `<select>` popups with Clado's custom dropdown featuring role color dots, capability summaries, blue active checkmarks, and a high-legibility frosted backdrop (`84%` light / `88%` dark + `blur(24px)`).
 
-- **Provider Badge**: Displays the active protocol and model beneath the header title.
-- **Follow (`跟随`)**: Smoothly pans and focuses the canvas camera onto whichever card AI is reading or editing in real time.
-- **History (`历史`)**: Browse and resume persisted sessions stored as plain text under `.clado/sessions/`.
-- **New Chat (`新对话`)**: Start a clean vertical session on the active canvas.
+---
 
-### 2. Four Engineering Workflows
+## 3. Unified Tool-Call Timeline & `ask_user`
 
-| Workflow | Purpose | Output |
-| --- | --- | --- |
-| **Architecture Design** | Map call chains, boundaries, and implementation plans | Cards view `.md` spec with semantic Tags and links |
-| **Test Cases** | Derive edge cases, concurrency checks, and test matrices | Mindmap-ready test case hierarchy |
-| **Diff Audit** | Verify real Git diffs against the approved design spec | Annotated audit cards highlighting additions, changes, and risks |
-| **ACP Dispatch** | Package approved design cards and hand off implementation to a local ACP coding executor | Live progress and code changes in your repo |
-
-### 3. Personas & ACP Executor Selection
-
-Switch between **Software Architect**, **QA Specialist**, and **Audit Reviewer** personas independently of workflow mode. In **ACP Dispatch** mode, an **Executor** dropdown appears so you can choose any registered local ACP coding executor (such as ZCode or custom ACP plugins).
-
-### 4. Dual-Protocol Streaming & `ask_user` Decisions
-
-Supports true token streaming over both OpenAI and Anthropic protocols (with Prompt Caching and collapsible thinking blocks). Whenever a design decision requires human judgment, the Agent calls `ask_user` and pauses with an interactive decision card directly in the chat stream.
+Every action invoked by Inspiration—whether built-in (`clado.docs`, `clado.canvas`) or external (Sticky Notes, Tunnel, Issue Trackers)—routes through the same unified tool bus and appears as an interactive chip in the timeline.
 
 <img src="/images/agent-ask-user.png" alt="Inspiration Agent paused with an interactive ask_user decision card" class="plugin-shot-wide" />
-
----
-
-## Configuring `clado.agent`
-
-1. Open [`clado.brand`](/en/plugins/brand) → **Plugin Manager**.
-2. Click **Settings** on **Inspiration (`clado.agent`)**.
-3. Choose your protocol (OpenAI / Anthropic), enter `baseUrl`, `apiKey`, and `model`, and save.
-
----
-
-## Next Steps
-
-- Deep dive into the Agent protocol & ACP dispatch: [Built-in Agent & ACP Dispatch →](/en/ai/vertical-agent)
-- Learn real-time presence & canvas glow behavior: [Live Presence & Human Decisions →](/en/ai/live-collaboration)
