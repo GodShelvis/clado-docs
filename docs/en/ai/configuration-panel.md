@@ -1,11 +1,16 @@
 # Configuration & Tuning Panel
 
-Clado ships sensible defaults while exposing every prompt, memory switch, and compaction parameter inside the built-in **Agent Configuration & Tuning Panel**:
+To keep configuration calm and scannable, Clado uses a **clean 3-group single-line settings list with drill-down subpage editors** instead of cramming sliders and multi-line textareas onto the home screen:
 
-- **Memory & Context Switches**:
-  - `Canvas Real-Time Memory`: `Smart Baseline+Delta (default)` / `Outline Only` / `Full Every Turn` / `Off` + re-anchor drift slider (`40%`);
-  - `Time Injection`: `Off` / `Date Only YYYY-MM-DD (default, cache-safe)` / `Exact Time at Tail (cache-safe)` / `Exact Time in System Header (debug warning)`;
-  - `Workspace Map` toggle & inline `.clado/memory.md` editor.
-- **Persona & System Prompts**: Edit built-in or custom persona prompts, peer initial context templates, and base rules with 1-click **Restore Defaults**.
-- **Compaction & Team Parameters**: Editable **Compaction Prompt**, window trigger threshold (`75%`), kept recent turns (`6`), manual compaction preview button, peer retention TTL (`24h` default), and max peer hops (`8`).
-- **Live 4-Segment Cache Inspector**: Real-time breakdown of Segment 1–4 token counts and `cached_tokens` hit percentage.
+1. **Context & Memory**:
+   - `Canvas Real-Time Memory`: `Smart Delta (default)` / `Outline` / `Full` / `Off`
+   - `Time Injection`: `Off` / `Date Only (default)` / `Tail Exact Time` / `System Header`
+   - `Workspace Directory Index`: Toggle `On / Off`
+   - `Persistent Memory (memory.md)`: Opens dedicated subpage to toggle and edit `.clado/memory.md`
+2. **Personas & Session Lifecycle**:
+   - `Personas & Peer Initial Context`: Opens dedicated subpage to edit persona prompts & peer context templates (with **Restore Default**)
+   - `Context Compaction Prompt`: Opens dedicated subpage to adjust trigger threshold (`75%`), edit compaction prompt, and test compaction
+   - `Auto-Archive Idle Sessions`: `6h` / `24h (default)` / `Never`
+3. **Safety & Diagnostics**:
+   - `Shell Execution Policy`: `Read-Only Auto (default)` / `Always Ask` / `Auto-Allow`
+   - `Prefix Cache Hit Status`: Displays live hit rate (e.g. `99.4%`) and drills down into Segment 1–4 token counts.

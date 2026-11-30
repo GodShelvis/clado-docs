@@ -1,17 +1,13 @@
-# Peer Agent Teams & Subagents
+# Peer Agent Teams & Unified Session Pool
 
-Alongside ephemeral read-only explorer subagents, Clado introduces **Peer Agent Teams** — independent, equal-level teammates with their own persona, initial context, and session memory that message each other mid-task.
+Clado unifies **new sessions, older sessions, and peer agents** into a single real-time session pool — dynamically sorted by activity recency, free of separate "history" vs "clone" silos, and supporting 1-click archive or deletion anywhere.
 
-## `30s` Breathing Cluster & Single-Agent View
+## Real-Time Activity Sorting & Unified Session Strip
 
-To prevent noisy group-chat log spam, Clado keeps the default canvas HUD minimal:
+- **Dynamic Activity Order**: Active sessions (`< 30s` since last action) always rank first and expand to show `Name + 1-line live status`; idle older sessions (`> 30s`) follow in descending recency order and shrink to show **only their name** (pulling out on hover). Whenever an older session or peer is woken up, it immediately moves to position #1.
+- **New & Old Sessions Together**: `＋ New` and `Sessions (N)` sit directly alongside the live pills. Opening `Sessions (N)` displays new, active, idle, and archived sessions in a single sorted list.
+- **Archive, Restore & Delete**: Every session can be archived, restored, or permanently deleted from the single-session header, via long-press / right-click on its pill, or inside the unified session list (`24h` default auto-archive for idle sessions).
 
-- **Active (`< 30s` activity)**: Expands into a 30% frosted-glass live pill showing **only `Name + 1-line live status`** (e.g. `Architect · Editing PaymentGateway…`).
-- **Dormant (`> 30s` idle)**: Smoothly shrinks down to display **only the agent's name**; hovering/tapping pulls out a preview.
-- **Click for Single-Agent Detail**: Full reasoning, tool calls, peer messages, and checkpoints appear **only when you click a specific agent** to open its dedicated 1-on-1 view.
-- **`24h` Default Standby Retention**: Finished peers stay quietly on standby for **24 hours (1 day)** by default before auto-archiving.
+## Non-Blocking Peer Mailbox & Guards
 
-## Non-Blocking Peer Mailbox & Loop Guards
-
-- **`spawn_peer` & `message_peer`**: Agent A can send a `handoff` or `notify` message to Agent B mid-workflow, waking dormant Agent B immediately with a visual pulse or queueing into running Agent B's Segment 4 tail.
-- **Safety Guards**: `notify` messages forbid polite ack loops; an **8-hop cap** pauses autonomous peer ping-pong without human input; live card-territory hints prevent concurrent card overwrites.
+- **`spawn_peer` & `message_peer`**: Peers send `handoff` or `notify` messages mid-task without blocking; `notify` forbids ack loops and an **8-hop cap** prevents autonomous ping-pong.

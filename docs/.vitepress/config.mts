@@ -30,7 +30,7 @@ const zhSidebar = [
       { text: '1. Agent 总览与模型接入', link: '/ai/vertical-agent' },
       { text: '2. 工作模式、读写分离与运行纠偏', link: '/ai/modes-and-workflow' },
       { text: '3. 记忆体系、画布感知与缓存分段', link: '/ai/memory-and-context' },
-      { text: '4. 平级分身团队与子代理', link: '/ai/peer-agents' },
+      { text: '4. 平级分身与统一会话管理', link: '/ai/peer-agents' },
       { text: '5. 工具总线、命令行与安全权限', link: '/ai/tools-and-permissions' },
       { text: '6. 配置与调试面板指南', link: '/ai/configuration-panel' },
       { text: '7. 实时现场感与人机拍板', link: '/ai/live-collaboration' },
