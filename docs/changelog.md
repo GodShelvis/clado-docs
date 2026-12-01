@@ -1,5 +1,24 @@
 # 版本更新日志
 
+## 0.6.0-beta.1 · Pi 1.x SDK 内核重构、液态玻璃工作台、工作区大厅与设计交付流
+
+![Clado 工作区大厅](/images/vnext-lobby.png)
+
+![Clado 浅色液态玻璃画布与角色坞](/images/vnext-canvas-light.png)
+
+- **内嵌 Pi 1.x SDK（`@earendil-works/pi-coding-agent@1.7.0`）并彻底瘦身**：移除约 7,000 行旧自研 Agent Harness（自定义 Provider 协议栈、ACP 外部执行器、`probe.js`、自研 MCP/Skill/Command 与调试遥测），切换为 Pi 1.x 原生 `createAgentSession`、`ModelRuntime`、`DefaultResourceLoader`、`DefaultPackageManager` 与 JSONL 会话持久化；**零阻塞式权限弹窗**。
+- **工作区大厅与老代码分析引导态**：`clado start` 直接进入工作区大厅，自动识别本地仓库 Git 分支、主语言与源码文件数；进入空仓库提供 3 套分析模板（`老代码架构梳理` / `新需求拆解设计` / `测试与压测矩阵`）一键由主架构师生成架构画布。
+- **统一 5 页签设置中心**：直连 `~/.pi/agent/` 原生 `auth.json`、`models.json`、`settings.json`、`mcp.json`、`skills/`、`prompts/` 与项目 `AGENTS.md`；`lofi-studio-widget` 收纳为默认关闭的可选画布组件。
+- **纯正液态冰晶玻璃 UI（零 Emoji）与移动端原样等比缩放**：浅色雾白液态玻璃 + 暗色烟熏玻璃 + 棱镜按钮 + 香槟玻璃决策卡；全部浮层统一挂载在 `#clado-stage` 内部，窄屏按 `1280×820` 原样等比缩放居中，支持双指捏合缩放与拖拽，彻底消除挤叠。
+
+## 0.5.5-beta.9 · 外部 MCP Client、技能库 (`SKILL.md`)、斜杠命令与画布文件管理
+
+- 新增外部 MCP Client、三层 `SKILL.md` 发现、`/` 命令补全、画布行内重命名/删除与自定义人设。
+
+## 0.5.5-beta.8 · `clado start` 工作区中心、多供应商模型配置与右下角坞
+
+- 新增 `clado start` 一键启动、网页内本机目录选择器、多供应商模型管理与右下角对话坞。
+
 ## 0.5.5-beta.6 · 30% 灵动晶透毛玻璃 UI、自研人设下拉浮层与全新品牌徽标
 
 - **30% 灵动晶透毛玻璃体系（彻底去除灰块）**：全部四大内置插件统一升级为 30% 晶透毛玻璃与顶部镜面高光；未选中按钮、文档行和工作流 Tab 保持全透明，仅选中项浮起为通透亮白胶囊；移动端抽屉升级为悬浮圆角液态毛玻璃卡片。

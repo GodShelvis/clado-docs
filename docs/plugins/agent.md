@@ -1,37 +1,39 @@
-# `clado.agent` · 灵感 Agent 壳体插件
+# `clado.agent` · 液态玻璃多角色坞
 
-`clado.agent` 是 Clado 四大受保护内置 UI 插件之一，负责承载**灵感 Agent 与平级分身团队的 30% 晶透毛玻璃视觉外壳**。本页聚焦其作为 UI 插件的挂载形态与视觉规范；关于底层上下文、缓存分段、平级分身与调优面板的完整机制，请参阅 **[灵感 Agent 与 AI 协作专章](/ai/vertical-agent)**。
+`clado.agent` 是 Clado 右下角的**液态冰晶玻璃角色协作坞**，承载 Pi 1.x 多角色对话、交互式香槟玻璃决策卡、画布快照回退、设计→交付一键交接以及统一 5 页签设置中心。
 
 <div class="plugin-meta">
   <div class="plugin-meta-item"><span>插件 ID</span><code>clado.agent</code></div>
-  <div class="plugin-meta-item"><span>默认形态</span><strong>常驻极简输入条 + 30s 呼吸分身胶囊群</strong></div>
-  <div class="plugin-meta-item"><span>保护级别</span><strong>内置受保护（clado.*）</strong></div>
-  <div class="plugin-meta-item"><span>详情与配置</span><strong>点击分身展开单人视角 · 内置全开放配置抽屉</strong></div>
+  <div class="plugin-meta-item"><span>底层引擎</span><strong>Pi 1.x SDK（@earendil-works/pi-coding-agent）</strong></div>
+  <div class="plugin-meta-item"><span>视觉材质</span><strong>液态冰晶玻璃（浅色） / 暗夜烟熏玻璃（暗色） · 零 Emoji</strong></div>
+  <div class="plugin-meta-item"><span>位置</span><strong>画布右下角（移动端随 #clado-stage 原样等比缩放）</strong></div>
 </div>
 
-<img src="/images/plugin-agent.png" alt="clado.agent 30% 晶透毛玻璃壳体与高可读自研下拉层" class="plugin-shot" />
+![clado.agent 浅色液态玻璃角色坞](/images/vnext-canvas-light.png)
+
+![clado.agent 暗色烟熏玻璃角色坞](/images/vnext-canvas-dark.png)
 
 ---
 
-## 一、壳体四级视觉层次（默认极简，拒绝刷屏）
+## 一、三层极简结构
 
-1. **底部常驻极简输入条**：
-   采用标准 30% 通透毛玻璃悬浮条，支持直接向当前激活分身输入指令、运行中随时插话纠偏（Steering），以及一键切换 `Plan（只读）/ Act（读写）`。
-2. **上方「30 秒呼吸分身胶囊群」**：
-   - **活跃态（`< 30s` 内有动作）**：自动放大舒展，仅显示 **`分身名字 + 一行实时短状态`**（如 `架构师 · 正在编辑画布…`）；若触发需确认的写入命令，胶囊上方轻巧浮出毛玻璃审批小气泡；
-   - **静息态（`> 30s` 无动作）**：自动弹簧缩小，**仅展示分身名字**；鼠标移入时丝滑横向拉出预览；默认在工作区待命留存 `24 小时`。
-3. **单人视角详情抽屉（按需点击展开）**：
-   只有主动点击某个分身胶囊时，才向上展开该分身干净的单人对话面板（PC 端为圆角悬浮毛玻璃卡，移动端为留白圆角底部浮层），查看完整对话、折叠工具流、同伴消息与 `↺ 回退此轮` 按钮。
-4. **高可读二级下拉与配置抽屉**：
-   所有弹出的二级菜单（如人设切换）与 **[配置与调试面板](/ai/configuration-panel)** 均采用高可读磨砂底色（日间 `84%` / 夜间 `88%` + `blur(24px)`），彻底替代浏览器原生系统弹窗，确保多行提示词编辑与开关调节清晰锐利。
+1. **底部液态玻璃输入栏（Composer）**：
+   - 左侧微光图标一键展开/收起对话抽屉；
+   - 中间紧凑模型胶囊（如 `sonnet-4-5 ▾`）支持秒切已配置模型或直达设置中心；
+   - 输入框键入 `/` 自动弹出 Pi 原生 `prompts/` 斜杠命令补全；
+   - 右侧棱镜玻璃「发送 / 停止」按钮。
+2. **上方多角色胶囊条（Role Strip）**：
+   - 默认提供 `主架构师`、`开发落地`、`测试验证` 三个常驻角色，底部配有 `2px` 低饱和渐变细条区分阶段；
+   - 点击尾端 `+` 可随时基于内置或自定义角色模板派生新会话。
+3. **按需展开的液态玻璃抽屉（Drawer）**：
+   - 顶部显示当前角色名、阶段徽章、**`回退`**（1 键恢复本轮前画布快照）与 `收起`；
+   - 中部实时流式渲染用户棱镜气泡、紧凑 Pi 工具执行日志（`Pi · read · clado_nodes`）以及 **`ask_user` 香槟玻璃决策卡**；
+   - 底部提供 `流转至下一阶段` 快捷交接按钮（`交给开发落地` / `交给测试验证`）。
 
 ---
 
-## 二、深入阅读 Agent 能力专章
+## 二、关联专章
 
-- [1. Agent 总览与模型接入 →](/ai/vertical-agent)
-- [2. 工作模式、读写分离与运行纠偏 →](/ai/modes-and-workflow)
-- [3. 记忆体系、画布感知与缓存分段 →](/ai/memory-and-context)
-- [4. 平级分身团队与子代理 →](/ai/peer-agents)
-- [5. 工具总线、命令行与安全权限 →](/ai/tools-and-permissions)
-- [6. 配置与调试面板指南 →](/ai/configuration-panel)
+- [Pi 1.x 引擎总览与多角色协作 →](/ai/vertical-agent)
+- [统一 5 页签设置中心 →](/ai/configuration-panel)
+- [工具集与零弹窗执行策略 →](/ai/tools-and-permissions)

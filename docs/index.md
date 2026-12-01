@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "Clado"
   text: "纯文本即画布，为 AI 研发协作而生"
-  tagline: "一份标准 Markdown 同时呈现卡片调用链、脑图用例树与文章流。AI 通过 MCP 与内置垂直 Agent 实时操作画布，你作为观察者直观审查、点选与拍板。"
+  tagline: "一份标准 Markdown 同时呈现卡片调用链、脑图与文档流。内嵌 Pi 1.x SDK 引擎，从工作区大厅、老代码分析、液态玻璃空间画布到多角色设计交付闭环。"
   image:
     light: /images/hero-visual-light.svg
     dark: /images/hero-visual-dark.svg
@@ -14,48 +14,57 @@ hero:
       text: 快速开始 →
       link: /guide/getting-started
     - theme: alt
-      text: 了解 Clado 本体
-      link: /core/what-is-core
+      text: Pi 1.x 引擎与协作
+      link: /ai/vertical-agent
     - theme: alt
-      text: 探索内置插件
-      link: /plugins/overview
+      text: 统一设置中心
+      link: /ai/configuration-panel
 
 features:
-  - icon: 🗂️
-    title: 三视图同源渲染
-    details: 同一份标准 .md 文档无缝切换「卡片视图（调用链）」「脑图视图（测试用例树）」与「文档视图（长文顺读）」，零隐藏黑盒坐标。
-  - icon: 🏷️
-    title: 卡片 + 语义 Tag 二元连线
-    details: 6 色低饱和胶囊与极简 5.5px 纯色圆点锚点，支持正文、列表、表格、代码行左侧边槽与 Mermaid 节点精准连线，写 [文案](#tagId) 即连。
-  - icon: 🤖
-    title: Streamable HTTP MCP + 原生 Agent
-    details: 8 个高内聚核心 MCP 工具 + 动态插件能力桥；内置 OpenAI / Anthropic 双协议流式垂直 Agent，支持 ask_user 决策拍板与 ACP 一键派发开发。
-  - icon: ✨
-    title: 克制单色毛玻璃与实时现场感
-    details: 浅/深双色单色调画布与透明悬浮控件；SSE 实时推送 AI 读写状态，仅在 AI 活跃处理时于底边中央泛起 ≥80% 羽化柔光呼吸。
-  - icon: 📱
-    title: PC / 移动端通用与触控手势
-    details: 完整保留桌面端四角悬浮工作台，小屏自动切换为 Bottom Sheet 底部抽屉与 44px 触控热区，原生支持双指捏合缩放与单指拖拽。
-  - icon: 🧩
-    title: 四层微内核与轻量插件市场
-    details: clado.* 保留命名空间受内核强保护；第三方 UI 能力插件与 ACP 执行器运行于隔离沙箱，配备 clado plugin CLI 与权限分级审计。
+  - title: 工作区大厅与老代码分析
+    details: 运行 clado start 进入工作区大厅，自动识别 Git 分支、源码语言与文件数；空仓库提供 3 套分析模板一键由主架构师读源码出架构图。
+  - title: 三视图同源液态玻璃画布
+    details: 同一份标准 .md 文档无缝切换「卡片 / 脑图 / 文档」视图，纯正液态冰晶玻璃与暗色烟熏玻璃质感，零 Emoji 极简图标。
+  - title: 内嵌 Pi 1.x SDK + 外部 /mcp
+    details: 原生基于 @earendil-works/pi-coding-agent 运行，零阻塞权限弹窗；同时对外暴露 Streamable HTTP /mcp 端点供任意外部 AI 客户端连接。
+  - title: 多角色编排与设计交付闭环
+    details: 内置主架构师 / 开发落地 / 测试验证 / 归档整理与自定义角色；选中画布卡片或点顶栏「交付产物」一键交接，支持画布快照一键回退。
+  - title: 统一 5 页签设置中心
+    details: 直写 Pi 原生 ~/.pi/agent/ 目录（auth.json、models.json、mcp.json、skills、prompts、Pi Packages）与项目根目录 AGENTS.md。
+  - title: 移动端原样等比缩放
+    details: 全部浮层挂载在 #clado-stage 内，窄屏自动按 1280×820 等比缩放居中、零重叠挤乱，支持双指捏合缩放与拖拽平移。
 ---
 
-<div class="vp-doc" style="max-width: 960px; margin: 48px auto 0; padding: 0 24px;">
+<div class="vp-doc" style="max-width: 980px; margin: 48px auto 0; padding: 0 24px;">
+
+## 真实界面一览
+
+### 工作区大厅 & 老代码分析引导
+![Clado 工作区大厅](/images/vnext-lobby.png)
+
+![Clado 老代码分析引导](/images/vnext-empty-onboarding.png)
+
+### 液态玻璃空间画布与多角色坞（浅色 / 暗色）
+![Clado 浅色液态玻璃画布](/images/vnext-canvas-light.png)
+
+![Clado 暗色烟熏玻璃画布](/images/vnext-canvas-dark.png)
+
+### 统一 5 页签设置中心
+![Clado 统一设置中心](/images/vnext-settings.png)
 
 ## 三步体验 Clado
 
 ```bash
-# 1. 安装（推荐最新 beta 通道体验原生 Agent、语义 Tag 与移动端适配）
-npm install -g cladogram@beta
+# 1. 安装（需要 Node.js >= 22.19）
+npm install -g cladogram@beta --registry=https://registry.npmjs.org/
 
-# 2. 在你的项目或需求目录启动实时画布与 MCP 服务
+# 2. 启动工作区大厅，自由选择或新建项目
+clado start
+
+# 或直接打开指定项目目录
 clado serve /path/to/your-project
-
-# 3. 为你的 AI 编程客户端安装单文件 Skill（可选）
-clado install /path/to/your-project --to zcode
 ```
 
-启动后浏览器打开 `http://127.0.0.1:4317/` 即可查看实时画布，AI 客户端接入 `http://127.0.0.1:4317/mcp` 即可直接读写卡片与读取你的画布选区。
+启动后浏览器打开 `http://127.0.0.1:4317/` 即可进入工作台；外部 AI 客户端接入 `http://127.0.0.1:4317/mcp` 即可同步读写同一画布。
 
 </div>
