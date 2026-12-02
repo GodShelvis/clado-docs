@@ -1,17 +1,21 @@
-# Modes, Plan/Act & Mid-run Steering
+# Free Multi-Role Workflow, Mid-Run Steering & Rollback
 
-## Hard `Plan / Act` Read-Write Separation
+In `0.6.x` (Pi 1.x SDK), Clado replaces rigid pipelines and blocking permission popups with four lightweight control loops:
 
-- **`Plan` Mode (Read-Only)**: Enforced directly at the tool-router boundary. Only read tools (`clado_documents(read/list)`, `probe_*`, read-only shell commands, `canvas_focus`, `ask_user`, and checklist updates) are allowed; all write tools are physically blocked.
-- **`Act` Mode (Read-Write)**: Unlocks canvas mutations, plugin capabilities, peer spawning, and 3-tier permission-gated shell execution.
-- **Personas with Initial Context**: Built-in and custom personas bind both a role system prompt and a default initial context template used when spawning peer agents.
+## 1. Free Multi-Role Collaboration
 
-## Mid-run Steering & Interruption
+Clado removed the hardcoded "Design → Delivery" handoff UI. All personas in a workspace work as peers—whether built-in (`Lead Architect`, `Developer`, `QA Engineer`, `Archivist`) or custom. Select any cards on the canvas and click **Send to Current Session** to hand context directly to whichever role you choose.
 
-The input bar stays unlocked while an agent runs:
-- **Gentle Steer (Default)**: New instructions queue behind the currently executing single tool call (~1s) and inject cleanly into Segment 4 tail context without breaking prefix KV cache or discarding completed work.
-- **Hard Stop (`■ Stop`)**: Immediately aborts active streams and child processes.
+## 2. Interactive `ask_user` Decision Cards
 
-## Granular Checkpoints (`↺ Rollback Turn`)
+When facing architectural trade-offs, agents emit a champagne-glass `ask_user` decision card pinned to the bottom of the chat stream. You can pick recommended options or enter a free custom answer; stopping a turn or sending a new prompt automatically cleans up stale pending cards.
 
-Before the first write in any turn, Clado records a lightweight snapshot under `.clado/checkpoints/`, allowing 1-click rollback of canvas and workspace file edits from the single-agent detail view.
+## 3. Chronological Mid-Run Steering (`steer`)
+
+The composer stays unlocked while a role is executing tools:
+- **Gentle Steer**: Sending a message mid-run persists a `{ type: 'steer', text }` block chronologically and streams a live `[Mid-run Steer]` bubble directly into chat so it never vanishes on refresh. If the session is momentarily outside its steerable window, your draft text is automatically restored.
+- **Safe Stop**: Clicking **Stop** cleanly aborts streaming via `AbortController`, preserves partial assistant output and tool traces, and automatically releases card breathing presence into afterglow.
+
+## 4. One-Click Canvas Snapshot Rollback
+
+Before canvas mutations, Clado captures lightweight snapshots so clicking **Rollback** in the drawer header restores the previous canvas state in one click with zero-flicker live refresh.

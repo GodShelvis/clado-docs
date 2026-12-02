@@ -1,16 +1,15 @@
-# Configuration & Tuning Panel
+# Unified 5-Tab Settings Center
 
-To keep configuration calm and scannable, Clado uses a **clean 3-group single-line settings list with drill-down subpage editors** instead of cramming sliders and multi-line textareas onto the home screen:
+Clado consolidates all Pi 1.x runtime, persona, extension, context, and appearance settings into a single Liquid Crystal Glass **5-Tab Settings Center** that writes directly to `~/.pi/agent/` and workspace `AGENTS.md`:
 
-1. **Context & Memory**:
-   - `Canvas Real-Time Memory`: `Smart Delta (default)` / `Outline` / `Full` / `Off`
-   - `Time Injection`: `Off` / `Date Only (default)` / `Tail Exact Time` / `System Header`
-   - `Workspace Directory Index`: Toggle `On / Off`
-   - `Persistent Memory (memory.md)`: Opens dedicated subpage to toggle and edit `.clado/memory.md`
-2. **Personas & Session Lifecycle**:
-   - `Personas & Peer Initial Context`: Opens dedicated subpage to edit persona prompts & peer context templates (with **Restore Default**)
-   - `Context Compaction Prompt`: Opens dedicated subpage to adjust trigger threshold (`75%`), edit compaction prompt, and test compaction
-   - `Auto-Archive Idle Sessions`: `6h` / `24h (default)` / `Never`
-3. **Safety & Diagnostics**:
-   - `Shell Execution Policy`: `Read-Only Auto (default)` / `Always Ask` / `Auto-Allow`
-   - `Prefix Cache Hit Status`: Displays live hit rate (e.g. `99.4%`) and drills down into Segment 1–4 token counts.
+1. **Models & Providers**:
+   - Official presets for OpenAI, Anthropic, DeepSeek, Google Gemini, OpenRouter, SiliconFlow, Ollama, and custom compatible endpoints;
+   - Editable per-provider max context window & max output tokens, online `/models` fetching, and runtime parameters (thinking level `off`–`max`, streaming transport `auto`/`sse`/`websocket`, auto-compaction trigger slider `50%–95%`, preserved recent tokens, auto-retry, and cache warmup).
+2. **Roles & Templates**:
+   - Manage built-in and custom personas focused strictly on domain craft (without Clado tool boilerplate), plus editable slash-command prompt templates under `~/.pi/agent/prompts/`.
+3. **Extensions & Capabilities**:
+   - Configure external MCP servers (`~/.pi/agent/mcp.json`) and manage `SKILL.md` libraries (`~/.pi/agent/skills/`).
+4. **Workspace & Platform Context**:
+   - Inspect real disk paths, edit inline, copy path, or reset defaults for `~/.pi/agent/clado-context.md` (core always-injected platform guidance), `~/.pi/agent/clado-reference.md` (full handbook), and project root `AGENTS.md`.
+5. **Appearance & Connection**:
+   - Light / Dark theme switching, **Card Presence Afterglow duration** (`0 / 10 / 15 (default) / 30 / 60s`), optional canvas widgets (`lofi-studio-widget`, off by default), and one-click Streamable HTTP MCP connection JSON.

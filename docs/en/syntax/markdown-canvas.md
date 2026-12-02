@@ -22,7 +22,20 @@ hard_constraints:
 ---
 ```
 
-## Heading Hierarchy Mapping
+## Heading Hierarchy & Strict Acyclic DAG
 
 - `#` (**L1**): Card boundary (Cards) / top branch (Mindmap) / major section (Doc).
 - `##`–`######` (**L2–L6**): Nested sections inside a card / child tree branches in Mindmap / nested outline in Doc.
+- **Strict Single-Direction DAG**: Links flow left-to-right; `clado_graph` and `graphCheck` block tail-to-head back-edge cycles and warn on excessive card fan-out.
+
+## Rich Media & Interactive UI Prototypes (`CladoBlockRegistry`)
+
+While staying 100% standard Markdown, Clado renders rich visual deliverables natively with full-screen Lens zoom across Cards, Mindmap, Doc, and Chain dialogs:
+
+| Syntax | Rendered Output | Zoom & Controls |
+| --- | --- | --- |
+| ```` ```svg ```` or raw `<svg>` | Sanitized native SVG (auto-injecting `xmlns="http://www.w3.org/2000/svg"` when omitted) with CSS/SMIL animations | View/Source toggle & full-screen Lens pan/zoom |
+| ```` ```ui ```` / ```` ```html-preview ```` | Sandboxed (`sandbox="allow-scripts"`, no `allow-same-origin`) interactive UI prototype | Desktop / `375px` Mobile toggle, Source switch & full-screen zoom |
+| ```` ```html ```` | Highlighted source block with top-right **Preview** button | On-demand sandboxed preview modal |
+| `![alt](image.png\|svg\|webp)` | Standard Markdown images wrapped in `.zoomable.zimg` | Click to open full-screen Lens zoom |
+| `[video](demo.mp4)` / `[audio](clip.mp3)` | Native HTML5 `<video>` / `<audio>` players via `/library/resource` | Direct playback inside cards |

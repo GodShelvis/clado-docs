@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: "Clado"
-  text: "纯文本即画布，为 AI 研发协作而生"
-  tagline: "一份标准 Markdown 同时呈现卡片调用链、脑图与文档流。内嵌 Pi 1.x SDK 引擎，从工作区大厅、老代码分析、液态玻璃空间画布到多角色设计交付闭环。"
+  text: "纯文本即空间画布，为 AI 研发协作而生"
+  tagline: "一份标准 Markdown 同时呈现卡片 DAG 调用链、脑图、文档流、SVG 动效与隔离沙盒 UI 原型。内嵌 Pi 1.x SDK 引擎，支持自由多角色空间协同、人设解耦自动注入与代码实时联动。"
   image:
     light: /images/hero-visual-light.svg
     dark: /images/hero-visual-dark.svg
@@ -22,17 +22,17 @@ hero:
 
 features:
   - title: 工作区大厅与老代码分析
-    details: 运行 clado start 进入工作区大厅，自动识别 Git 分支、源码语言与文件数；空仓库提供 3 套分析模板一键由主架构师读源码出架构图。
-  - title: 三视图同源液态玻璃画布
-    details: 同一份标准 .md 文档无缝切换「卡片 / 脑图 / 文档」视图，纯正液态冰晶玻璃与暗色烟熏玻璃质感，零 Emoji 极简图标。
-  - title: 内嵌 Pi 1.x SDK + 外部 /mcp
-    details: 原生基于 @earendil-works/pi-coding-agent 运行，零阻塞权限弹窗；同时对外暴露 Streamable HTTP /mcp 端点供任意外部 AI 客户端连接。
-  - title: 多角色编排与设计交付闭环
-    details: 内置主架构师 / 开发落地 / 测试验证 / 归档整理与自定义角色；选中画布卡片或点顶栏「交付产物」一键交接，支持画布快照一键回退。
-  - title: 统一 5 页签设置中心
-    details: 直写 Pi 原生 ~/.pi/agent/ 目录（auth.json、models.json、mcp.json、skills、prompts、Pi Packages）与项目根目录 AGENTS.md。
-  - title: 移动端原样等比缩放
-    details: 全部浮层挂载在 #clado-stage 内，窄屏自动按 1280×820 等比缩放居中、零重叠挤乱，支持双指捏合缩放与拖拽平移。
+    details: 运行 clado start 进入工作区大厅，自动识别 Git 分支、源码语言与文件数；空仓库提供 3 套分析模板一键读源码生成单向 DAG 架构画布。
+  - title: 富媒体三视图液态玻璃画布
+    details: 标准 .md 文档无缝切换「卡片 / 脑图 / 文档」，内置 SVG 矢量与轻动效、严格隔离沙盒 UI 原型预览（桌面/手机）、原生音视频与点击全屏放大镜。
+  - title: 自由多角色空间协同
+    details: 角色胶囊按最近活跃自动排序；角色操作卡片或源码时，卡片底缘融出同色一体状态栏与 1px 向下呼吸柔光，自动租约解锁、多角色轮换呼吸，不绑死固定流水线。
+  - title: 人设与平台工具彻底解耦
+    details: 内置与自定义人设只需写专业工作流；Clado 自动落盘 ~/.pi/agent/clado-context.md 与 clado-reference.md 并注入所有角色，设置中心随时可查可改。
+  - title: Pi 1.x 运行时与实时上下文控制
+    details: 原生基于 @earendil-works/pi-coding-agent 运行，底栏实时监控上下文余量，支持思考强度、流式传输、自动压缩比例、官方最新模型与外部 /mcp 互联。
+  - title: 零闪烁热更新、代码 Diff 与远程安全
+    details: 画布原地零闪烁行级 Diff 刷新，点击代码路径滑出右侧源码/Git Diff 抽屉；支持移动端等比缩放与 --remote Token/Cookie 安全远程调试。
 ---
 
 <div class="vp-doc" style="max-width: 980px; margin: 48px auto 0; padding: 0 24px;">
@@ -61,7 +61,7 @@ npm install -g cladogram@beta --registry=https://registry.npmjs.org/
 # 2. 启动工作区大厅，自由选择或新建项目
 clado start
 
-# 或直接打开指定项目目录
+# 或直接打开指定项目目录（加 --remote 可安全远程访问）
 clado serve /path/to/your-project
 ```
 

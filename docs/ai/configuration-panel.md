@@ -1,27 +1,17 @@
 # 统一 5 页签设置中心
 
-Clado vNext 将此前分散在插件菜单、模型弹窗、MCP 管理、技能面板与调试面板中的所有配置全部整合进**单一「设置中心」**（在大厅右上角、画布左上角胶囊或角色坞模型选择器均可一键直达），并直接与 **Pi 1.x 原生配置目录（`~/.pi/agent/` 与项目 `.pi/`）**实时同步。
+Clado 将模型配置、运行/压缩参数、角色人设、扩展生态、平台注入文档与外观设置全部整合进**单一「设置中心」**（在大厅右上角、画布左上角胶囊或角色坞模型选择器均可一键直达），直连 **Pi 1.x 原生配置目录（`~/.pi/agent/` 与项目 `.pi/`）**。
 
 ![Clado 统一 5 页签设置中心](/images/vnext-settings.png)
 
 ---
 
-## 一、五大页签功能总览
+## 五大页签功能总览
 
 | 页签 | 对应的底层文件 / 机制 | 核心能力 |
 | --- | --- | --- |
-| **1. 模型与供应商** | `~/.pi/agent/auth.json`、`models.json`、`settings.json` | 配置 Anthropic / OpenAI / DeepSeek / Google / OpenRouter / 本地 Ollama / 自定义兼容代理；API Key 脱敏保存；一键设为全局默认模型 |
-| **2. 角色与模板** | `~/.pi/agent/clado-roles.json` | 查看内置 4 套阶段角色（`主架构师` / `开发落地` / `测试验证` / `归档整理`），支持新建与删除自定义角色与提示词 |
-| **3. 扩展与能力** | Pi `DefaultPackageManager`、`mcp.json`、`skills/`、`prompts/`、`clado-canvas-components.json` | 同一视图管理内置 `clado-canvas-bridge`、Pi Packages（`npm:` / `git:` 安装移除）、原生 MCP 服务器开关与导入、Skills、`/Commands` 以及可选画布组件（如默认关闭的 `lofi-studio-widget`） |
-| **4. 工作区与记忆** | `<项目根目录>/AGENTS.md` | 直接在线编辑并保存项目 `AGENTS.md`，每次 Pi 角色会话启动自动注入项目规范与约束 |
-| **5. 外观与连接** | 浏览器主题偏好 + `/mcp` 端点 | 一键切换浅色液态玻璃 / 暗色烟熏玻璃、导出当前画布高清 PNG 截图、一键复制对外暴露的 `http://127.0.0.1:4317/mcp` 地址 |
-
----
-
-## 二、克制减法：我们刻意删掉了什么
-
-为了保持设置中心干净、专注且免维护，vNext 主动移除了以下低价值或过重项：
-- **不再提供权限审批开关**：对齐 Pi 原生流畅哲学，取消「每次询问 / 只读免审」等阻塞弹窗配置；
-- **不再暴露内部缓存遥测与调试杂项**：移除 4 段缓存估算、时间注入模式、压缩测试按钮等工程调试项（上下文自动压缩交由 Pi 1.x 原生引擎托管）；
-- **不再保留 ACP 外部进程执行器配置**：开发、测试与归档交付由 Pi 1.x 原生角色直接完成；
-- **非核心小组件默认收敛**：`lofi-studio-widget` 等趣味画布组件不再常驻右键菜单，仅在「扩展与能力」中手动打开开关后才启用。
+| **1. 模型与供应商** | `~/.pi/agent/auth.json`、`models.json`、`settings.json` | 配置 DeepSeek（`deepseek-flash` / `deepseek-v4-pro` 1M）、Anthropic（Claude 5.5）、OpenAI（GPT-6.2）、Google（Gemini 4）、OpenRouter、本地 Ollama 或自定义代理；支持每供应商编辑最大上下文窗口与最大输出；内置思考强度、流式传输、自动压缩比例滑块（50%–95%）、保留最近 Tokens、缓存预热与自动重试设置 |
+| **2. 角色与模板** | `~/.pi/agent/clado-roles.json` | 查看内置 4 个专业角色（`主架构师` / `开发落地` / `测试验证` / `归档整理`）并自由增删自定义角色；人设只需写专业工作流与质量标准，平台工具上下文由 Clado 自动注入 |
+| **3. 扩展与能力** | Pi `DefaultPackageManager`、`mcp.json`、`skills/`、`prompts/`、`clado-canvas-components.json` | 统一管理内置 `clado-canvas-bridge`、Pi Packages（`npm:` / `git:` 安装移除）、原生 MCP 服务器开关与导入、Skills、`/Commands` 以及可选画布组件（如默认关闭的 `lofi-studio-widget`） |
+| **4. 工作区与平台上下文** | `<项目>/AGENTS.md`、`~/.pi/agent/clado-context.md`、`~/.pi/agent/clado-reference.md` | 同页切换编辑项目 `AGENTS.md`、查看/编辑/恢复默认自动注入所有角色的 `clado-context.md`，以及在线查阅完整参考手册 `clado-reference.md` 并一键复制真实磁盘路径 |
+| **5. 外观与连接** | 浏览器偏好 + `/mcp` 端点 | 浅色液态玻璃 / 暗色烟熏玻璃切换、**卡片协同呼吸余韵时长（`0 / 10 / 15 / 30 / 60` 秒）**、导出高清画布 PNG 截图、一键复制外部 `/mcp` 端点地址 |

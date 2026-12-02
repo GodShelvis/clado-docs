@@ -1,13 +1,27 @@
-# Memory, Real-Time Canvas & Cache Segmentation
+# Decoupled Personas & Auto-Injected Platform Context
 
-LLM inference engines match KV Cache strictly left-to-right from byte 0 (`Tools -> System -> Msg 1 -> ... -> Msg N`). Mutating a timestamp or replacing a canvas block inside `System` invalidates 100% of downstream conversation cache.
+External or custom personas should never have to learn or repeat how Clado works. Clado strictly separates **Role Craft** from **Platform Usage**.
 
-## Cold-to-Hot 4-Segment Prefix Architecture
+## 1. Pure, Tool-Agnostic Personas
 
-1. **Segment 1 · Frozen Static Header (~100% Cache Hit)**: Deterministically sorted tool schemas, core rules, persona prompt, `.clado/rules/*.md`, and `.clado/memory.md` (coarse `YYYY-MM-DD` date at most; never seconds or mutable canvas text).
-2. **Segment 2 · Lightweight Workspace Map**: Even with 50+ `.md` files, Clado injects a compact structural index (`file + H1 + H2 card titles + line count`, ~20–35 tokens/file) rather than dumping every file raw.
-3. **Segment 3 · Append-Only History & Atomic Compaction**: History messages are never mutated in place. When crossing the window threshold (`75%` default), older turns summarize into a structured checkpoint while preserving `[assistant(tool_calls) + tool(results)]` pairs atomically.
-4. **Segment 4 · Dynamic Tail (`Baseline Snapshot + Tail Delta`)**:
-   - Opening `arch.md @v1` injects the baseline snapshot once (which settles into cached Segment 3 history on subsequent turns);
-   - Editing 1–2 `#tags` (`@v1 -> @v2`) appends **only the compact card/line delta** at the tail — giving the Agent 100% real-time canvas perception without calling `read` while preserving ~99% prefix cache hits;
-   - Re-anchors a fresh full snapshot only on file switch or when cumulative drift exceeds `40%` (configurable).
+Whether using built-in personas (`Lead Architect`, `Developer`, `QA Engineer`, `Archivist`) or creating your own custom persona (such as a Unit Test Specialist), the persona prompt focuses **only** on professional workflow, engineering rigor, and deliverables—zero boilerplate about Clado's MCP tools or syntax.
+
+## 2. Auto-Materialized Platform Docs
+
+On install and startup, Clado automatically ensures two inspectable Markdown files exist on disk under `~/.pi/agent/`:
+
+| File | Injection Mode | Contents |
+| --- | --- | --- |
+| `~/.pi/agent/clado-context.md` | **Always injected** into every role session | Core Clado philosophy (plain `.md` canvas, strict acyclic DAG, 3 views), essential tools (`clado_documents`, `clado_nodes`, `clado_graph`, `ask_user`), and rich-media syntax (`svg`, `ui`/`html-preview`, video/audio) |
+| `~/.pi/agent/clado-reference.md` | **On-demand reference** (path advertised in core context) | Full detailed handbook covering edge cases, tag anchors, cross-doc links, and advanced formatting rules |
+
+## 3. Inspect, Edit, or Reset Anytime
+
+Open **Settings → Workspace & Platform Context** to:
+- View the exact disk paths of `clado-context.md`, `clado-reference.md`, and project `AGENTS.md` (with one-click copy path);
+- Edit the injected platform context directly in the browser;
+- Reset back to Clado's built-in defaults with one click.
+
+## 4. Live Context Window Meter & Auto-Compaction
+
+The bottom composer displays a real-time context window gauge (total / used / remaining percentage). Click it to switch thinking effort (`off`–`max`), change streaming transport, or trigger manual compaction; auto-compaction thresholds (`50%–95%`) and preserved recent tokens are configurable in Settings.

@@ -1,27 +1,19 @@
-# Agent Overview & Model Integration
+# Pi 1.x Engine & Free Multi-Role Workbench
 
-Clado has evolved from a passive visual context canvas for external AI into a complete **Spatial Engineering Agent Platform (`clado.agent` · Inspiration)** — combining a **4-segment cache-preserving context engine, peer agent teams, Plan/Act read-write separation, controlled shell execution, checkpoints, and a full-open tuning panel**.
+Starting in `0.6.x`, Clado embeds the **Pi 1.x SDK (`@earendil-works/pi-coding-agent`)** directly as its spatial engineering workbench engine—replacing legacy custom harnesses and blocking permission popups with native session persistence, decoupled personas, and free multi-role collaboration.
 
-## Native Dual-Protocol Streaming
+## Core Capabilities
 
-- **Anthropic Messages API (`/v1/messages`)**: Native rolling **4-breakpoint Prompt Caching (`cache_control`)**, `thinking_delta`, and streaming `tool_use` parsing.
-- **OpenAI Chat Completions (`/v1/chat/completions`)**: Compatible with OpenAI, DeepSeek, Kimi, Qwen, and Ollama with automatic prefix block KV caching and `reasoning_content` streaming.
-
-## Workspace `.clado/` Layout
-
-| Path | Git Tracked | Purpose |
-| --- | :---: | --- |
-| `.clado/memory.md` | Yes | Persistent workspace memory (also auto-reads read-only `AGENTS.md` / `CLAUDE.md`) |
-| `.clado/rules/*.md` | Yes | Modular static workspace rules locked in Segment 1 cache |
-| `.clado/objects/` | Optional | Multi-instance canvas plugin objects (e.g. sticky notes) |
-| `.clado/sessions/` | No | Single-agent and peer agent histories (`24h` standby retention by default) |
-| `.clado/checkpoints/` | No | Granular pre-write snapshots for 1-click turn rollback |
+- **Pi 1.x Native Runtime**: Uses `createAgentSession`, `ModelRuntime`, `DefaultResourceLoader`, and native JSONL session persistence with zero blocking permission dialogs.
+- **Free Multi-Role Collaboration (No Forced Pipeline)**: Built-in roles (`Lead Architect`, `Developer`, `QA Engineer`, `Archivist`) and any user-created custom personas collaborate as equals within the same workspace. Clado deliberately removed hardcoded "Design → Delivery" handoff flows so each persona drives its own workflow naturally.
+- **Decoupled Personas & Platform Context**: Personas describe only their domain methodology and quality bar. Clado automatically materializes `~/.pi/agent/clado-context.md` (core always-injected usage) and `~/.pi/agent/clado-reference.md` (full on-demand manual) and injects them into every session.
+- **Direct Pi Config Integration**: All providers, models, MCP servers, skills, prompts, and runtime parameters write cleanly to `~/.pi/agent/` (`auth.json`, `models.json`, `settings.json`, `mcp.json`, `skills/`, `prompts/`) plus workspace `AGENTS.md`.
 
 ## Guide Chapters
 
-1. [Modes, Plan/Act & Mid-run Steering](/en/ai/modes-and-workflow)
-2. [Memory, Real-Time Canvas & Cache Segmentation](/en/ai/memory-and-context)
-3. [Peer Agent Teams & Subagents](/en/ai/peer-agents)
-4. [Tools, Shell Execution & Permissions](/en/ai/tools-and-permissions)
-5. [Configuration & Tuning Panel](/en/ai/configuration-panel)
-6. [Live Presence & Human Decisions](/en/ai/live-collaboration) & [External MCP & ACP](/en/ai/mcp-protocol)
+1. [Free Multi-Role Workflow, Mid-Run Steering & Rollback](/en/ai/modes-and-workflow)
+2. [Decoupled Personas & Platform Context Injection](/en/ai/memory-and-context)
+3. [Live Spatial Card Presence & Code Diff](/en/ai/live-collaboration)
+4. [Tools & Zero-Popup Execution](/en/ai/tools-and-permissions)
+5. [Unified 5-Tab Settings Center](/en/ai/configuration-panel)
+6. [Streamable HTTP MCP Protocol](/en/ai/mcp-protocol)
