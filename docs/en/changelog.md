@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0-beta.6 · Multi-Session Collaboration & Progress Guard, Unified Event Bus & Scheduler, Card-Level Auto-Rebase, MCP Parity & Long-Chat Pagination
+
+- **Smart Per-Canvas Card Presence Lifecycle**: Accumulates all cards touched during a turn with live action verbs (`Creating`/`Editing`/`Deleting`/`Linking`), switches to past-tense afterglow on turn finish/stop, arms the configurable fade countdown (default `30s`) strictly upon user interaction on **that specific canvas**, caps untouched afterglow at `30m`, and removes manual `×` dismiss buttons.
+- **Full `/` Slash Commands & `@` Mentions**: Added local actions (`/new`, `/compact`, `/model`, `/rollback`, `/settings`), built-in scenario prompts (`/arch`, `/review`, `/test`, `/diff`, `/svg`, `/ui`), custom Pi prompts with `$1`/`$ARGUMENTS`, `/skill:<name>`, and keyboard-navigable `@` mentions for cards, docs, workspace files (`/library/workspace-files`), and roles.
+- **Auto-Compaction Threshold Fix & Long-Conversation Pagination/Unloading**: Fixed context gauge cumulative fallback and oversized `keepRecentTokens` clamping plus post-turn fallback `session.compact()`; persisted unlimited messages per session in `.clado/sessions/<id>.messages.json`, loading the latest 30 initially, paging older history upward on scroll, and unloading oldest DOM nodes back to 40 when returning to the bottom (`> 60`).
+- **Card-Level Auto-Rebase & Idempotency**: Concurrent writes to **disjoint cards** in the same document auto-rebase transparently (`rebased: true`), while same-card conflicts still enforce strict `409`; added optional `idempotencyKey` (5-min dedup cache) across write tools.
+- **External `/mcp` Parity, Unified `--remote` Auth & External Presence**: Added `clado_sessions` and `clado_automations` parity tools to `/mcp`, enforced `--remote` Bearer/Query/Cookie auth on `/mcp`, and emitted automatic amber `外部 MCP` card presence on external MCP writes.
+- **Multi-Session Peer Collaboration (Progress Guard) & Unified Event Bus / Memory Scribe Scheduler**: Added `clado_session_list(sinceMinutes)`, `read`, `open`, `send` with progress-based anti-loop protection (resets on substantive tool calls, trips only after 3 consecutive no-progress bounces) and a **Stop All** (`abort_all`) switch; added 6-category 27-event bus + `.clado/automations.json` scheduler with a 1-click **Memory Scribe** preset (10m interval, 20m active window, `onlyIfActive` zero-token skip, self-trigger exclusion, debounce coalescing, and global pause).
+
 ## 0.6.0-beta.5 · SVG/HTML/Image Zoom, Dark Chain Dialog, Steer Persistence, Sub-Workspace Glass Cards & Free Multi-Role Workflow
 
 - **Fixed SVG / HTML(UI) / Image Zoom & Dark-Mode Chain Dialog**:

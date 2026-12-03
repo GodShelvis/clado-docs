@@ -8,7 +8,7 @@ Whenever any role reads, edits, or builds around a card, the card's bottom edge 
 
 - **Integrated Bottom Bar + `1px` Feathered Hairline**: Displays `Role · Live Action` directly along the bottom edge with a subtle `1px` feathered light line and downward ambient breathing aura (matching the `1px` downward glow on the bottom role pills).
 - **Multi-Role Concurrency**: When multiple roles touch the same card simultaneously, the strip rotates every `2.8s` with compact color indicator dots and a hover overview; clicking jumps directly to that role's session or Code Diff drawer.
-- **Runtime-Driven Auto-Lease / Auto-Unlock**: Presence never relies on the AI remembering to unlock. It stays lit while the turn is running, automatically transitions into configurable afterglow (`0 / 10 / 15 (default) / 30 / 60s` in **Settings → Appearance & Connection**) inside `finally` on finish/stop/error, and includes a 30-minute safety watchdog plus a one-click `×` dismiss button.
+- **Smart Per-Canvas Lifecycle (Automatic, Zero `×` Clutter)**: Presence attaches automatically whenever internal roles or external `/mcp` clients invoke tools. All cards touched during a turn accumulate with live action verbs (`Creating`/`Editing`/`Deleting`/`Linking`), switch to past-tense afterglow when the turn finishes or stops, arm the configurable fade timer (`0 / 10 / 15 / 30 (default) / 60s`) strictly upon user interaction on **that specific canvas**, and auto-clear untouched badges after **30 minutes**.
 - **Zero Directory Coupling**: The bottom-left document directory stays calm and uncoupled from card breathing animations.
 
 ## Zero-Flicker Hot Reload & Inline Diff

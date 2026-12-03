@@ -28,17 +28,17 @@ features:
     title: Rich Media & Sandboxed UI Prototypes
     details: Render sanitized SVG (with CSS/SMIL animations), sandboxed interactive UI prototypes (ui/html-preview), zoomable Markdown images, and native video/audio players with full-screen lens zoom.
   - icon: 🤖
-    title: Pi 1.x Free Multi-Role Workbench
-    details: Embedded @earendil-works/pi-coding-agent with zero blocking permission popups, free multi-role collaboration (no forced Design→Delivery pipeline), chronological mid-run steering, and ask_user decision cards.
+    title: Pi 1.x Multi-Session & Progress Guard
+    details: Embedded @earendil-works/pi-coding-agent with full / slash commands & @ mentions, peer-to-peer session messaging with progress-based anti-loop protection, and long-chat pagination/unloading.
   - icon: ✨
-    title: Bottom-Integrated Card Presence
-    details: Active roles glow gently along the card's bottom edge with a 1px feathered hairline, downward ambient aura, 2.8s multi-role rotation, runtime auto-unlock lease, and configurable afterglow.
+    title: Smart Per-Canvas Card Presence & Auto-Rebase
+    details: Active roles and external /mcp writes accumulate live card actions and fade 30s after you interact with that specific canvas (30m cap, zero × clutter); disjoint concurrent card edits auto-rebase transparently.
   - icon: 🧩
-    title: Decoupled Personas & Platform Context
-    details: Personas focus purely on domain workflows. Clado auto-materializes ~/.pi/agent/clado-context.md & clado-reference.md and injects platform guidance into every role session automatically.
+    title: Unified Event Bus & Memory Scribe Scheduler
+    details: 6-category 27-event system bus + workspace scheduler (.clado/automations.json) with a 1-click Memory Scribe preset (10m scan, onlyIfActive zero-token skip) and decoupled platform docs.
   - icon: 🔐
-    title: Liquid Glass UI & Remote Safe Mode
-    details: Pure Liquid Crystal Glass UI (Light & Dark, zero emoji), workspace lobby with auto-discovered sub-workspace cards, real-time context meter, resizable drawer, and --remote HTTPS/Token+Cookie mode.
+    title: Liquid Glass UI & Unified --remote Auth
+    details: Pure Liquid Crystal Glass UI (Light & Dark, zero emoji), accurate auto-compaction thresholds, full MCP parity (clado_sessions & clado_automations), and --remote Bearer/Token/Cookie auth across UI & /mcp.
 ---
 
 <div class="vp-doc" style="max-width: 960px; margin: 48px auto 0; padding: 0 24px;">

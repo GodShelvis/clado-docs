@@ -1,17 +1,20 @@
-# 外部接入：MCP 协议与 ACP 派单
+# 外部接入：Streamable HTTP MCP 协议（同源对等）
 
-除了直接使用内置的「灵感」Agent 与分身团队外，Clado 同时扮演开放的**双向协议枢纽**：既可以作为标准 **Streamable HTTP MCP Server** 供外部 AI 客户端接入操作画布，也可以作为调度台通过 **ACP（Agent Client Protocol）** 将定稿规格派发给外部本地编码工具。
+除了直接使用内置 Pi 1.x 多角色工作台外，Clado 同时暴露标准 **Streamable HTTP MCP Server**，让 Claude Code、Cursor、Codex、ZCode 等任意外部 AI 客户端与内部角色**共享完全同源对等的能力边界、并发保护与实时画布占用态**。
 
 ---
 
-## 一、对内接入：Streamable HTTP MCP Server
+## 一、实时端点与统一 `--remote` 鉴权
 
-`clado serve` 在同一个本机端口同时提供浏览器实时画布与标准 Streamable HTTP MCP 服务：
+`clado serve` 在同一端口同时提供浏览器实时画布与标准 Streamable HTTP MCP 服务：
 
 - **实时画布**：`http://127.0.0.1:4317/`
 - **MCP 端点**：`http://127.0.0.1:4317/mcp`
+- **远程安全模式（`--remote`）**：启用 `--remote` 时，`/mcp` 与网页/API 共享统一鉴权，外部客户端通过 `Authorization: Bearer <token>`（或 `?token=` / Cookie）即可安全接入。
 
-### 8 个高内聚核心 MCP 工具
+---
+
+## 二、10 个同源对等核心 MCP 工具
 
 | 工具名 | 核心动作（`action`） | 典型用途 |
 | --- | --- | --- |
@@ -23,6 +26,16 @@
 | **`clado_batch`** | `operations`（1–100 步） | 事务化批量执行混合操作，支持 `dryRun: true` 预演，任一步失败整批原子回滚 |
 | **`clado_capabilities`** | `list` / `call` | 动态发现并调用所有已启用外部插件暴露的工具与多实例能力 |
 | **`clado_screenshot`** | 直接调用（`mode` / `scope` / `source` / `viewId`） | 获取当前画布实机渲染 PNG 截图用于视觉自检 |
+| **`clado_sessions`** | `list` / `read` / `open` / `send` | **同源多会话协同**：按 `sinceMinutes` 检索近期活跃会话、读取记录、拉起角色或向同伴主会话发送消息（内置 Progress Guard） |
+| **`clado_automations`** | `list` / `events_catalog` / `save` / `delete` / `pause` / `resume` / `run_now` | **同源自动化引擎**：管理定时巡检（含「记忆记录专员」）与 6 大类系统事件订阅 |
+
+---
+
+## 三、卡片级并发自动 Rebase、幂等防重与外部占用态
+
+1. **服务端卡片级自动 Rebase**：在按工作区串行落盘锁的基础上，服务端通过 `revisionJournal` 追踪每次提交触碰的根卡片集合。多个会话或外部 MCP 客户端并发写入同一文档的**不同卡片**时，服务端自动无感 Rebase（返回 `rebased: true`），无需客户端手动重试；而并发覆写**同一张卡片**仍严格返回 `409` 防止误覆盖。
+2. **写工具 `idempotencyKey` 幂等防重**：`clado_documents`、`clado_nodes`、`clado_links`、`clado_batch`、`clado_templates` 均支持传入可选 `idempotencyKey`（服务端 5 分钟防重缓存，网络超时重试安全返回 `idempotentReplay: true`）。
+3. **外部 MCP 自动卡片占用态**：外部客户端通过 `/mcp` 写入画布时，画布自动在该卡片底部亮起琥珀色 **`外部 MCP · 正在编辑/新建/删除/连线`** 状态栏，写入完成后自动切入过去式余韵，无需外部 Agent 手动声明锁。
 
 ### 外部客户端接入示例（Claude Code / Cursor / ZCode）
 
@@ -30,29 +43,13 @@
 {
   "mcpServers": {
     "clado": {
-      "url": "http://127.0.0.1:4317/mcp"
+      "url": "http://127.0.0.1:4317/mcp",
+      "headers": {
+        "Authorization": "Bearer <仅 --remote 模式需要>"
+      }
     }
   }
 }
 ```
 
 配合 `clado install <项目路径> --to <客户端>` 安装单文件 `SKILL.md`，外部 AI 即可自动掌握画布语法规范与校验闭环。
-
----
-
-## 二、对外派发：ACP 本地编码执行器
-
-当你在 Clado 画布上与内置架构师/测试分身完成方案评审与测试用例树定稿后，也可以切换到 **`派发开发`** 模式，通过 ACP 协议将当前画布规格与选中节点一键打包派发给本机安装的外部 Coding Agent（如 ZCode、Claude Code、Codex）：
-
-```mermaid
-sequenceDiagram
-  participant H as 人类与内置灵感 Agent
-  participant S as Clado 服务端（ACP 桥）
-  participant E as 本地 ACP 执行器（ZCode / Codex / Claude Code）
-
-  H->>S: 审阅拍板画布架构卡 + 测试用例树，点击「派发开发」
-  S->>E: 启动受控子进程并经 ACP 传入规格文档、选中范围与工作区路径
-  E-->>S: 实时回传编码进度与修改文件流
-  S-->>H: 在单人面板展示流式执行状态
-  H->>S: 切换「Diff 验收」模式，调用 probe_git_diff 逐项核对实现与画布契约
-```

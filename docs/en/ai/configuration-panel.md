@@ -10,6 +10,6 @@ Clado consolidates all Pi 1.x runtime, persona, extension, context, and appearan
 3. **Extensions & Capabilities**:
    - Configure external MCP servers (`~/.pi/agent/mcp.json`) and manage `SKILL.md` libraries (`~/.pi/agent/skills/`).
 4. **Workspace & Platform Context**:
-   - Inspect real disk paths, edit inline, copy path, or reset defaults for `~/.pi/agent/clado-context.md` (core always-injected platform guidance), `~/.pi/agent/clado-reference.md` (full handbook), and project root `AGENTS.md`.
+   - Edit project root `AGENTS.md`, configure **Scheduled Wakeup & Event Subscriptions** (`.clado/automations.json`, 1-click Memory Scribe preset, 6-category event bus, global pause), and inspect/edit/reset `~/.pi/agent/clado-context.md` & `clado-reference.md`.
 5. **Appearance & Connection**:
-   - Light / Dark theme switching, **Card Presence Afterglow duration** (`0 / 10 / 15 (default) / 30 / 60s`), optional canvas widgets (`lofi-studio-widget`, off by default), and one-click Streamable HTTP MCP connection JSON.
+   - Light / Dark theme switching, **Card Afterglow fade duration** (`0 / 10 / 15 / 30 (default) / 60s` armed per-canvas upon user interaction, 30m cap), HD PNG export, and one-click Streamable HTTP MCP endpoint copy.

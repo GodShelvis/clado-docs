@@ -25,14 +25,14 @@ features:
     details: 运行 clado start 进入工作区大厅，自动识别 Git 分支、源码语言与文件数；空仓库提供 3 套分析模板一键读源码生成单向 DAG 架构画布。
   - title: 富媒体三视图液态玻璃画布
     details: 标准 .md 文档无缝切换「卡片 / 脑图 / 文档」，内置 SVG 矢量与轻动效、严格隔离沙盒 UI 原型预览（桌面/手机）、原生音视频与点击全屏放大镜。
-  - title: 自由多角色空间协同
-    details: 角色胶囊按最近活跃自动排序；角色操作卡片或源码时，卡片底缘融出同色一体状态栏与 1px 向下呼吸柔光，自动租约解锁、多角色轮换呼吸，不绑死固定流水线。
-  - title: 人设与平台工具彻底解耦
-    details: 内置与自定义人设只需写专业工作流；Clado 自动落盘 ~/.pi/agent/clado-context.md 与 clado-reference.md 并注入所有角色，设置中心随时可查可改。
-  - title: Pi 1.x 运行时与实时上下文控制
-    details: 原生基于 @earendil-works/pi-coding-agent 运行，底栏实时监控上下文余量，支持思考强度、流式传输、自动压缩比例、官方最新模型与外部 /mcp 互联。
+  - title: 自由多角色空间协同与同伴通信
+    details: 卡片底部一体状态栏按单画布交互触发 30 秒消退（30 分钟兜底）；支持跨主会话唤醒与中途插话，内置 Progress Guard 进展熔断器与卡片级并发自动 Rebase。
+  - title: 统一事件总线与定时巡检（「记忆记录专员」）
+    details: 内置 6 大类 27 种系统事件与定时引擎，一键启用「记忆记录专员」定时扫描活跃会话沉淀 AGENTS.md，无活跃零 Token 自动跳过，支持防自触发与全局暂停。
+  - title: Pi 1.x 运行时、长对话分页与 `/` `@` 命令
+    details: 原生基于 @earendil-works/pi-coding-agent 运行，完整支持 `/` 命令与 `@` 引用、精准自动压缩阈值、无限长对话分片分页与底部内存卸载，以及同源外部 /mcp 互联。
   - title: 零闪烁热更新、代码 Diff 与远程安全
-    details: 画布原地零闪烁行级 Diff 刷新，点击代码路径滑出右侧源码/Git Diff 抽屉；支持移动端等比缩放与 --remote Token/Cookie 安全远程调试。
+    details: 画布原地零闪烁行级 Diff 刷新，点击代码路径滑出右侧源码/Git Diff 抽屉；支持移动端等比缩放与 --remote 全端点（含 /mcp）Token/Bearer 鉴权。
 ---
 
 <div class="vp-doc" style="max-width: 980px; margin: 48px auto 0; padding: 0 24px;">

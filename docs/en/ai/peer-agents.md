@@ -1,13 +1,22 @@
-# Peer Agent Teams & Unified Session Strip
+# Peer Sessions, Progress Guard & Workspace Scheduler
 
-Clado unifies **new sessions, older sessions, and peer agents** into a single left-aligned horizontal session strip — dynamically sorted by activity recency with FLIP spring motion and uniform **30% crystal frosted glass**.
+Clado unifies **all role sessions** into a single peer pool—no rigid hierarchies or hardcoded pipelines. Any role can inspect recent peer activity, wake or steer another session, or be awakened automatically by the workspace scheduler and system event bus.
 
-## Bottom-Bar Tint Pills & Long-Press Session Menu
+## Multi-Session Collaboration Tools (Internal & `/mcp` Parity)
 
-- **Uniform Crystal Glass & Hairline Edge Accent**: Every pill (active or idle) shares the exact translucent frosted glass material of the input bar with live backdrop blur and zero gray backing, omitting leading dots to save space. At rest, each pill shows an ultra-thin, bright pastel bottom edge accent (with zero white border underneath); **when clicked, that bottom edge smoothly wraps upward along both sides into a vivid full-perimeter border ring while keeping the interior 100% clear glass**.
-- **Activity Sorting & Left/Right Edge Fade**: Active sessions (`< 30s`) rank first showing `Name · live status`; idle sessions (`> 30s`) glide rightward and collapse status text to show **only their name** (pulling out on hover), with smooth fade-in/fade-out at both horizontal edges when scrolling.
-- **Long-Press / Right-Click Session Menu**: No separate outer `Manage` button clutters the strip — long-pressing or right-clicking any session pill opens **`＋ New Session`**, **`Archive Session`**, **`Restore Archived`**, and **`Delete Session`**.
+- **`clado_session_list(sinceMinutes?)`**: Lists active workspace sessions, optionally filtered to sessions active within the last `N` minutes (e.g., last 20 minutes).
+- **`clado_session_read(sessionId, limit?)`**: Reads recent dialogue turns and tool traces from a peer session on demand.
+- **`clado_session_open(roleId, title?, reuseLatest?)`**: Finds or creates a peer session for any built-in or custom role.
+- **`clado_session_send(targetSessionId?, targetRoleId?, message, wait?)`**: Sends a collaboration message to a peer session—waking it if idle or steering it live if currently running.
 
-## Restrained Peer Call Indicator
+## Progress Guard & Global Stop All
 
-- When Caller A messages Callee B (`message_peer`), **Callee B's bottom bar softly illuminates in Caller A's single solid color for a few seconds** as it glides to position #1 (no rainbow or flying particles), backed by `notify` no-ack rules and an **8-hop loop guard**.
+- **Progress-Based Circuit Breaker**: Any substantive tool call (`clado_create/update/nodes/links`, `edit`, `write`, `bash`, `ask_user`) resets the pair's bounce counter to zero, so productive multi-turn collaboration is never artificially truncated. Only **3 consecutive no-progress bounces** between the same pair trip the circuit breaker.
+- **Stop All (`abort_all`)**: When multiple or background sessions are running, the session popover surfaces a red **Stop All** button to cancel all active runs at once.
+
+## Unified System Event Bus & Memory Scribe Scheduler
+
+Persisted in `.clado/automations.json` and configurable under **Settings → Workspace & Platform Context → Automations** (or via `clado_automations`):
+
+- **1-Click Memory Scribe Preset**: Wakes the Archivist every 10 minutes to scan sessions active in the last 20 minutes and incrementally update `AGENTS.md`, with **`onlyIfActive`** enabled for **0-token skipping** whenever the workspace is quiet.
+- **6-Category 27-Event System Bus**: Subscribe to `session.*`, `doc.*`/`card.*`/`link.*`/`tag.*`/`diagnostics.*`, `code.*`/`git.*`, `memory.*`/`context.*`, `schedule.tick`/`workspace.idle`, and `human.*` events with file/card/tag/role filters, self-trigger exclusion, debounce coalescing, and global pause.

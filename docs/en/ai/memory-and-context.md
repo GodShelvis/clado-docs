@@ -15,13 +15,14 @@ On install and startup, Clado automatically ensures two inspectable Markdown fil
 | `~/.pi/agent/clado-context.md` | **Always injected** into every role session | Core Clado philosophy (plain `.md` canvas, strict acyclic DAG, 3 views), essential tools (`clado_documents`, `clado_nodes`, `clado_graph`, `ask_user`), and rich-media syntax (`svg`, `ui`/`html-preview`, video/audio) |
 | `~/.pi/agent/clado-reference.md` | **On-demand reference** (path advertised in core context) | Full detailed handbook covering edge cases, tag anchors, cross-doc links, and advanced formatting rules |
 
-## 3. Inspect, Edit, or Reset Anytime
+## 3. Inspect, Edit, Automate, or Reset Anytime
 
-Open **Settings → Workspace & Platform Context** to:
-- View the exact disk paths of `clado-context.md`, `clado-reference.md`, and project `AGENTS.md` (with one-click copy path);
-- Edit the injected platform context directly in the browser;
-- Reset back to Clado's built-in defaults with one click.
+Open **Settings → Workspace & Platform Context** to switch across four sub-tabs:
+- **Project Memory (`AGENTS.md`)**;
+- **Automations & Event Bus**: Enable the 1-click **Memory Scribe** preset (`10m` interval, `20m` active window, `onlyIfActive` zero-token skip), subscribe to 6 categories of system events, run rules on demand, or pause globally;
+- **Injected Platform Context (`clado-context.md`)** & **Full Reference (`clado-reference.md`)**: copy exact disk paths, edit inline, or reset defaults with one click.
 
-## 4. Live Context Window Meter & Auto-Compaction
+## 4. Accurate Auto-Compaction & Long-Chat Memory Pagination
 
-The bottom composer displays a real-time context window gauge (total / used / remaining percentage). Click it to switch thinking effort (`off`–`max`), change streaming transport, or trigger manual compaction; auto-compaction thresholds (`50%–95%`) and preserved recent tokens are configurable in Settings.
+- **Accurate Window Metering & Fallback Compaction**: The context gauge strictly tracks single-turn window usage (no cumulative fallback), clamps `keepRecentTokens` proportionally to the configured trigger percentage (`50%–95%`), and runs a post-turn fallback `session.compact()` if the threshold is reached.
+- **Per-Session Sharded History & Scroll Unloading**: Full histories persist without truncation in `.clado/sessions/<id>.messages.json`. The drawer loads the latest 30 messages initially, fetches older pages upward on scroll (`GET /library/agent/sessions?id=...&limit=30&before=<idx>`), and unloads oldest DOM nodes back to 40 when scrolling back near the bottom (`> 60`).
