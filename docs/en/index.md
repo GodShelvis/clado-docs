@@ -34,8 +34,8 @@ features:
     title: Smart Per-Canvas Card Presence & Auto-Rebase
     details: Active roles and external /mcp writes accumulate live card actions and fade 30s after you interact with that specific canvas (30m cap, zero × clutter); disjoint concurrent card edits auto-rebase transparently.
   - icon: 🧩
-    title: Unified Event Bus & Memory Scribe Scheduler
-    details: 6-category 27-event system bus + workspace scheduler (.clado/automations.json) with a 1-click Memory Scribe preset (10m scan, onlyIfActive zero-token skip) and decoupled platform docs.
+    title: Unified Event Bus & Workspace Scheduler
+    details: 6-category 27-event system bus + neutral workspace scheduler (.clado/automations.json) with onlyIfActive zero-token skip, self-trigger exclusion, debounce coalescing, and decoupled platform docs.
   - icon: 🔐
     title: Liquid Glass UI & Unified --remote Auth
     details: Pure Liquid Crystal Glass UI (Light & Dark, zero emoji), accurate auto-compaction thresholds, full MCP parity (clado_sessions & clado_automations), and --remote Bearer/Token/Cookie auth across UI & /mcp.

@@ -27,7 +27,7 @@
 | **`clado_capabilities`** | `list` / `call` | 动态发现并调用所有已启用外部插件暴露的工具与多实例能力 |
 | **`clado_screenshot`** | 直接调用（`mode` / `scope` / `source` / `viewId`） | 获取当前画布实机渲染 PNG 截图用于视觉自检 |
 | **`clado_sessions`** | `list` / `read` / `open` / `send` | **同源多会话协同**：按 `sinceMinutes` 检索近期活跃会话、读取记录、拉起角色或向同伴主会话发送消息（内置 Progress Guard） |
-| **`clado_automations`** | `list` / `events_catalog` / `save` / `delete` / `pause` / `resume` / `run_now` | **同源自动化引擎**：管理定时巡检（含「记忆记录专员」）与 6 大类系统事件订阅 |
+| **`clado_automations`** | `list` / `events_catalog` / `save` / `delete` / `pause` / `resume` / `run_now` | **同源自动化引擎**：管理周期定时唤醒（支持 `onlyIfActive` 零消耗跳过）与 6 大类系统事件订阅 |
 
 ---
 

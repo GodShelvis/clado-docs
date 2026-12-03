@@ -19,7 +19,7 @@ On install and startup, Clado automatically ensures two inspectable Markdown fil
 
 Open **Settings → Workspace & Platform Context** to switch across four sub-tabs:
 - **Project Memory (`AGENTS.md`)**;
-- **Automations & Event Bus**: Enable the 1-click **Memory Scribe** preset (`10m` interval, `20m` active window, `onlyIfActive` zero-token skip), subscribe to 6 categories of system events, run rules on demand, or pause globally;
+- **Automations & Event Bus**: Configure custom periodic schedules (`onlyIfActive` zero-token skip) or subscribe to 6 categories of system events, run rules on demand, or pause globally;
 - **Injected Platform Context (`clado-context.md`)** & **Full Reference (`clado-reference.md`)**: copy exact disk paths, edit inline, or reset defaults with one click.
 
 ## 4. Accurate Auto-Compaction & Long-Chat Memory Pagination

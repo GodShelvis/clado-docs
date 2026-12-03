@@ -14,9 +14,9 @@ Clado unifies **all role sessions** into a single peer pool—no rigid hierarchi
 - **Progress-Based Circuit Breaker**: Any substantive tool call (`clado_create/update/nodes/links`, `edit`, `write`, `bash`, `ask_user`) resets the pair's bounce counter to zero, so productive multi-turn collaboration is never artificially truncated. Only **3 consecutive no-progress bounces** between the same pair trip the circuit breaker.
 - **Stop All (`abort_all`)**: When multiple or background sessions are running, the session popover surfaces a red **Stop All** button to cancel all active runs at once.
 
-## Unified System Event Bus & Memory Scribe Scheduler
+## Unified System Event Bus & Workspace Scheduler
 
-Persisted in `.clado/automations.json` and configurable under **Settings → Workspace & Platform Context → Automations** (or via `clado_automations`):
+Persisted in `.clado/automations.json` and configurable by users or plugins under **Settings → Workspace & Platform Context → Automations** (or via `clado_automations`):
 
-- **1-Click Memory Scribe Preset**: Wakes the Archivist every 10 minutes to scan sessions active in the last 20 minutes and incrementally update `AGENTS.md`, with **`onlyIfActive`** enabled for **0-token skipping** whenever the workspace is quiet.
+- **Periodic Scheduling with `onlyIfActive`**: Configure any custom interval and active-session window to wake a target role or session, with **`onlyIfActive`** enabled for **0-token skipping** whenever the workspace is quiet.
 - **6-Category 27-Event System Bus**: Subscribe to `session.*`, `doc.*`/`card.*`/`link.*`/`tag.*`/`diagnostics.*`, `code.*`/`git.*`, `memory.*`/`context.*`, `schedule.tick`/`workspace.idle`, and `human.*` events with file/card/tag/role filters, self-trigger exclusion, debounce coalescing, and global pause.
