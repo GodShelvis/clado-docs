@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0-beta.8 · Native Pi MCP & `/reload` Hot Reload, Dedicated MCP Settings, Live Local-Directory Plugin Market & Cross-Session Streaming
+
+- **Native Pi 1.x MCP Loading, Warm Session Pool & `session.reload()` Hot Reload**: Wires Pi's built-in `mcp`, `codemode`, and `tool-search` extensions plus `session.bindExtensions()` so `mcp.json` servers and Pi extensions register real `mcp__*` tools across main sessions and subagents; automatically triggers native `session.reload()` on config/plugin changes; intercepts `/reload` natively (reporting connected tools instead of chatting) and preserves leading `/` for Pi extension/skill/prompt commands.
+- **Dedicated MCP Settings Menu & Plugin Parameter Injection**: Adds a dedicated **MCP Services** tab with full Stdio/HTTP forms (`command`/`args`/`cwd`/`env`/`url`/`headers`/`timeout`/`exposure` defaulting to `direct`), raw `mcp.json` editor, live connected `mcp__*` tool status, and 1-click hot reload; adds dynamic `configuration.schema` forms for Clado plugins and custom `env` / `params` JSON injection for any plugin or Pi package.
+- **Live Local-Directory Plugin Market**: Adds `/library/plugin-sources` and a visual local folder picker to register arbitrary local directories, live-scan (zero stale cache) Clado plugins, custom roles, Skills, Prompt commands, and Pi packages, and selectively install, resync, configure, or uninstall items.
+- **Real-Time Cross-Session & Background Streaming**: Broadcasts incremental `agent.stream` SSE events and overlays live in-progress runs on `/meta` and `/sessions`, restoring live token-by-token streaming, mid-run `steer`, and `stop` controls when personas wake each other.
+
 ## 0.6.0-beta.7 · Removed Built-in "Memory Scribe" Preset (Platform-Neutral Scheduler)
 
 - Removed the hardcoded built-in `MEMORY_SCRIBE_PRESET` / `auto_memory_scribe` preset and one-click Settings button so the core platform stays strictly neutral—providing only generic periodic scheduling (`onlyIfActive` zero-token skip) and 6-category system event subscriptions for users or dedicated future plugins to compose freely.

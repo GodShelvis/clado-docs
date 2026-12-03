@@ -1,5 +1,12 @@
 # 版本更新日志
 
+## 0.6.0-beta.8 · Pi 原生 MCP 加载与 `/reload` 热重载、独立 MCP 配置页、本地目录实时插件市场与跨会话实时流式输出
+
+- **Pi 1.x 原生 MCP 加载、Warm Session 池与 `session.reload()` 热重载**：完整挂载 Pi 内置 `mcp` / `codemode` / `tool-search` 扩展并调用 `session.bindExtensions()`，让 `mcp.json` 与外部 Pi 扩展真正注册进主会话与子代理工具列表；支持配置变更后自动触发 Pi 原生 `session.reload()` 热重载；原生拦截 `/reload`（返回实时已连接 `mcp__*` 工具清单）并透传所有 `/` 扩展与技能命令。
+- **独立「MCP 服务」配置页与插件参数注入**：设置中心新增独立「MCP 服务」页签，支持 Stdio / HTTP 可视化表单（`command`/`args`/`cwd`/`env`/`url`/`headers`/`timeout`/`exposure`）、`mcp.json` 原文编辑、已连接工具状态与一键热重载；同步支持 Clado 插件 `configuration.schema` 动态配置与任意插件/Pi 扩展的 `env`/`params` 参数注入。
+- **本地目录插件市场与实时扫描**：新增 `/library/plugin-sources` 与「本地目录与插件市场」页签，支持通过路径输入或本机目录浏览器注册任意本地目录，实时无缓存扫描 Clado 插件、自定义角色、Skill、Prompt 命令与 Pi 扩展包，并按需自由选择安装、重新同步或卸载。
+- **跨人设 / 后台会话实时流式输出**：新增 `agent.stream` SSE 增量事件流与 `overlayLiveSessions` 进行中快照叠加，跨会话互发或后台触发唤醒时可实时逐句渲染思考、工具与正文，并支持直接插话与停止。
+
 ## 0.6.0-beta.7 · 撤回平台内置「记忆记录专员」预设，保持自动化引擎中立
 
 - 彻底移除平台内置的「记忆记录专员」硬编码预设（`MEMORY_SCRIBE_PRESET` / `auto_memory_scribe` / 设置中心一键按钮）；平台仅提供完全中立的周期定时唤醒与 6 大类系统事件订阅底层原语，具体记忆工作流交由用户自定义或后续独立记忆插件实现。
