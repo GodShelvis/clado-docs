@@ -1,5 +1,12 @@
 # 版本更新日志
 
+## 0.6.0-beta.9 · 全新 16 目录架构设置中心、Pi 原生 Hooks 与权限安全引擎、Enter 默认发送及模型显示修复
+
+- **全新 5 大分组 · 16 个独立目录设置中心**：对标 ZCode / Claude Code / Codex / Zed，重构并模块化拆分至 `plugins/agent/settings.js`，提供左侧分组目录导航 + 实时搜索跳转 + 全局（`User`）/ 项目（`Project`）双层作用域切换，覆盖**常规配置、外观与个性化、供应商设置（13+ 官方预设 + 任意自定义兼容供应商 + 连通性探测）、模型与推理策略（模型白名单、按模型思考强度与压缩覆写、思考预算、重试与分支摘要）、智能体与角色（独立模型/思考/工具白黑名单）、记忆与规则（全局/项目 `AGENTS.md` + `.clado/rules/*.md`）、技能管理、斜杠命令、生命周期钩子、权限与安全、MCP 服务（支持一键导入 Claude Code/Cursor/Codex）、插件与本地市场、定时唤醒与订阅、归档与会话管理（导出 MD/JSON、快照回滚、批量清理）、项目与工作区管理、原始配置与运行诊断（Doctor）**。
+- **Pi 1.x 原生 Hooks 与权限安全引擎**：内置 `clado-guard-hooks` 扩展直连 Pi `tool_call` / `tool_result` / `input` / `before_agent_start` / `agent_end` / `session_*` 生命周期，支持 `PreToolUse` 退出码 `2` 或 JSON 阻断、Webhook/Prompt 注入与一键试跑，以及 `full-access` / `workspace-write` / `ask-before-write` / `read-only` 四档权限模式、细粒度 `Allow`/`Ask`/`Deny` 规则与 `shellEnvExclude` 密钥过滤。
+- **默认发送热键恢复为 `Enter`**：默认 `Enter` 发送、`Shift+Enter` 换行，`Ctrl/⌘+Enter` 作为可切换备选保留。
+- **修复 `beta.8` 模型显示与保存报错**：修复 `localStreamSessionId` 漏声明导致的 `ReferenceError`、补齐 `saveProviderConfig` 异步 `flush()` 并放开模型快切下拉上限至 50 项。
+
 ## 0.6.0-beta.8 · Pi 原生 MCP 加载与 `/reload` 热重载、独立 MCP 配置页、本地目录实时插件市场与跨会话实时流式输出
 
 - **Pi 1.x 原生 MCP 加载、Warm Session 池与 `session.reload()` 热重载**：完整挂载 Pi 内置 `mcp` / `codemode` / `tool-search` 扩展并调用 `session.bindExtensions()`，让 `mcp.json` 与外部 Pi 扩展真正注册进主会话与子代理工具列表；支持配置变更后自动触发 Pi 原生 `session.reload()` 热重载；原生拦截 `/reload`（返回实时已连接 `mcp__*` 工具清单）并透传所有 `/` 扩展与技能命令。
