@@ -1,5 +1,13 @@
 # 版本更新日志
 
+## 0.6.0-beta.10 · 工作区/插件级角色注册与严格校验、全量 MCP 清单与分身加载、模型级上下文窗口、供应商自由停用删除与字体升级
+
+- **工作区与插件/Pi 包级角色自动发现 & 完整 Schema 文档**：自动发现已安装 Clado 插件/Pi 包（`agents/*.{md,json}`、`roles/*.{md,json}`、`clado-role.json`、`roles.json`）及工作区（`.clado/roles/`、`.clado/agents/`、`.pi/agents/`、`.claude/agents/`）的角色定义，严格与手动 `/prompts` 斜杠命令和被动 `SKILL.md` 分离；`systemPrompt` 上限从 6,000 提升至 **64,000 字符**，并补齐完整 JSON / Markdown YAML Frontmatter Schema 文档。
+- **未知 `roleId` 严格报错**：`resolveRole`、新建会话、`clado_session_open` 与 `clado_session_send` 遇到未知 `roleId` 直接报错并列出全部可用角色，不再静默回退到 `architect`。
+- **主会话与分身会话统一加载插件/项目 MCP + 完整 MCP 服务清单**：统一合并插件自带 MCP、工作区 `.mcp.json`、Pi 扩展动态注册（`runtime.mcpServers`）、全局 `mcp.json` 与项目 `.pi/mcp.json`，在主会话与所有分身会话一致挂载；设置中心「MCP 服务清单」完整展示所有来源、已挂载 `mcp__*` 工具芯片并支持配置覆写与启停。
+- **修复 `Anthropic` 等环境变量供应商无法停用/删除 + 模型级上下文窗口**：新增 `~/.pi/agent/clado-providers-state.json` 支持任意预设/自定义供应商停用、删除与恢复，并显示凭据来源（如 `环境变量 ANTHROPIC_API_KEY`）；上下文窗口、最大输出、推理与视觉参数全面升级为**模型级别独立配置**。
+- **设置中心与编辑器字体升级**：引入 `--clado-font-sans` 与 `--clado-font-mono`（`JetBrains Mono` / `Fira Code` / `Cascadia Code` / `SF Mono` / `Menlo` / `Consolas`）全面优化编辑器可读性。
+
 ## 0.6.0-beta.9 · 全新 16 目录架构设置中心、Pi 原生 Hooks 与权限安全引擎、Enter 默认发送及模型显示修复
 
 - **全新 5 大分组 · 16 个独立目录设置中心**：对标 ZCode / Claude Code / Codex / Zed，重构并模块化拆分至 `plugins/agent/settings.js`，提供左侧分组目录导航 + 实时搜索跳转 + 全局（`User`）/ 项目（`Project`）双层作用域切换，覆盖**常规配置、外观与个性化、供应商设置（13+ 官方预设 + 任意自定义兼容供应商 + 连通性探测）、模型与推理策略（模型白名单、按模型思考强度与压缩覆写、思考预算、重试与分支摘要）、智能体与角色（独立模型/思考/工具白黑名单）、记忆与规则（全局/项目 `AGENTS.md` + `.clado/rules/*.md`）、技能管理、斜杠命令、生命周期钩子、权限与安全、MCP 服务（支持一键导入 Claude Code/Cursor/Codex）、插件与本地市场、定时唤醒与订阅、归档与会话管理（导出 MD/JSON、快照回滚、批量清理）、项目与工作区管理、原始配置与运行诊断（Doctor）**。

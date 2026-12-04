@@ -6,8 +6,8 @@ Clado unifies **all role sessions** into a single peer pool—no rigid hierarchi
 
 - **`clado_session_list(sinceMinutes?)`**: Lists active workspace sessions, optionally filtered to sessions active within the last `N` minutes (e.g., last 20 minutes).
 - **`clado_session_read(sessionId, limit?)`**: Reads recent dialogue turns and tool traces from a peer session on demand.
-- **`clado_session_open(roleId, title?, reuseLatest?)`**: Finds or creates a peer session for any built-in or custom role.
-- **`clado_session_send(targetSessionId?, targetRoleId?, message, wait?)`**: Sends a collaboration message to a peer session—waking it if idle or steering it live if currently running.
+- **`clado_session_open(roleId, title?, reuseLatest?)`**: Finds or creates a peer session for any built-in, plugin-bundled, workspace, or global role (throws an explicit error listing available roles if `roleId` is unknown).
+- **`clado_session_send(targetSessionId?, targetRoleId?, message, wait?)`**: Sends a collaboration message to a peer session—waking it if idle or steering it live if running. Peer sessions mount the exact same plugin-bundled, workspace, and global MCP servers as the primary session.
 
 ## Progress Guard & Global Stop All
 
