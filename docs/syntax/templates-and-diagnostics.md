@@ -1,28 +1,30 @@
 # 模板继承与诊断校验
 
-Clado 内置了 7 套开箱即用的研发与测试模板，并配备了实时解析诊断引擎，让 AI 和团队按统一工程规范产出高质量画布。
+Clado 内置了 **8 套**开箱即用的研发与测试模板（每套均声明 `defaultView`、`growthStyle` 与 `headingRoles` 前置契约），并配备实时解析诊断引擎。
 
-## 模板三级继承机制
+## 模板多级继承机制
 
-当你或 AI 调用 `clado_templates list` / `read` 时，Clado 按以下优先级自动合并模板（同名模板高优先级覆盖低优先级）：
+调用 `clado_templates list` / `read` 时，Clado 按以下优先级合并模板（同名高优先级覆盖低优先级）：
 
-1. **当前工作区项目模板**：`<工作区>/.clado/templates/*.md`
-2. **逐层上级目录模板**：父级团队/组织仓库中的 `.clado/templates/`
+1. **当前工作区项目模板**：`<工作区>/.clado/templates/*.{md,mdc}`
+2. **逐层上级目录模板**：父级项目仓库中的 `.clado/templates/`
 3. **本机用户模板库**：`~/.clado/templates/`（执行 `clado install` 或 `clado init` 自动准备）
+4. **插件贡献模板**：已安装插件在 `clado-plugin.json` 中通过 `contributes.templates` 声明的模板
 
-### 内置官方模板一览
+### 内置官方模板一览（8 套）
 
-| 模板 ID | 名称 | 推荐默认视图 | 适用场景 |
-| --- | --- | --- | --- |
-| `call-chain` | 调用链路 | 卡片视图 | 追踪入口契约 → 应用层 → 领域层 → DAO/SQL 的真实调用链 |
-| `business-flow` | 业务流程 | 卡片视图 | 端到端业务流转、角色泳道、异常分支与补偿策略 |
-| `data-design` | 数据设计 | 卡片视图 | 表结构、字段契约、主外键与状态机流转 |
-| `requirement-overview` | 需求总览 | 卡片视图 | 需求背景、核心范围、验收标准与变更清单 |
-| `system-state` | 系统现状 | 卡片视图 | 长期演进的系统架构归档与模块职责边界 |
-| `mind-expansion` | 思维发散 | 脑图视图 | 方案对比、头脑风暴与多维度拆解 |
-| `test-cases` | 测试用例 | 脑图视图 | 按功能模块 → 正常流 / 边界条件 / 异常流 / 回归检查点组织用例树 |
+| 模板 ID | 名称 | 默认视图 | 生长模式 | 适用场景 |
+| --- | --- | --- | --- | --- |
+| `requirement-overview` | 需求总览 | `cards` | `seed-first` | 需求背景、核心范围、验收标准与变更清单 |
+| `api-design` | 接口设计 | `cards` | `seed-first` | 接口路径、入参/出参契约、错误码、鉴权与幂等 |
+| `business-flow` | 业务流程 | `cards` | `seed-first` | 端到端业务流转、角色泳道、异常分支与补偿策略 |
+| `call-chain` | 调用链路 | `cards` | `panorama` | 追踪入口契约 → 应用层 → 领域层 → DAO/SQL 的真实调用链 |
+| `data-design` | 数据设计 | `cards` | `seed-first` | 表结构、字段契约、主外键与状态机流转 |
+| `test-cases` | 测试用例 | `cards` | `seed-first` | 按功能模块 → 正常流 / 边界条件 / 异常流 / 回归检查点组织 |
+| `mind-expansion` | 思维发散 | `mindmap` | `seed-first` | 方案对比、头脑风暴与树状多维度拆解 |
+| `system-state` | 系统现状 | `cards` | `panorama` | 长期演进的系统架构归档与 ADR 决策记录 |
 
-通过 MCP `clado_templates` 的 `pull` / `push` 动作，可以随时在项目库与本机用户库之间同步自定义模板。
+通过 MCP `clado_templates` 的 `pull` / `push` 动作，可随时在项目库与本机用户库之间同步自定义模板。
 
 ## 实时解析诊断规则
 

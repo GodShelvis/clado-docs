@@ -1,5 +1,14 @@
 # 版本更新日志
 
+## 0.6.0-beta.11 · 多话题群聊与 Room Event Bus、子工作区与工作流、8 分组设置中心、统一品牌与 PWA 独立窗口
+
+- **多话题群聊与 Room Event Bus**：工作区内置主群 `room_main` 并支持新建多个话题群，统一**按群归档/恢复**与导出 MD/JSON；每群唯一 `main` 主控成员（未 `@` 时默认承接），每成员独立标识色圆点与彩色名字（无字母头像），用户消息采用极简中性灰气泡与柔和圆形 `↑` 发送按钮。
+- **纯 `@` 成员 / `#` 引用 / `/` 命令分离与群成员管理**：三类触发器均支持 `↑↓` / `Enter` / `Tab` / `Esc` 键盘导航（`@所有人`、首次 `@` 自动拉入预设人设、`+ 成员` 手动克隆同人设多实例）；右键成员名或成员栏支持 `@ TA`、本群临时改名与临时人设微调（不改全局）、设为 `main`、只看 TA 与移出本群。
+- **非空引用回复、活动条、运行中插话与 40 条内存窗口**：支持文本/图片/卡片/文件/链接/工具调用的非空摘要引用与点击跳转闪烁；输入框上方细条实时显示运行中成员与单成员停止；运行中 `@` 自动 `steer` 插话，Agent 群内 `@` 接力（跳数上限 2）；前端保留最近 40 条并支持上滑懒加载与自动卸载；Room Event Bus 区分 `room_public` 与 `internal_trace`，预留外部渠道字段与跨群 MCP 读取。
+- **子工作区创建、工作流引导包、8 套模板与 Seed-First**：支持在已打开的父项目中直接新建子工作区（画布与群聊存子目录 `.clado/`，源码读写指向父项目根目录）；内置 4 套工作流引导包与插件 `contributes.workflows`/`contributes.templates`；新增 `api-design.mdc`（共 8 套内置模板），全部补齐 `defaultView`/`growthStyle`/`headingRoles`；平台注入上下文升级为 Seed-First 渐进生长，完整参考手册 `docs/agent-reference.md` 覆盖全部节点与细节。
+- **设置中心 v3（8 大分组）与类型化插件配置槽位**：16 目录整合为 8 分组（兼容全部旧 Tab 跳转），供应商 → 模型列表 → 单模型参数改为纯白 2px 引导线行内展开；Ajv 注册 `x-widget` / `x-secret` / `enumLabels` / `placeholder` / `unit` / `order` / `group` / `x-clado` 渲染强类型插件配置表单。
+- **统一品牌视觉、脑图树线与 PWA 独立窗口**：统一全站 Clado 图标与克制玻璃令牌，加深暗色卡片顶条与连线蓝度；脑图视图仅绘制父子层级树线；新增 `/manifest.webmanifest`、`/clado-icon.svg` 与 `/sw.js` 支持 Edge / Chrome 安装为独立窗口应用。
+
 ## 0.6.0-beta.10 · 工作区/插件级角色注册与严格校验、全量 MCP 清单与分身加载、模型级上下文窗口、供应商自由停用删除与字体升级
 
 - **工作区与插件/Pi 包级角色自动发现 & 完整 Schema 文档**：自动发现已安装 Clado 插件/Pi 包（`agents/*.{md,json}`、`roles/*.{md,json}`、`clado-role.json`、`roles.json`）及工作区（`.clado/roles/`、`.clado/agents/`、`.pi/agents/`、`.claude/agents/`）的角色定义，严格与手动 `/prompts` 斜杠命令和被动 `SKILL.md` 分离；`systemPrompt` 上限从 6,000 提升至 **64,000 字符**，并补齐完整 JSON / Markdown YAML Frontmatter Schema 文档。
