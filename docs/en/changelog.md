@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-beta.13 · Fixed Main Workspace `hub-staging` Redirect, Translucent Glass Blue-Text Aesthetics & Folder-Picker Sub-Workspace Modal
+
+- **Fixed `clado start` Redirecting to `~/.clado/hub-staging`**: Removed the legacy `hub-staging` fallback so running `clado start` in any directory always mounts `process.cwd()` as the main workspace. Scoped `hubMode` strictly to the root URL when no root canvases exist yet so opening a sub-workspace (`?workspace=...`) never pops back to the lobby.
+- **Translucent Glass + Crisp Blue Text (Light & Dark)**: Replaced muddy grey `--clado-ui-prism-*` surfaces with clear frosted glass + crisp blue text (`#1d4ed8` light / `#93c5fd` dark) and hairline blue rims, and added frosted glass `backdrop-filter` to primary buttons and custom dropdown menus (`.clado-cselect-menu`).
+- **Dedicated Glass Modal for Creating Sub-Workspaces**: Replaced the inline horizontal bar with a persistent liquid-glass modal (`#clado-subws-modal`) immune to background `clado:meta-updated` re-renders, featuring **1. Pick or Create Folder** (browse/select/drill into folders inside the current main workspace, or type a new relative folder name) and **2. Choose Starter Workflow (Team Bundle)** as clearly labeled 2-column cards.
+
 ## 0.6.0-beta.12 · Per-Member Model & Context Linkage, Auto-Fetch Provider Models, Secondary Vision Fallback, Team Bundles, Official Presets Toggle & Full-Screen Settings
 
 - **Per-Member Model & Context Linkage**: Fixed `usage` event attribution in group chats so each member's context usage updates its own `sessionId` instead of overwriting `main`. Clicking a member filter chip switches the footer model chip and context meter to that member (picking a model sets that member's per-room temp model). Clicking the context meter opens a full-room member breakdown with per-member model, context usage bar, and **Compact** button. Added a per-room temporary model dropdown to the member right-click editor, switched the composer attach icon to a file icon, and fixed the macOS collapsed bar button styling and resize-handle overlap.
