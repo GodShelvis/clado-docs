@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0-beta.16 · Fixed `escapeHtml` Boot Crash & Settings Button, Cross-Platform Sub-Workspace Path Guard, Native OS Folder Picker, Empty-Dir Homepage & Real Chrome E2E
+
+- **Fixed Fatal Boot Crash (`escapeHtml is not defined`)**: Replaced all 24 `escapeHtml` calls in Workbench rendering with `escHtml`, restoring homepage **Settings**, right-hand chat dock, and Workbench tabs.
+- **Fixed False "Must Be Inside Parent Directory" Error**: Added `canonicalizeDir` + `relativeInsideDir` to normalize Windows backslashes (`\`), case-insensitive drive/folder paths, macOS symlinks (`/var` → `/private/var`), and absolute child paths, raising max nesting depth to 8.
+- **Native OS Folder Picker for Creating Sub-Workspaces**: Replaced the custom in-modal folder list with a native OS folder chooser (`osascript` Finder on macOS, `FolderBrowserDialog` on Windows, `zenity`/`kdialog` on Linux) rooted at the main project with native New Folder support.
+- **Fixed Empty Directory Skipping Homepage + Added Real Chrome E2E**: Enabled `hubMode` for `clado start <any-dir>` and empty workspace switches with immediate `#clado-lobby` rendering, and added headless Chrome CDP E2E tests (`test/browser-e2e.test.js`) asserting zero browser exceptions.
+
 ## 0.6.0-beta.15 · Left Floating Workbench & Panel Slot Protocol, 3-Tier Group Chat Visibility, Ephemeral Subagents & 12 Blocking Bug Fixes
 
 - **Left Floating Workbench Panel & Standardized `window.CladoPanelSlots` Protocol**: Adds a quiet **Workbench** trigger pill beside the bottom-left directory pill (keeping the left screen edge 100% clean). The floating panel never auto-pops, never dismisses on outside canvas clicks, preserves mounted DOM state when hidden, and drags/resizes freely up to the chat dock's left edge. Ships 3 built-in slots ready for future plugin extraction: **File Tree (`files`)** with lazy root expansion & plain UTF-8 text viewer + line numbers (`/library/fs-tree`, `/library/fs-file`), **File Diff (`diff`)** for all AI-edited workspace files, and **Execution Inspector (`inspector`)** for ephemeral subagents (with live Stop) and full tool call arguments/results.
