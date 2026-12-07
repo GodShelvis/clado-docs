@@ -1,5 +1,21 @@
 # 版本更新日志
 
+## 0.6.0-beta.18 · 卡片插槽 v2 与持久化画布总线、工作台面板插槽 v2、卡内实时流式打字、4 分组设置中心与模板库、专家可携带私有成长经验、AI 按工作流生成团队及 5 项体验修复
+
+- **卡片插槽 v2 与持久化画布总线（`window.clado` / `window.host` + `clado_ui_state`）**：
+  - 卡片内 ` ```ui ` 沙盒内置 `window.clado`（别名 `window.host`）SDK：支持 `state.get/set/patch/on` 持久化共享状态（落盘 `.cladospace/ui-state/<file>.json`，刷新不丢失，离线 HTML 自动优雅降级）、`emit/on` 跨卡广播、`context`/`onContext`、`setHeight(px)`（80–2400px 自适应撑高）、`focusCard(path)`、`pulseEdge(from, to)` 连线脉冲高亮、`openCode(ref)` 直达工作台源码与 `askExpert(msg)` 联动群聊；
+  - 新增 ` ```ui { chrome: false } ` 无顶栏嵌卡模式与明暗主题热同步（切主题不重载 iframe 状态）；新增 `clado_ui_state` Agent 工具与 `/library/ui-state` HTTP/SSE 接口实现 AI 与画布组件双向实时联动。
+- **工作台面板插槽 v2（`contributes.panels` + `clado_panel_open`）**：
+  - 插件可在 `clado-plugin.json` 声明 `contributes.panels` 在工作台标签栏注册全尺寸 `iframe` 或自定义 DOM 面板，开放同源 CSP `connect-src` 并提供 `window.CladoPanelSlots.channel` / `clado-panel:rpc` 通道直连后端 HTTP、`/mcp`、Canvas Bus 与群聊 Agent；
+  - 新增 `clado_panel_open` Agent 工具支持 AI 主动打开工作台并定位至指定面板；默认工作台尺寸放宽至 `680×660`，并通过 `setPointerCapture` 与拖拽期间禁用 iframe 指针拦截彻底修复拖曳缩放卡死问题。
+- **卡内实时逐字流式编辑预览**：实时解析 `toolcall_delta` 增量参数（55ms 节拍），覆盖 `clado_create`/`clado_update`/`clado_nodes`/`clado_documents`，编辑已有卡片时直接在画布目标卡片内逐字流式展示并带光标呼吸效果。
+- **4 分组设置中心、模板库 CRUD 与专家可携带成长体系**：
+  - 左侧导航重排为 **工作区与系统（常规与外观 → 工作区与空间）→ 模型底座（供应商与模型）→ 团队与专家（团队库与预设 → 专家库与规范）→ 能力组件（模板库 → 技能与命令 → MCP 服务 → 插件与市场 → 钩子与权限）**；
+  - 新增完整 **模板库** 可视化增删改（覆盖 `defaultView`/`growthStyle`/`headingRoles`/`recommendedBlocks`/`hard_constraints`/`soft_constraints`/`starter`），专家支持绑定优先与禁用模板；
+  - 新增默认关闭的 **专家成长与私有经验（Opt-in）**：专家私有经验仅归其个人所有并随专家跨团队、跨项目携带（工作区专家可一键「升为全局」带走全部经验），核心 `systemPrompt` 永久冻结不覆写；支持轻量模型增量复盘、带证据摘录的 Diff 提案审批、一键抽离通用流程为共享技能 Skill、手动录入与一键版本回滚。
+- **首次使用模型引导与领域无关的「AI 按工作流生成团队」**：未配置模型时首页清晰引导「第一步：先配置模型」；新建空间弹窗新增「AI 按工作流生成团队」，用自然语言描述任意行业/生活/研发工作流即可生成 2–4 位专家与主控专家并支持在线微调后一键保存选用。
+- **5 项高频体验与视觉细节修复**：统一 macOS/Windows 跨平台系统与等宽字体栈（补齐 `Segoe UI` / `Microsoft YaHei UI` / `Cascadia Mono` / `Consolas`）；修复聊天用户气泡 `.clado-user-wrap` 缺失导致左右跳动并精修浅/深色气泡配色；去除群聊上方实时活动条灰色背景实现真正纯透明；修复 AI 流式输出时向上滑动阅读被强制拉回底部的问题。
+
 ## 0.6.0-beta.17 · 统一领域语言（工作区 / 空间 / 团队 / 专家 / 群组）、三层目录物理隔离（`~/.clado/agent` · `.clado` · `.cladospace`）、5 层设置中心与专家能力装配、Windows 选目录修复及消除重复选团队
 
 - **统一核心领域模型与术语**：全站交互、设置中心与文档统一为 **工作区（Workspace）→ 空间（Space）→ 团队（Team）→ 专家（Expert）→ 群组（Group）**；新建空间弹窗内置 **「+ 新建团队」** 与 **「+ 新建专家」** 引导，可直接复用已有团队或就地新建专家（编写提示词与分工）并组成新团队写入工作区库。
