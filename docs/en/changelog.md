@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0-beta.19 · Hotfix for Multi-Card Wire Canvas Crash & Space `ui-state` Path Split, End-to-End Plugin Contributes & Live Hot-Reload, Inline Script Panel CSP & 5 Stability/UX Fixes
+
+- **P0 Fix · Multi-Card + Wire Canvas Crash (`drawWires`)**: Fixed `drawWires()` reading `canvasRecords` before `canvas-focus.js` initialized it after `build()`, which caused canvases with links to stall on loading; added defensive guards in `library-canvas.js` and a permanent real-Chrome E2E test rendering a 2-card + 1-wire canvas.
+- **P0 Fix · Panel RPC & UI-State `withWs is not defined`**: Replaced all 4 `withWs(...)` references in `library.js` with `withWorkspace(...)`, restoring `panelChannel.request`/`callMcp` and UI-state hydration/writes.
+- **P0 Fix · Space `/library/ui-state` Storage Split**: Switched `/library/ui-state` to prefer `target.ctx?.state`, aligning HTTP and `clado_ui_state` tool writes inside `.cladospace/ui-state/` without creating stray `.clado/` dirs in Spaces.
+- **End-to-End Plugin Contributes + Inline Script CSP + Live Hot-Reload**: Connected `contributes.mcp`, `contributes.personas`, `contributes.panels`, `contributes.mounts`, `contributes.workflows`, plus plugin `templates/`, `skills/`, and `prompts/`/`commands/` end-to-end with automatic Global/Workspace → Space inheritance; added `'unsafe-inline'` to sandboxed plugin `script-src` CSP; broadcast SSE `plugins.updated` on install/uninstall so Workbench tabs hot-reload without refreshing the page.
+- **5 Stability & UX Fixes**: Added process-level `unhandledRejection`/`uncaughtException` guards; raised symbol walk depth to 14 with `File.java:42` routing and line jump; fixed lobby search rebuilding DOM mid-IME composition; respected empty `workflows`/`roles` arrays when all official presets are disabled.
+
 ## 0.6.0-beta.18 · Card UI Slots v2 & Persistent Canvas Bus, Workbench Panel Slots v2, Real-Time In-Card Streaming, 4-Group Settings & Template Library, Portable Expert Evolution, AI Team Generator & 5 UX Fixes
 
 - **Card UI Slots v2 & Persistent Canvas Bus (`window.clado` / `window.host` + `clado_ui_state`)**:

@@ -1,5 +1,13 @@
 # 版本更新日志
 
+## 0.6.0-beta.19 · 紧急修复双卡连线画布崩溃与空间 `ui-state` 目录分裂、全量插件贡献点接通与安装热更新、面板内联脚本 CSP 及 5 项体验修复
+
+- **P0 修复 · 双卡+连线画布渲染崩溃与 `library-canvas.js` 守卫**：修复 `drawWires()` 在首次 `build()` 时提前读取尚未初始化的 `canvasRecords` 导致白屏卡在「加载画布…」的严重回归，并在真实无头 Chrome E2E 中新增双卡连线画布渲染回归检查。
+- **P0 修复 · 面板 RPC 与状态通道 `withWs is not defined`**：修复 `library.js` 4 处 `withWs(...)` 误写为 `withWorkspace(...)`，恢复工作台面板 RPC 通道与画布状态读写/水合。
+- **P0 修复 · 空间内 `/library/ui-state` 读写路径分裂**：改为优先使用 `target.ctx?.state`，使 HTTP `/library/ui-state` 与 Agent `clado_ui_state` 工具统一持久化在 `.cladospace/ui-state/`。
+- **插件生态全贡献点打通 + 面板内联脚本 CSP + 安装即热加载**：完整接通 `contributes.mcp` / `contributes.personas` / `contributes.panels` / `contributes.mounts` / `contributes.workflows` 与插件 `templates/`、`skills/`、`prompts/`/`commands/`，支持全局与工作区插件自动继承至全部空间；插件资产 CSP `script-src` 开放 `'unsafe-inline'`；安装/卸载插件时自动广播 SSE `plugins.updated`，工作台无需刷新页面即刻热加载面板标签。
+- **稳定性与高频体验修复**：新增 `unhandledRejection` / `uncaughtException` 进程兜底；符号解析深度放宽至 14 层并完整支持 `File.java:42` 行号直达；修复大厅搜索框打断中文输入法拼音的问题；修复关闭全部官方预设团队后被硬编码 fallback 覆盖的问题。
+
 ## 0.6.0-beta.18 · 卡片插槽 v2 与持久化画布总线、工作台面板插槽 v2、卡内实时流式打字、4 分组设置中心与模板库、专家可携带私有成长经验、AI 按工作流生成团队及 5 项体验修复
 
 - **卡片插槽 v2 与持久化画布总线（`window.clado` / `window.host` + `clado_ui_state`）**：
