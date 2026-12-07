@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0-beta.17 · Unified Domain Model (Workspace / Space / Team / Expert / Group), 3-Tier Directory Isolation (`~/.clado/agent`, `.clado`, `.cladospace`), 5-Layer Settings & Per-Expert Capabilities, Windows Folder Picker Fix & Zero Duplicate Team Prompt
+
+- **Unified Domain Language & Guided Space Creation**: Standardized terminology across UI, Settings Center, and docs around **Workspace → Space → Team → Expert → Group**. The New Space modal now includes inline **+ New Team** and **+ New Expert** builders (with prompt & responsibility boundaries) alongside instant reuse of existing Teams.
+- **Clean 3-Tier Directory Isolation (Zero `.pi` Conflict)**: Moved Clado's global config directory to `~/.clado/agent/` with one-time read-only migration from legacy `~/.pi/agent/` (never mutates external `.pi`); consolidated all Workspace config writes into `<workspace>/.clado/`; isolated Spaces into `<space>/.cladospace/` (`space.json`, `doc/`, `sessions/`). Running `clado start <space-dir>` automatically detects `.cladospace/`, mounts the parent Workspace, and opens `/?workspace=<spaceId>` directly (backward-compatible with legacy `.clado/workspace.json`).
+- **Fixed Windows Folder Picker & Eliminated Duplicate Team Prompt**: Removed the `.NET Core`-only `UseDescriptionForTitle` property that crashed PowerShell 5.1 / .NET 4.8 and added UTF-8 output encoding + topmost owner activation so Windows `FolderBrowserDialog` opens reliably. Creating a Space with a chosen Team now initializes `room_main` immediately and propagates `teamId` to the browser so Spaces open straight to collaboration without re-prompting.
+- **5-Layer Settings Center & Per-Expert Capability Assembly**: Reorganized Settings navigation into **Model Foundation → Capabilities (Skills & Commands / MCP / Plugins / Hooks & Permissions) → Experts → Teams → Workspace & System**. Experts default-inherit all global/workspace capabilities and support per-expert allowlist/denylist trimming for tools, skills, commands, MCP servers, plugins, plus exclusive lifecycle hooks wired directly into the Pi runtime.
+
 ## 0.6.0-beta.16 · Fixed `escapeHtml` Boot Crash & Settings Button, Cross-Platform Sub-Workspace Path Guard, Native OS Folder Picker, Empty-Dir Homepage & Real Chrome E2E
 
 - **Fixed Fatal Boot Crash (`escapeHtml is not defined`)**: Replaced all 24 `escapeHtml` calls in Workbench rendering with `escHtml`, restoring homepage **Settings**, right-hand chat dock, and Workbench tabs.
