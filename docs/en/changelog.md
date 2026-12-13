@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0-beta.20 · Strict Timeline Bubble Splitting, Composer-Top Live Progress Popover, Right-Click Quote, Guaranteed Error Reply Bubbles, Unified "Poke" Wakeup Loop & Card Wire-Crossing Fix
+
+- **Strict Timeline Bubble Splitting**: When another member or user posts in the room while Member A is mid-turn (streaming or running tools), Member A automatically finalizes its first bubble and opens a fresh bubble strictly below the interrupting message, keeping **All** and **Single-Member** timelines consistent.
+- **Cleaner Message Header + Right-Click Quote**: Rearranged agent bubble headers to `[● Member Name  Time]` on the left and a single collapsed `[Thinking · N Tools ▾]` trace pill on the far right; removed inline Reply buttons from message rows in favor of a right-click context menu (`Quote` / `Copy`).
+- **Composer-Top Live Progress Popover + Guaranteed Error Bubbles**: Moved the active-member strip inside the top of `.clado-composer` (2-section panel layout); clicking any active member chip opens an upward popover showing ONLY that member's current-turn collapsible thinking and tool calls (with Workbench inspector link & Stop). Provider/model failures now always persist and render a visible error reply bubble with failure details and one-click Retry.
+- **Unified "Poke" Wakeup Loop (`REQ-008a` + Group Chat UI)**: Introduced the unified `pokeMember()` primitive with 4 built-in guardrails (auto-chain depth cap of 6, busy-member coalescing into 1 wakeup, idempotent dedupe, and user stop-generation circuit breaker), fixing `assignedByMemberId` overwrite on task updates, adding `review` status with forgot-to-mark-done auto-poke safety net, `clado_poke` tool, `actionType: 'poke'` automations, and subtle centered grey WeChat-style poke lines + double-click/context-menu poke in group chat.
+- **Card Layout Wire-Crossing Fix & Runtime Optimizations (PR #1 / #2)**: Fixed right-column port ordering inversion (`B/C/D → D/C/B`) that caused crossed wires in Cards view; normalized permission `ask` prompts through `ask_user` and eliminated redundant post-commit snapshot scans.
+
 ## 0.6.0-beta.19 · Hotfix for Multi-Card Wire Canvas Crash & Space `ui-state` Path Split, End-to-End Plugin Contributes & Live Hot-Reload, Inline Script Panel CSP & 5 Stability/UX Fixes
 
 - **P0 Fix · Multi-Card + Wire Canvas Crash (`drawWires`)**: Fixed `drawWires()` reading `canvasRecords` before `canvas-focus.js` initialized it after `build()`, which caused canvases with links to stall on loading; added defensive guards in `library-canvas.js` and a permanent real-Chrome E2E test rendering a 2-card + 1-wire canvas.
