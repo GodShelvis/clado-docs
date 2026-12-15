@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0-beta.25 · Start with a goal
+
+- Connect a model on first use. Existing spaces remain accessible. Pause the welcome animation or use the system reduced-motion preference.
+- Describe a goal, review suggested roles and the lead, or choose an existing team. A single expert can handle simple work. The web development example is optional.
+- New goal-based spaces open with a Markdown brief, team responsibilities and an unchecked delivery checklist. Review the draft in group chat before sending it. Desktop chat leaves room for the canvas.
+- Creating a goal-based space cannot overwrite an existing space. Existing documents, rooms and the original creation API remain compatible.
+
 ## 0.6.0-beta.24 · Pixel-Faithful Studio v2 Blueprint Alignment (Centered 800px Settings, Compact Horizontal Segmented Controls, Pill Toggle Switches, Experience Banner Button Fix & Lobby/Empty-State Polish)
 
 - **Settings Center Aligned Pixel-for-Pixel to Studio v2 Blueprint**: Unified cobalt `#2563eb` brand tokens and deep obsidian `#0c1018` / `#121722` dark surfaces; porcelain `#f4f6fb` sidebar with elevated pure-white active nav items, unified top-bar (`Official Logo + Settings + Back to Canvas`), and a clean bottom-separated `Developer Options` item; centered 800px content column with flush-left compact sub-pills; rebuilt `Appearance & Fonts` into single-line horizontal rows with right-aligned segmented controls; upgraded `Memory & Experience` checkboxes to sleek pill toggle switches with a dedicated status + manual organize row and 3-block summary rows.
