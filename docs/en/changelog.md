@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-beta.24 · Pixel-Faithful Studio v2 Blueprint Alignment (Centered 800px Settings, Compact Horizontal Segmented Controls, Pill Toggle Switches, Experience Banner Button Fix & Lobby/Empty-State Polish)
+
+- **Settings Center Aligned Pixel-for-Pixel to Studio v2 Blueprint**: Unified cobalt `#2563eb` brand tokens and deep obsidian `#0c1018` / `#121722` dark surfaces; porcelain `#f4f6fb` sidebar with elevated pure-white active nav items, unified top-bar (`Official Logo + Settings + Back to Canvas`), and a clean bottom-separated `Developer Options` item; centered 800px content column with flush-left compact sub-pills; rebuilt `Appearance & Fonts` into single-line horizontal rows with right-aligned segmented controls; upgraded `Memory & Experience` checkboxes to sleek pill toggle switches with a dedicated status + manual organize row and 3-block summary rows.
+- **Chat Dock Experience Banner & Cobalt Active Accents**: Fixed broken button class typo on the 60-second Experience Confirmation Banner so `稍后处理` (crisp porcelain) and `采纳经验` (solid cobalt `#2563eb`) render cleanly in both light and dark modes; upgraded active group-chat filter pills and circular send button to solid cobalt `#2563eb`.
+- **Lobby & Empty-State Polish**: Softened the top model onboarding banner border, added the `3 秒上手` badge and dot-grid miniature card preview backdrop, elevated Lobby primary CTAs to solid cobalt buttons, and added responsive right padding on wide screens so the empty-state team picker never clips behind the open Chat Dock.
+
 ## 0.6.0-beta.23 · Authentic Clado Logo Restored, Deeper Dark Canvas & Softer Dot Grid, Windows ClearType Font Calibration & Local Custom Font Slot, 3-Second Lobby Quick-Start, Humanized Default-On Infinite Memory & 8-Section Zero-Modal Settings
 
 - **Authentic Official Clado Logo + Deeper Dark Canvas & Subtler Dot Grid**: Restored the official Clado SVG brand logo consistently across the Lobby, top-left canvas pill, and Settings sidebar; deepened dark canvas background from `#0b0e14` to `#05070b` (`#11151e` surfaces) and softened canvas dot opacity to `0.055` (light) / `0.042` (dark) for calmer extended reading.
