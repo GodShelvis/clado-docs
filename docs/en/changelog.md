@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0-beta.26 · Group chat, canvas and long-term memory
+
+- Dock, resize, float or collapse chat. The goal and delivery controls float over the desktop canvas. Review records track the canvas revision and flag changes for another review.
+- Filtering by member only changes the history view. Messages go to the group lead by default. Use @ to address members. New drafts ask the team to discuss the plan and acceptance criteria before acting.
+- Search the wider settings view with Ctrl / ⌘ + K. Jump to the marketplace, skills, commands, hooks, templates and archives. Closing settings submits pending edits.
+- Plugin forms support multiple selections, JSON validation, conditional fields and password replacement. The settings form and sandbox no longer receive marked private values. Update plugins that relied on them. Protect the local configuration files, which still store these values.
+- Long shared memories use a bounded selection and keyword recall alongside pinned instructions. Failed archiving leaves the original entry intact.
+
 ## 0.6.0-beta.25 · Start with a goal
 
 - Connect a model on first use. Existing spaces remain accessible. Pause the welcome animation or use the system reduced-motion preference.
