@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0-beta.27 · Plan approval, work memory and canvas delivery
+
+- Group leads can propose steps and acceptance criteria. Reviewers can attach files and test reports, with a new review requested when files change.
+- Export the current canvas as Markdown or a single HTML file from the workspace toolbar. Review the source and embedded local images before sharing. External links still require a connection. Interactive plugins fall back to document content.
+- Inspect task outcomes, recall history and expert rule changes. Review private instructions before sharing a full team package.
+- Configure plugins, open contextual views on demand, style canvases and roll back compatible local updates.
+- Back up project and space memory directories before upgrading. When an existing v1 ledger first splits into pages, Clado keeps decisions-v1.backup.json. Older clients cannot read the new index directly.
+
 ## 0.6.0-beta.26 · Group chat, canvas and long-term memory
 
 - Dock, resize, float or collapse chat. The goal and delivery controls float over the desktop canvas. Review records track the canvas revision and flag changes for another review.
