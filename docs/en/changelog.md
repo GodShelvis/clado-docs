@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0-beta.28 · Multiple projects, experience review and selection export
+
+- Run `clado start ./alpha ./beta` to open local projects on separate ports with independent MCP endpoints. Returning to a project in the same tab can restore the last workspace and canvas.
+- During memory compaction, Clado can compare recent observations for the same expert in the same group. Similar records share a recall slot. Conflicting records cannot be promoted until reviewed. Inspect the evidence or unlink a pair in the knowledge view.
+- With a compatible plugin installed, right-click a card to open an interactive view. The view can read only that card and its descendants. Closing it leaves the Markdown intact.
+- Export selected nodes and their descendants as Markdown or offline HTML, or switch back to the full canvas. Edit the heading outline and save it as a project template.
+- Choose files mentioned in completed tasks from the current group. Clado calculates file hashes when you confirm acceptance.
+
 ## 0.6.0-beta.27 · Plan approval, work memory and canvas delivery
 
 - Group leads can propose steps and acceptance criteria. Reviewers can attach files and test reports, with a new review requested when files change.
