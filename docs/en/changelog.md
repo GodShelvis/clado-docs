@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0-beta.30 · Canvas connection fix
+
+- Edges follow moving cards when the chat panel or window changes width. This version includes all Beta.29 changes.
+
 ## 0.6.0-beta.29 · Group approvals, acceptance and plugin fixes
 
 - Keep proposal replies in the current workspace when a parent project is unavailable or a legacy layout prevents sharing. Expired questions no longer intercept subsequent messages. Failed approvals are never replayed.
