@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0-beta.29 · Group approvals, acceptance and plugin fixes
+
+- Keep proposal replies in the current workspace when a parent project is unavailable or a legacy layout prevents sharing. Expired questions no longer intercept subsequent messages. Failed approvals are never replayed.
+- Accepting a delivery collapses chat. Reopen it to read history or request a change to resume input. This UI behavior does not stop running tasks or automation.
+- Find project switching, workspaces, themes, exports and settings in the workspace menu. Archive or restore workspaces from Home. Files remain in place and a task summary is recorded locally. Group archive controls now have text labels.
+- Refined dark chat surfaces, initials, transitions, task filters and memory activity indicators. Settings show the current project and workspace, with scope labels for project skills and scheduled rules.
+- Compact plugin grids, fewer scans during installation and removal, and corrected source management. Directory imports skip unrelated build files while enforcing manifest, path and permission checks.
+
 ## 0.6.0-beta.28 · Multiple projects, experience review and selection export
 
 - Run `clado start ./alpha ./beta` to open local projects on separate ports with independent MCP endpoints. Returning to a project in the same tab can restore the last workspace and canvas.
