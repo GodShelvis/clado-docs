@@ -6,10 +6,10 @@ Clado 内置了 **8 套**开箱即用的研发与测试模板（每套均声明 
 
 调用 `clado_templates list` / `read` 时，Clado 按以下优先级合并模板（同名高优先级覆盖低优先级）：
 
-1. **当前工作区项目模板**：`<工作区>/.clado/templates/*.{md,mdc}`
+1. **当前工作区项目模板**：`.clado/templates/` 或子工作区的 `.cladospace/templates/`
 2. **逐层上级目录模板**：父级项目仓库中的 `.clado/templates/`
 3. **本机用户模板库**：`~/.clado/templates/`（执行 `clado install` 或 `clado init` 自动准备）
-4. **插件贡献模板**：已安装插件在 `clado-plugin.json` 中通过 `contributes.templates` 声明的模板
+4. **插件贡献模板**：已安装插件在 v2 清单 `clado-plugin.json` 的 `contributes` 数组中声明的 `template` 资源
 
 ### 内置官方模板一览（8 套）
 
@@ -28,7 +28,7 @@ Clado 内置了 **8 套**开箱即用的研发与测试模板（每套均声明 
 
 ## 实时解析诊断规则
 
-Clado 解析引擎在每次渲染、保存和 MCP 写入时都会执行确定性校验，结果同时展示在网页右上角无边框毛玻璃「`X 项问题`」角标与 MCP 响应的 `diagnostics` 字段中：
+运行 `clado build ./project --strict` 查看构建诊断，也可在 MCP 返回的 `diagnostics` 中查找具体位置。
 
 | 诊断码 | 级别 | 触发条件与修复建议 |
 | --- | --- | --- |

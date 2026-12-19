@@ -1,0 +1,79 @@
+{
+  "manifestVersion": 2,
+  "apiVersion": 2,
+  "id": "guide.field-kit",
+  "name": "Field Kit",
+  "version": "1.0.0",
+  "platforms": [
+    "web"
+  ],
+  "permissions": [
+    "ui.render"
+  ],
+  "configuration": {
+    "scopes": [
+      "project",
+      "need"
+    ],
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {}
+  },
+  "contributes": [
+    {
+      "kind": "skill",
+      "id": "check-source",
+      "title": "Check a source",
+      "entry": "skills/check-source/SKILL.md",
+      "activation": "onDemand",
+      "permissions": []
+    },
+    {
+      "kind": "command",
+      "id": "check",
+      "title": "Review claims",
+      "entry": "commands/check.md",
+      "activation": "onDemand",
+      "permissions": []
+    },
+    {
+      "kind": "template",
+      "id": "source-notes",
+      "title": "Field notes",
+      "entry": "templates/source-notes.md",
+      "activation": "onDemand",
+      "permissions": []
+    },
+    {
+      "kind": "persona",
+      "id": "proofreader",
+      "title": "Source editor",
+      "entry": "definitions/role.json",
+      "activation": "onDemand",
+      "permissions": []
+    },
+    {
+      "kind": "team",
+      "id": "sources",
+      "title": "Sources",
+      "entry": "definitions/team.json",
+      "activation": "onDemand",
+      "permissions": []
+    },
+    {
+      "kind": "card",
+      "id": "review",
+      "title": "Review",
+      "entry": "definitions/review.json",
+      "activation": "onDemand",
+      "permissions": [
+        "ui.render"
+      ],
+      "slot": "card.badge",
+      "fallback": "markdown"
+    }
+  ]
+}

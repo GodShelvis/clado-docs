@@ -1,7 +1,22 @@
-# External Integration: Streamable HTTP MCP (Full Parity)
+# Connect over MCP
 
-Clado exposes a standard **Streamable HTTP MCP Server** at `http://127.0.0.1:4317/mcp` with full parity against internal Pi 1.x tools:
+`clado start` and `clado serve` expose Streamable HTTP MCP. Copy the project’s printed endpoint, typically `http://127.0.0.1:4317/mcp`. Different projects may use different ports.
 
-1. **10 Parity MCP Tools**: `clado_workspace`, `clado_templates`, `clado_documents`, `clado_nodes`, `clado_links`, `clado_batch`, `clado_capabilities`, `clado_screenshot`, plus **`clado_sessions`** (`list`/`read`/`open`/`send`) and **`clado_automations`** (`list`/`events_catalog`/`save`/`delete`/`pause`/`resume`/`run_now`).
-2. **Card-Level Concurrent Auto-Rebase & Idempotency**: Concurrent writes to **disjoint cards** in the same document auto-rebase transparently (`rebased: true`), while same-card conflicts strictly return `409`. All write tools accept an optional `idempotencyKey` (5-minute deduplication cache returning `idempotentReplay: true`).
-3. **Unified `--remote` Auth & Automatic External Presence**: When `--remote` is enabled, `/mcp` enforces the same token auth via `Authorization: Bearer <token>`, `?token=`, or Cookie. Any external `/mcp` write automatically broadcasts an amber **`外部 MCP`** presence bar on the affected cards and transitions smoothly into afterglow.
+## Start with a read
+
+Configure an HTTP-capable client with the endpoint. List the tools and inspect their input schemas. Replace the sample path with an absolute workspace path when calling `clado_workspace`.
+
+```json
+{"action":"inspect","workspace":"/absolute/path/to/project"}
+```
+
+## Tool selection
+
+- `clado_documents`, `clado_nodes` and `clado_links` read and change content.
+- `clado_templates` manages templates. Use `clado_batch` for combined operations and preview supported requests with `dryRun`.
+- `clado_capabilities` lists extension capabilities. `clado_screenshot` requires an available view.
+- Agent-enabled services may expose `clado_sessions` and `clado_automations`. Check the live tool list.
+
+## Permissions and conflicts
+
+Prefer local access. For authenticated remote services use the client’s secure credential settings for the bearer token. Read current revisions before writing. On conflict, reload and compare affected cards. Keep tokens out of documents and shared URLs.

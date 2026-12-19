@@ -1,11 +1,6 @@
-# Markdown Canvas Spec
+# Markdown canvas
 
-Clado stores **100% of canvas structure in plain Markdown**—zero hidden coordinate databases, zero binary lock-in.
-
-## Plain `.md` Files
-
-- Clado uses standard **`.md`** files (working natively across GitHub, VS Code, and Obsidian).
-- Files under `<workspace>/.clado/doc/` appear automatically in the canvas directory.
+Clado reads Markdown in both `.md` and `.mdc` files. Project canvases normally live in `.clado/doc/`. Child workspaces use `.cladospace/doc/`. A level-one heading starts a card and deeper headings define its branches.
 
 ## YAML Frontmatter
 
@@ -30,12 +25,12 @@ hard_constraints:
 
 ## Rich Media & Interactive UI Prototypes (`CladoBlockRegistry`)
 
-While staying 100% standard Markdown, Clado renders rich visual deliverables natively with full-screen Lens zoom across Cards, Mindmap, Doc, and Chain dialogs:
+Use these code fences and media links in a card body.
 
 | Syntax | Rendered Output | Zoom & Controls |
 | --- | --- | --- |
 | ```` ```svg ```` or raw `<svg>` | Sanitized native SVG (auto-injecting `xmlns="http://www.w3.org/2000/svg"` when omitted) with CSS/SMIL animations | View/Source toggle & full-screen Lens pan/zoom |
-| ```` ```ui ```` / ```` ```html-preview ```` | Sandboxed (`sandbox="allow-scripts"`, no `allow-same-origin`) interactive UI prototype | Desktop / `375px` Mobile toggle, Source switch & full-screen zoom |
+| ```` ```ui ```` / ```` ```html-preview ```` | Sandboxed (`sandbox="allow-scripts"`, no `allow-same-origin`) interactive UI prototype | Responsive preview, code and expanded view |
 | ```` ```html ```` | Highlighted source block with top-right **Preview** button | On-demand sandboxed preview modal |
 | `![alt](image.png\|svg\|webp)` | Standard Markdown images wrapped in `.zoomable.zimg` | Click to open full-screen Lens zoom |
 | `[video](demo.mp4)` / `[audio](clip.mp3)` | Native HTML5 `<video>` / `<audio>` players via `/library/resource` | Direct playback inside cards |

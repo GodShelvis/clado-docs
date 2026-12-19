@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Card Check</title>
+<link rel="stylesheet" href="/plugin-ui.css">
+<style>
+  body { margin: 0; font: 14px/1.6 system-ui; }
+  label { display: flex; gap: 8px; padding: 6px; overflow-wrap: anywhere; }
+  label:has(:checked) { text-decoration: line-through; }
+  output { font-variant-numeric: tabular-nums; }
+</style>
+<output aria-live="polite"></output>
+<main>Loading…</main>
+<script src="/clado-plugin-sdk.js"></script>
+<script>
+const list = document.querySelector('main');
+const counter = document.querySelector('output');
+
+CladoPlugin.ready.then(async api => {
+  const { selection } = await api.getContext(['selection']);
+  const card = selection?.[0];
+  if (!card) throw Error('Open this view on a card.');
+  const lines = card.children?.length
+    ? card.children.map(node => node.nodePath.at(-1))
+    : (card.markdown || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const done = new Set();
+
+  function render(settings) {
+    list.replaceChildren();
+    counter.hidden = !settings.showCount;
+    const rows = lines.slice(0, settings.limit);
+    if (!rows.length) list.textContent = 'This card is empty.';
+    function count() {
+      const n = rows.filter((_, i) => done.has(i)).length;
+      counter.textContent = n + ' / ' + rows.length + ' checked';
+    }
+    rows.forEach((text, i) => {
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = done.has(i);
+      box.onchange = () => {
+        if (box.checked) done.add(i);
+        else done.delete(i);
+        count();
+      };
+      label.append(box, document.createTextNode(text));
+      list.append(label);
+    });
+    count();
+  }
+  render(api.settings);
+  const unsubscribe = api.onSettingsChange(render);
+  addEventListener('pagehide', unsubscribe, { once: true });
+}).catch(error => { list.textContent = error.message; });
+</script>
+</html>

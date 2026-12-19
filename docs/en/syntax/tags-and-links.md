@@ -1,8 +1,8 @@
 # Semantic Tags & Precision Links
 
-Clado unifies line-level linking across prose, lists, tables, code blocks, and Mermaid diagrams with a **2-Target Model**: link to a **Card** (`#CardTitle`) or any unique **Semantic Tag** (`#tagId`).
+Clado unifies line-level linking across prose, lists, tables, code blocks, and Mermaid diagrams with a **2-Target Model**: link to a **Card** (`[Open](CardTitle)`) or any unique **Semantic Tag** (`#tagId`).
 
-![Card + Semantic Tag Linking Model](/images/tags-anatomy.svg)
+
 
 ## 1. Six-Color Semantic Palette
 
@@ -19,7 +19,7 @@ Clado unifies line-level linking across prose, lists, tables, code blocks, and M
 
 - **Text Pill**: `[Added]{#idempotency .green}` renders as a soft pastel pill.
 - **Pure Dot**: `[]{#cb-verify .amber}` renders as a crisp **`5.5px` pure dot with zero outer ring**, auto-pinning cleanly to the left of the line/bullet regardless of where it is typed in Markdown.
-- **Code Block Trailing Comments** (keeps raw code 100% compilable/copyable; supports `//`, `#`, `--`, `/* */`, `<!-- -->`):
+- **Code Block Trailing Comments** (supports `//`, `#`, `--`, `/* */`, `<!-- -->`):
   ```ts
   verifySign(req); // {#verify-sign .blue}
   return ledger.commit(req); // {#commit-ledger .green Commit}

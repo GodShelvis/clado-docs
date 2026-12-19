@@ -1,64 +1,59 @@
-# Quick Start & Installation
+# Your first workspace
 
-Launch a live visual canvas and Streamable HTTP MCP server in under a minute.
+Start with a local folder. Reading a canvas requires no model. Set up a provider before asking the team to respond.
 
-## Requirements
+## Install and launch
 
-- **Node.js 22+** (compatible with Node 18+, 22 LTS recommended)
-- Any modern desktop or mobile browser
+Use Node.js 22.19 or later. Install the npm package `cladogram` and run the `clado` command. This guide covers **0.6.1-beta.1**.
 
-## Install Clado
-
-::: code-group
-
-```bash [Latest Beta (Recommended)]
-npm install -g cladogram@beta --registry=https://registry.npmjs.org/
+```sh
+node --version
+npm install -g cladogram@beta
+clado --version
+clado start
 ```
 
-```bash [Stable Release]
-npm install -g cladogram --registry=https://registry.npmjs.org/
+Open the local URL printed in the terminal. The default port is 4317. Keep the process running and press Ctrl+C to stop it.
+
+## Start with a goal
+
+1. In the left column select **新建项目**, choose a folder and name it. Expand the project and choose **新建工作空间**. Pick a folder inside the project or enter a new subfolder name. Select the workspace by name.
+2. Choose a saved team or **按目标自动组队** to generate one from the goal.
+3. Describe a deliverable such as a half-day walk with a timetable and a rainy-day alternative. Use **配置模型** to configure a provider, select a model and click **查看团队阵容**.
+
+![项目、团队与任务 / Project, team and task](/images/start.png)
+
+## Confirm the lineup and first message
+
+Review the team name, roles, prompts and lead. Click **开始工作** to send the goal to the lead as the first group message. The screenshots use local demonstration data.
+
+![确认阵容 / Lineup review](/images/lineup.png)
+
+## Resume work
+
+Expand a project and click **直接进入** next to the workspace. This restores the conversation without sending the goal again. For an empty workspace, try the following example separately.
+
+## Try the canvas without a model
+
+Run the commands in a new terminal. Save the Markdown below as `walk/.clado/doc/route.md`, then run `clado serve ./walk`.
+
+```sh
+mkdir walk
+clado init ./walk
 ```
 
-```bash [Run Without Installing]
-npx cladogram@beta serve ./my-project
+```md
+# Weekend walk
+
+See the [rain plan](Rain).
+
+## Station
+
+Meet at two.
+
+# Rain
+
+Meet inside the bookshop.
 ```
 
-:::
-
-Verify your installation:
-
-```bash
-clado version
-clado help
-```
-
-## Initialize & Serve
-
-```bash
-# Optional: initialize .clado/doc and project templates (idempotent)
-clado init ./my-project
-
-# Start the live read-only canvas and Streamable HTTP MCP server
-clado serve ./my-project
-```
-
-Open `http://127.0.0.1:4317/` in your browser and connect MCP clients to `http://127.0.0.1:4317/mcp`.
-
-![Clado Dark Theme Canvas](/images/hero-cards-dark.png)
-
-## Install the AI Skill for Your Project
-
-```bash
-# List supported AI coding clients
-clado install /path/to/your-project --list
-
-# Install single-file SKILL.md and prepare ~/.clado/templates/
-clado install /path/to/your-project --to zcode
-```
-
-## Export Offline HTML Deliverable
-
-```bash
-# Bundle into a single zero-dependency read-only HTML file (default: clado.html)
-clado build ./my-project --out ./dist/architecture.html --mode=cards --strict
-```
+Switch [views](/en/syntax/views-and-interactions) in the upper right to see how headings become cards and branches.

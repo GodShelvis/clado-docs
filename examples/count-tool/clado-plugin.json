@@ -1,0 +1,73 @@
+{
+  "manifestVersion": 2,
+  "apiVersion": 2,
+  "id": "guide.count-tool",
+  "name": "Count Tool",
+  "version": "1.0.0",
+  "platforms": [
+    "web"
+  ],
+  "permissions": [
+    "ui.render"
+  ],
+  "configuration": {
+    "scopes": [
+      "project",
+      "need"
+    ],
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {}
+  },
+  "contributes": [
+    {
+      "kind": "view",
+      "id": "provider",
+      "slot": "app.status",
+      "title": "Count Tool",
+      "entry": "ui/index.html",
+      "activation": "onDemand",
+      "permissions": [
+        "ui.render"
+      ]
+    },
+    {
+      "kind": "tool",
+      "id": "check.count",
+      "title": "Count items",
+      "activation": "onDemand",
+      "entry": "ui/index.html",
+      "permissions": [],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

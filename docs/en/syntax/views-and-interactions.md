@@ -1,31 +1,25 @@
-# Three Views & Interactions
+# Canvas, mind map and document
 
-Switch seamlessly between **Cards (default) → Mindmap → Document** from the top-right frosted-glass switcher. All three views share one Markdown source and one multi-select state.
+The upper-right controls switch views for the current file. Use the lower-left filename to switch canvases and **工作台** to open project tools.
 
-## 1. Cards View (`clado.view.cards` · Default)
+## Canvas
 
-Best for **call chains, architecture boundaries, and data flow**. Each `#` heading renders as a card laid out left-to-right; clicking a right-side port folds/unfolds downstream branches while keeping other cards and your camera stationary.
+Top-level headings create content cards. Links point to cards or anchors. Zoom at the pointer with the wheel and drag blank space to pan. Double-click a heading to focus it. Hold a heading or press Shift+Enter to isolate its chain.
 
-![Cards View](/images/hero-cards-light.png)
+![画布 / Canvas](/images/canvas.png)
 
-## 2. Mindmap View (`clado.view.mindmap`)
+## Mind map
 
-Best for **scope breakdown and test case trees**. Headings `L1–L6` expand naturally as a left-to-right tree while cross-card links appear as soft dashed overlays.
+Heading depth determines the branches. Nodes remain cards with content, including tables and lists. Change a heading level in Markdown to move its branch.
 
-![Mindmap View](/images/view-mindmap.png)
+![脑图 / Mind map](/images/mind.png)
 
-## 3. Document View (`clado.view.doc`)
+## Document
 
-Best for **linear reading, full tables/code verification, and outline navigation**.
+Read in source order to review paragraphs, tables and deliverables. Switching views does not duplicate the file.
 
-![Document View](/images/view-doc.png)
+![文档 / Document](/images/document.png)
 
-## Shortcuts & Gestures
+## Interactive content
 
-| Action | Behavior |
-| --- | --- |
-| **`Cmd / Ctrl + Click`** on heading | Multi-select cards/nodes (synced to MCP `selection`) |
-| **Double-click** heading | Focus upstream & downstream chain |
-| **Long-press** heading | Extract chain into an isolated overlay canvas |
-| **Click** code / table / Mermaid | Open borderless frosted-glass Lens zoom (`Esc` to close) |
-| **Drag / Wheel / 2-finger pinch** | Pan & zoom (`0` to fit viewport) |
+Cards can display images, code, SVG, Mermaid and tables. Interactive previews adapt to the available width and offer code and expanded views. For a custom tool see the [working example](/en/plugins/development).

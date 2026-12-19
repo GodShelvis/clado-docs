@@ -1,44 +1,34 @@
-# Plugin Marketplace & Presentation Spec
+# Install, distribute and troubleshoot
 
-Clado uses a **lightweight multi-source JSON registry** supporting official public indexes, private team registries, and local development directories—rendered uniformly inside the in-app Marketplace UI.
+**插件与市场** separates installed packages, browsing and sources. The guide lists only Clado’s own features and examples. An empty installed list is compatible with all seven protected built-ins being present.
 
----
+![插件与市场 / Plugins and marketplace](/images/plugins.png)
 
-## 1. Multi-Source Configuration
+## Install in the intended scope
 
-Configure sources in `~/.clado/plugin-sources.json` or `<workspace>/.clado/plugin-sources.json` (official + private team + local path).
-
----
-
-## 2. Standardized Registry Card Schema (`registryVersion: 2`)
-
-Every plugin entry in `plugin-registry.json` conforms to a strict schema so Clado renders clean, uniform cards:
-- `id`, `name`, `version`, `author`, `icon`
-- `tagline` (≤ 60 chars plain text, no HTML)
-- `kind` (`ui` | `tool` | `hybrid` | `executor`) & `instanceMode` (`singleton` | `multi`)
-- `tags`, `screenshots` (1–3 preview images), `readmeUrl`
-- `permissions` (auto-audited into `low` / `medium` / `high` badges), `tools`, `tarballUrl`, `sha256`
-
----
-
-## 3. Unified Safe Detail Page
-
-Clicking any marketplace card renders four standardized sections with **zero arbitrary third-party HTML/JS execution**:
-1. **Header**: Icon, name, ID, version, author, risk badge, and One-Click Install / Upgrade / Uninstall.
-2. **Screenshots & Safe Markdown**: Carousel of `screenshots` + sanitized `README.md`.
-3. **Auto-Extracted Capabilities**: Exposed AI/MCP tools, declared keybindings, and mobile context slots.
-4. **Permission Risk Audit**: Human-readable explanation of every requested permission before installation.
-
----
-
-## 4. CLI & Endpoints
-
-```bash
-clado plugin list [workspace]
-clado plugin create <pluginId> [dir] --kind ui|tool|executor
-clado plugin install <dir-or-id> [workspace]
-clado plugin remove <pluginId> [workspace]
-clado plugin search [query] [--registry <path-or-url>]
+```sh
+clado plugin list ./playground --json
+clado plugin install ./card-check ./playground
+clado plugin list ./playground
+clado serve ./playground
 ```
 
-Online endpoints: `GET /library/plugin-registry`, `POST /library/install-plugin`, `DELETE /library/install-plugin`.
+Place the manifest at the root of the supplied directory. Check the output path, ID, version and permissions. In the UI, review the source and any newly requested grants before installation. Packages generally live under project `.clado/plugins/` or workspace `.cladospace/plugins/`.
+
+## Share a plugin
+
+Distribute the manifest, entry files, definitions and necessary static assets. Use relative paths. Exclude credentials, caches, symlinks and dependency directories. Recipients should extract ZIP files and install the folder containing the manifest. Back up the old package and settings before an upgrade. Keep the ID stable, increment the three-part version and test removal and reinstallation in a scratch project.
+
+Use `clado plugin search <keyword> --registry <path-or-url>` to search a specific index. An index entry does not guarantee installation, compatibility or safety.
+
+## Troubleshooting
+
+- **Validation fails**. Check v1 object versus v2 array syntax, field spelling, grant union and case-sensitive paths.
+- **No button**. Verify the project, enablement, current view and activation condition. Restart the service and refresh.
+- **Empty view**. Check the entry path, SDK and CSP console messages. Launch inside the host and retain sandbox restrictions.
+- **Stale settings**. Check defaults, types, scope, save state and subscriptions. Verify which copy you edited.
+- **No selection**. Check both permission lists, the triggering action and empty-state handling. Keep access limited to the selection.
+
+## Before release
+
+Install in a new project, restart, open, change settings, switch themes and documents, close, remove and reinstall. Test empty data, long text, keyboard access and permission denial. UI code runs in an isolated scripts-only frame. Never require same-origin access or parent DOM access.

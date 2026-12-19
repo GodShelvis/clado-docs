@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Count Tool</title>
+<link rel="stylesheet" href="/plugin-ui.css">
+<style>body { margin: 0; padding: 6px; font: 13px system-ui; }</style>
+<output>Registering…</output>
+<script src="/clado-plugin-sdk.js"></script>
+<script>
+CladoPlugin.ready.then(async api => {
+  await api.provide({
+    'check.count@1': ({ items }) => ({ total: items.length })
+  })
+  document.querySelector('output').textContent = 'Count tool ready'
+}).catch(error => { document.body.textContent = error.message })
+</script>
+</html>

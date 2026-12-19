@@ -1,11 +1,11 @@
 # Templates & Diagnostics
 
-## Three-Tier Template Inheritance
+## Template lookup
 
 Clado merges templates in priority order:
-1. **Workspace**: `<workspace>/.clado/templates/`
+1. **Project or workspace**: `.clado/templates/` or `.cladospace/templates/`
 2. **Parent directories**: team/repo `.clado/templates/`
-3. **User library**: `~/.clado/templates/` (7 official templates: `call-chain`, `business-flow`, `data-design`, `requirement-overview`, `system-state`, `mind-expansion`, `test-cases`)
+3. **User library**: `~/.clado/templates/` (8 included templates: `api-design`, `call-chain`, `business-flow`, `data-design`, `requirement-overview`, `system-state`, `mind-expansion`, `test-cases`)
 
 ## Real-Time Parser Diagnostics
 
