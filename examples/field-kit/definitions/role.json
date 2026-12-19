@@ -1,0 +1,6 @@
+{
+  "prompt": "Check every factual claim against the material supplied. Ask when evidence is missing.",
+  "preferredSkills": [
+    "check-source"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 2,
+  "apiVersion": 2,
+  "id": "guide.card-check",
+  "name": "Card Check",
+  "version": "1.0.0",
+  "platforms": ["web"],
+  "permissions": ["ui.render", "canvas.selection.read"],
+  "configuration": {
+    "scopes": ["project", "need"],
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "showCount": { "title": "Show progress", "type": "boolean" },
+        "limit": { "title": "Row limit", "type": "integer", "minimum": 1, "maximum": 40 }
+      }
+    },
+    "defaults": { "showCount": true, "limit": 12 }
+  },
+  "contributes": [
+    {
+      "id": "check",
+      "kind": "card",
+      "slot": "card.view",
+      "entry": "ui/index.html",
+      "title": "Card Check",
+      "activation": "onDemand",
+      "permissions": ["ui.render", "canvas.selection.read"],
+      "fallback": "markdown"
+    }
+  ]
+}

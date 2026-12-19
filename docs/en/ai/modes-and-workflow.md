@@ -1,21 +1,17 @@
-# Free Multi-Role Workflow, Mid-Run Steering & Rollback
+# Teams, lineups and the lead
 
-In `0.6.x` (Pi 1.x SDK), Clado replaces rigid pipelines and blocking permission popups with four lightweight control loops:
+A team stores reusable roles. The lineup is the actual set of members for this task. Both saved and generated teams open the same review screen.
 
-## 1. Free Multi-Role Collaboration
+![临时阵容 / Temporary lineup](/images/lineup.png)
 
-Clado removed the hardcoded "Design → Delivery" handoff UI. All personas in a workspace work as peers—whether built-in (`Lead Architect`, `Developer`, `QA Engineer`, `Archivist`) or custom. Select any cards on the canvas and click **Send to Current Session** to hand context directly to whichever role you choose.
+## Review before starting
 
-## 2. Interactive `ask_user` Decision Cards
+1. Edit the team name, scroll sideways to review members and click an avatar to preview its reaction.
+2. Review responsibilities and prompts. Edit skills and connectors, add a temporary expert or remove a member for this task.
+3. Choose one lead to receive the goal. Use **返回** to change workspaces, then **开始工作** to begin.
 
-When facing architectural trade-offs, agents emit a champagne-glass `ask_user` decision card pinned to the bottom of the chat stream. You can pick recommended options or enter a free custom answer; stopping a turn or sending a new prompt automatically cleans up stale pending cards.
+## Temporary and reusable changes
 
-## 3. Chronological Mid-Run Steering (`steer`)
+Temporary changes belong to the current conversation. Edit reusable membership, instructions and templates in **设置 → 团队**. Expert permission limits still apply. Wait for running tasks to finish before replacing the lineup.
 
-The composer stays unlocked while a role is executing tools:
-- **Gentle Steer**: Sending a message mid-run persists a `{ type: 'steer', text }` block chronologically and streams a live `[Mid-run Steer]` bubble directly into chat so it never vanishes on refresh. If the session is momentarily outside its steerable window, your draft text is automatically restored.
-- **Safe Stop**: Clicking **Stop** cleanly aborts streaming via `AbortController`, preserves partial assistant output and tool traces, and automatically releases card breathing presence into afterglow.
-
-## 4. One-Click Canvas Snapshot Rollback
-
-Before canvas mutations, Clado captures lightweight snapshots so clicking **Rollback** in the drawer header restores the previous canvas state in one click with zero-flicker live refresh.
+![团队档案 / Team profile](/images/teams.png)

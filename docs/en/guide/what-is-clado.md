@@ -1,32 +1,16 @@
 # What is Clado?
 
-**Clado** (`cladogram` on npm) is a Markdown visual canvas, Streamable HTTP MCP server, and vertical engineering Agent platform designed around **human-in-the-loop AI software design**.
+Clado lets you and a team of AI experts work on local documents. Start with a question or open existing Markdown. Collapse the floating conversation to read across the entire window.
 
-## Core Philosophy: AI Operates, Humans Observe & Direct
+![工作区 / Workspace](/images/canvas.png)
 
-Traditional whiteboards force humans to drag boxes and redraw arrows manually—making diagrams rot as soon as code evolves. Clado flips the interaction model:
+## One source, three ways to read
 
-1. **Humans observe, review, and decide**: Explore your system interactively in **Cards** (call chains), **Mindmap** (test suites & scope), or **Document** (linear reading). Multi-select cards with `Cmd / Ctrl + Click` and tell AI what to refine.
-2. **AI reads real code and maintains the canvas**: Both the built-in vertical Agent and external clients (ZCode, Claude Code, Cursor, Codex) use **Streamable HTTP MCP** to inspect your selection, obey template constraints, and apply atomic updates.
-3. **Plain Markdown is the Single Source of Truth**: Every card, hierarchy level, semantic Tag, and precision wire lives in standard `.md` files—readable on GitHub, VS Code, or Obsidian with zero proprietary binary lock-in.
+The canvas shows references, the mind map follows headings and the document preserves reading order. All three read the same Markdown source.
 
-```mermaid
-flowchart LR
-  H["Human (Observer / Director)"] -->|"Browse · Multi-select · Decide"| A["AI Agent (Built-in / MCP)"]
-  A -->|"Streamable HTTP MCP"| S["Clado Microkernel + Validator"]
-  S -->|"Atomic writes (.md)"| F["Local Workspace Plain Text"]
-  F -->|"Live SSE Push"| C["Browser Canvas (Cards / Mindmap / Doc)"]
-  C -->|"Visual Feedback"| H
-```
+## Choose a starting point
 
-![Clado Cards Canvas Preview](/images/hero-cards-light.png)
-
-## End-to-End Engineering Workflow
-
-| Stage | Best View | How Clado Helps |
-| --- | --- | --- |
-| **1. Codebase Discovery** | Cards | Built-in read-only local probes (tree, symbol search, ranged read, Git diff) verify real classes and methods before designing. |
-| **2. Architecture & Design** | Cards (Default) | Generate call-chain, data-design, and business-flow canvases using official templates and 6-color semantic Tag anchors. |
-| **3. Test Case Review** | Mindmap | Structure normal, boundary, and failure test trees with the `test-cases` template and refine selected branches. |
-| **4. Coding Dispatch** | Built-in Agent (ACP) | Dispatch approved `.md` specs and test trees to external coding agents (ZCode / Claude Code / Codex) directly inside the panel. |
-| **5. Diff Audit & Delivery** | Cards + Doc | Verify real `git diff` against canvas contracts, update system-state archives, or export a self-contained offline HTML via `clado build`. |
+- [Run your first task](/en/guide/getting-started)
+- [Understand projects, workspaces and canvases](/en/guide/multi-workspace)
+- [Configure experts and skills](/en/ai/configuration-panel)
+- [Build a card plugin](/en/plugins/development)

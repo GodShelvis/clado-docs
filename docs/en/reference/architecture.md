@@ -1,10 +1,19 @@
-# Microkernel Architecture
+# Source and module map
 
-Clado follows a **4-Layer Protected Microkernel** design built around a **Plugin = Capability Container** model:
+Start with the [published archive](https://registry.npmjs.org/cladogram/-/cladogram-0.6.1-beta.1.tgz). Trace a screen to its module and data entry point before changing it.
 
-![Clado 4-Layer Microkernel Architecture](/images/arch-4layer.svg)
+## Screens and components
 
-- **Layer 0 (Plain Text Single Source of Truth)**: Standard `.md`, `.clado/templates`, `.clado/objects` (multi-instance plugin objects), `.clado/plugins`, `.clado/sessions`.
-- **Layer 1 (Immutable Core Kernel · `clado.host`)**: Markdown/Tag Parser + Diagnostics, multi-workspace serial locks, Canvas Runtime + SSE, **Unified Tool & Action Bus**, **Host Keybinding & Two-Tier Context Menu Dispatcher**, **Unified Selection Registry**, Streamable HTTP MCP Adapter, and Plugin Sandbox.
-- **Layer 2 (Protected Built-in Plugins · `clado.*`)**: `clado.view.{cards,mindmap,doc}`, `clado.docs`, `clado.canvas`, and `clado.{brand,view-controls,directory,agent}`.
-- **Layer 3 (External Plugins & Multi-Source Marketplace)**: Pure UI (`ui`), pure background tools (`tool`), hybrid (`hybrid`), multi-instance canvas objects (`multi`), and ACP coding executors (`executor`) with tiered permission auditing.
+- `src/ui/foundation` supplies pixel avatars, selects, icons and themes.
+- `src/ui/home` and `src/ui/lineup` own project selection, task drafts and lineup review.
+- `src/ui/chat` and `plugins/agent/index.js` coordinate members, messages and input.
+- `src/ui/workbench` separates files, diffs, tasks, terminals and workspace settings.
+- `src/ui/settings` and `plugins/agent/settings` render global settings.
+
+## Document pipeline
+
+`src/core` parses source text, `src/workspace` controls file boundaries and `src/html` renders the views. Check endpoints after zooming in both `canvas-wires.js` and `mindmap-connectors.js`.
+
+## Services and extensions
+
+`src/server/workspace.js` serves HTTP. `src/server/agent.js` connects chat with the model runtime. Manifests pass through `plugin-v2.js` and `plugins.js`. External plugins use the [public SDK](/en/plugins/sdk) instead of importing internal host modules.

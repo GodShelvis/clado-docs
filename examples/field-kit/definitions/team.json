@@ -1,0 +1,10 @@
+{
+  "leadRoleId": "proofreader",
+  "memberRoleIds": [
+    "proofreader"
+  ],
+  "templates": [
+    "source-notes"
+  ],
+  "guidance": "Keep the source for each finding."
+}

@@ -1,19 +1,18 @@
-# Multi-Workspace Concurrency
+# Projects, workspaces and canvases
 
-A single `clado serve <parent-dir>` instance can serve multiple isolated sub-workspaces concurrently—ideal when multiple AI agents work on separate requirements or modules under one root directory.
+A project groups related work. Each workspace has one group conversation and can contain multiple canvases. A city guide can have separate conversations for walking routes and interviews.
 
-```text
-/projects/requirements/               ← Run `clado serve` once here
-├── req-order-refund/                 ← Independent workspace for Agent A
-│   └── .clado/doc/refund-flow.md
-├── req-inventory-lock/               ← Independent workspace for Agent B
-│   └── .clado/doc/lock-design.md
-└── req-test-cases/                   ← Independent workspace for Agent C
-    └── .clado/doc/qa-cases.md
-```
+![项目与工作空间 / Projects and workspaces](/images/start.png)
 
-## Isolation Guarantees
+## Choose the right entry
 
-- **Strict Path Boundary**: Every MCP call must specify an absolute `workspace` inside the served root directory; out-of-bounds paths are rejected.
-- **Per-Workspace Locks & Routing**: Each sub-workspace maintains its own serial write lock, document versions, canvas selection, SSE event stream, plugin capability registry, and screenshot routing.
-- **Instant Browser Switching**: Click the bottom-left directory pill to switch sub-workspaces or open multiple sub-workspaces side-by-side in separate tabs.
+- Switch the canvas with the lower-left filename. The conversation stays in place.
+- Resume by clicking the logo, expanding the project and choosing **直接进入**.
+- For a separate task create another workspace and choose its team and goal.
+- Start multiple projects with `clado start ./project-a ./project-b`. Each project has a separate service URL. Point external tools at the matching MCP URL.
+
+## Where data lives
+
+Projects normally use `.clado/` and child workspaces use `.cladospace/`. The respective `doc/` folders contain canvases unless a different document root is configured. Preserve hidden folders and the root `AGENTS.md` in backups. Keep global provider credentials out of the repository.
+
+[Workspace memory and project knowledge](/en/ai/memory-and-context)
