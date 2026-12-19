@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.1-beta.1 · Redesigned workspace
+
+- Choose a project, workspace and team on the home screen. Review the lineup, adjust roles and choose a lead before sending the first message. Reopen a workspace directly to resume its conversation.
+- The canvas, mind map and document now share a full-screen area. Resize the floating chat, search loaded messages and check model and context usage per member. Mind map connectors stay aligned when zooming.
+- The workbench brings together project files, diffs, execution history, tasks and workspace settings. Project knowledge is shared across workspaces, while each workspace controls its own memory and permissions.
+- Global settings separate models, experts, teams, skills and connectors. Skills can run on demand, at an interval, after a number of turns or on an event.
+- The terminal is read-only by default. For trusted local projects, set `CLADO_LOCAL_TERMINAL=1` before startup to run shell commands as the current user. Remote mode does not support shell access.
+
+From the 0.6.1 series until 0.7.0, updates will be limited to bug fixes.
+
 ## 0.6.0-beta.30 · Canvas connection fix
 
 - Edges follow moving cards when the chat panel or window changes width. This version includes all Beta.29 changes.
