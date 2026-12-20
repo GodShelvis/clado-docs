@@ -9,7 +9,7 @@
 - `configuration.scopes` 至少包含 `project` 和 `need`。具备 SDK 挂载点才能增加 `instance`。
 - 顶层权限应等于所有贡献所需权限的并集。多余权限和漏报权限都会被拒绝。
 
-运行 `npm pack cladogram@0.6.1-beta.1` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
+运行 `npm pack cladogram@0.6.1-beta.2` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
 
 ## 选择挂载点
 
@@ -105,3 +105,44 @@ clado serve ./playground
 ## 高权限资源
 
 `hook` 只接受提示词类型和 `events.subscribe`。MCP 定义只能在 `command` 与 `url` 中选一种，声明 `mcp.invoke` 以及对应的 `process.run` 或 `network.fetch`。`executor` 需要非空命令和 `process.run`。连接器和执行器默认禁用，审查来源与实际命令后再启用。
+
+## 本地 v1 命令钩子
+
+下面是独立的 v1 插件。安装审计会标记为高风险，因为命令以本机用户权限执行。安装前请审阅源码。Web v2 的钩子仍然只支持提示词。将以下内容保存为 `clado-plugin.json`。Windows 下命令改为 `node "%CLADO_PLUGIN_DIR%/scripts/event.cjs"`，写入 JSON 时转义双引号。
+
+```json
+{
+  "manifestVersion": 1,
+  "id": "local.review",
+  "name": "Review",
+  "version": "1.0.0",
+  "engines": { "clado": "*" },
+  "protocols": ["1.0"],
+  "configuration": {
+    "schema": { "type": "object", "properties": { "label": { "type": "string" } } },
+    "defaults": { "label": "Review" }
+  },
+  "contributes": {
+    "hooks": [{
+      "type": "command",
+      "event": "UserPromptSubmit",
+      "command": "node \"$CLADO_PLUGIN_DIR/scripts/event.cjs\""
+    }]
+  }
+}
+```
+
+`scripts/event.cjs`
+
+```js
+const fs = require('node:fs')
+const event = JSON.parse(fs.readFileSync(0, 'utf8'))
+const config = JSON.parse(process.env.CLADO_PLUGIN_CONFIG_JSON || '{}')
+if (event.prompt?.trim()) {
+  console.log(JSON.stringify({ additionalContext: config.label }))
+}
+```
+
+工作目录仍是当前工作区。标准输入是一条 JSON 事件。用户输入读 `prompt` 或 `text`，工具调用读 `toolName` 和 `input`。环境变量有 `CLADO_HOOK_EVENT`、`CLADO_WORKSPACE`、`CLADO_PLUGIN_DIR` 和当前插件合并配置 `CLADO_PLUGIN_CONFIG_JSON`。不要把提示词或凭据写入日志。
+
+目录安装会保留 `roles.json`、`agents.json`、`experts.json`、`clado-role.json`，以及 `agents/`、`roles/`、`experts/` 下的直接子文件（Markdown 和 JSON）。脚本放到 `scripts/` 或 `hooks/`，不要使用符号链接。旧包缺文件时请重新安装。v1 显示已安装后无需再次启用，原地更新与回滚仅支持 v2。

@@ -12,8 +12,14 @@ For example, Lin delegates a source check to Nan. With completion nudges enabled
 
 Questions request a missing choice or piece of text. Proposals present a longer plan. Review scope, outputs and risk before approval or revision. If an approved operation fails, inspect its state before trying again.
 
-## Repeated work
+## One skill, three ways to run it
 
-In **设置 → 技能**, select a skill, command or custom prompt, choose a time interval, turn count or event and assign an expert. Rules belong to the workspace. Pause, run once or remove them. Scheduled prompts need a running server and can incur model charges.
+Try `/skill:create-skill Create a daily-brief skill summarizing decisions, owners and unresolved questions. Mark missing owners as unknown.` Review the proposed `SKILL.md` before saving. If the assistant cannot write it, save the reviewed content under `.clado/skills/daily-brief/SKILL.md` in the project root. Check **Settings → Collaboration → Skills (技能库)**.
+
+1. **Manual command.** Leave both permissions off. Send `/skill:daily-brief Summarize today’s discussion` and check the result.
+2. **Expert choice.** Enable **允许自主调用** and assign the skill to the expert under **专家**. Only then does the expert see its description in context. The body loads on use.
+3. **Scheduled rule.** Enable **允许定时调用**. In the target workspace, open **触发方式**, select `daily-brief`, choose an interval of 1–1440 minutes and a member, and click **添加触发**. Test once before leaving it active. The service must be running and calls may incur charges.
+
+The switches are independent. Scheduling alone keeps the description out of the expert’s context. You can also trigger by event or turn count. Pause or remove the rule when done.
 
 ![触发方式 / Triggers](/images/skills.png)

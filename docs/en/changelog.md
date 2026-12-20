@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1-beta.2 · Collaboration and plugin fixes
+
+- New workspaces are selected automatically. Home marks recent selections and shows progress while matching existing experts. Switch workspaces from the top-left menu.
+- Chat opens at the lower right, expands to half the canvas and accepts file drops. Updated Windows font fallbacks and full-screen settings.
+- Fixed built-in preset switches. Assign skills and tools per expert and manage templates per team. Use the bundled skill creator and control autonomous and timed calls separately.
+- Configure infinite context per model. Share an entry with a chosen scope. Only manual confirmation makes it global.
+- Fixed missing plugin role files and scripts, v1 installation status and command hook access to the package directory, configuration and prompt.
+
 ## 0.6.1-beta.1 · Redesigned workspace
 
 - Choose a project, workspace and team on the home screen. Review the lineup, adjust roles and choose a lead before sending the first message. Reopen a workspace directly to resume its conversation.

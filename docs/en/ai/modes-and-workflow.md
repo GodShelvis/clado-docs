@@ -7,7 +7,7 @@ A team stores reusable roles. The lineup is the actual set of members for this t
 ## Review before starting
 
 1. Edit the team name, scroll sideways to review members and click an avatar to preview its reaction.
-2. Review responsibilities and prompts. Edit skills and connectors, add a temporary expert or remove a member for this task.
+2. Review responsibilities and prompts. Edit skills and tools, add a temporary expert or remove a member for this task.
 3. Choose one lead to receive the goal. Use **返回** to change workspaces, then **开始工作** to begin.
 
 ## Temporary and reusable changes

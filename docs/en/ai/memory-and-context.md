@@ -10,8 +10,12 @@ Click the gear in chat or open **工作台 → 工作区设置**. Decide who nee
 - **Workspace memory** records constraints for this task, such as a rainy-day route only. Other workspaces do not need that constraint.
 - **Team and personal experience** appear in the corresponding global profiles. The former describes collaboration and the latter concerns one role.
 
-## Fixed and dynamic context
+## Share a reviewed entry
 
-Use locked notes for instructions that automatic summaries should preserve. Dynamic notes can evolve. Save each section independently. Changes to project instructions write to disk. Review the diff and keep credentials out.
+Manage individual records in workspace settings. Only the project has a fixed `AGENTS.md`. Choose **共享经验** on a record, review the copy and select the workspace, project, a team, an expert or global scope. The original stays in place.
+
+Only a person can select **全局经验** and confirm **确认共享到全局**. Remove project details and secrets first. Edit or delete the global copy in **Settings → Collaboration → Experience library → Global experience**. Assistants cannot promote entries automatically.
+
+![共享经验 / Share experience](/images/share.png)
 
 The model also receives system instructions, persona and team guidance, relevant memories and recent messages. Permissions govern tools. Summarization can lose earlier details, so write important conclusions back to the document.

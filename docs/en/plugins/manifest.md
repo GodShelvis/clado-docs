@@ -6,7 +6,7 @@ Copy the outer structure from the [working manifest](/en/plugins/development). T
 
 Name the file `clado-plugin.json`. Use numeric `manifestVersion: 2`, `apiVersion: 2` and `platforms: ["web"]`. Use a dotted lower-case ID such as `studio.notes`, with each segment starting with a letter. Use a three-part numeric version and unique contribution IDs. Include both `project` and `need` scopes. Only SDK mounts support `instance`. Top-level permissions must match the union of contribution permissions.
 
-Download the published package with `npm pack cladogram@0.6.1-beta.1`. Extract the archive and compare `package/src/config/plugin-v2.schema.json` with the Web adapter in `package/src/server/plugin-v2.js`. The adapter accepts only implemented combinations.
+Download the published package with `npm pack cladogram@0.6.1-beta.2`. Extract the archive and compare `package/src/config/plugin-v2.schema.json` with the Web adapter in `package/src/server/plugin-v2.js`. The adapter accepts only implemented combinations.
 
 ## Choose a slot
 
@@ -102,3 +102,44 @@ clado serve ./playground
 ## Privileged resources
 
 A `hook` must be a prompt with `events.subscribe`. MCP definitions specify exactly one of `command` or `url` and require `mcp.invoke` plus `process.run` or `network.fetch` respectively. An `executor` requires a command and `process.run`. Connectors and executors start disabled. Review their source and commands first.
+
+## Local v1 command hooks
+
+The installer marks this standalone v1 example as high risk because it runs a local process with your account permissions. Review the source before installing it. Web v2 hooks remain prompt-only. Save the following as `clado-plugin.json`. On Windows replace the command with `node "%CLADO_PLUGIN_DIR%/scripts/event.cjs"`, escaping quotes in JSON.
+
+```json
+{
+  "manifestVersion": 1,
+  "id": "local.review",
+  "name": "Review",
+  "version": "1.0.0",
+  "engines": { "clado": "*" },
+  "protocols": ["1.0"],
+  "configuration": {
+    "schema": { "type": "object", "properties": { "label": { "type": "string" } } },
+    "defaults": { "label": "Review" }
+  },
+  "contributes": {
+    "hooks": [{
+      "type": "command",
+      "event": "UserPromptSubmit",
+      "command": "node \"$CLADO_PLUGIN_DIR/scripts/event.cjs\""
+    }]
+  }
+}
+```
+
+`scripts/event.cjs`
+
+```js
+const fs = require('node:fs')
+const event = JSON.parse(fs.readFileSync(0, 'utf8'))
+const config = JSON.parse(process.env.CLADO_PLUGIN_CONFIG_JSON || '{}')
+if (event.prompt?.trim()) {
+  console.log(JSON.stringify({ additionalContext: config.label }))
+}
+```
+
+The working directory remains the workspace. Standard input contains one JSON event. Read `prompt` or `text` for user input, and `toolName` and `input` for tool calls. The environment provides `CLADO_HOOK_EVENT`, `CLADO_WORKSPACE`, `CLADO_PLUGIN_DIR` and the current plugin’s merged `CLADO_PLUGIN_CONFIG_JSON`. Never log prompts or credentials.
+
+Directory installation includes `roles.json`, `agents.json`, `experts.json`, `clado-role.json`, direct Markdown and JSON files under `agents/`, `roles/` or `experts/` and scripts under `scripts/` or `hooks/`. Symlinks are rejected. Reinstall old packages to restore missing files. An installed v1 plugin does not require a second enable step. In-place upgrade and rollback are limited to v2.

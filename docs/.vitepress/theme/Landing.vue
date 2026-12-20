@@ -5,7 +5,7 @@ const path = (url: string) => withBase((props.english ? '/en/' : '/') + url)
 const topics = [
   ['01', '从项目到工作区', '从空目录创建工作区，选择负责人，发出第一条消息。', 'Your first workspace', 'Start in an empty folder, choose a lead and send your first message.', 'guide/getting-started'],
   ['02', '读懂三种视图', '用同一份 Markdown 查看卡片引用、标题层级和原文。', 'Three views', 'Explore references, heading structure and the original document.', 'syntax/views-and-interactions'],
-  ['03', '配置专家与团队', '分配技能、模型和连接器，管理不同范围的记忆。', 'Build a team', 'Assign skills, models and connectors. Decide where to keep shared knowledge.', 'ai/configuration-panel'],
+  ['03', '配置专家与团队', '分配技能、模型和工具，管理不同范围的记忆。', 'Build a team', 'Assign skills, models and tools. Decide where to keep shared knowledge.', 'ai/configuration-panel'],
   ['04', '开发第一个插件', '从两个文件开始，做一个可以在卡片里勾选的清单。', 'Build a plugin', 'Use two files to create a working checklist inside a card.', 'plugins/development'],
 ]
 </script>
@@ -13,7 +13,7 @@ const topics = [
 <template>
   <div class="manual">
     <header>
-      <a class="version" :href="path('changelog')"><i />0.6.1-beta.1</a>
+      <a class="version" :href="path('changelog')"><i />0.6.1-beta.2</a>
       <h1>{{ english ? 'A canvas for your team’s work' : '一张画布，和团队一起工作' }}</h1>
       <p>{{ english ? 'Organize local Markdown, follow the work in chat and extend Clado with plugins.' : '用 Markdown 整理资料，在群聊里分配任务，用插件扩展工作区。' }}</p>
       <div class="actions">
