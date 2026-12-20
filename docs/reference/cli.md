@@ -1,6 +1,6 @@
 # 命令行速查
 
-以下命令针对 `cladogram@0.6.1-beta.3`。首次安装运行 `npm install -g cladogram@beta`。查看本机帮助和实际版本。
+以下命令针对 `cladogram@0.6.1-beta.4`。首次安装运行 `npm install -g cladogram@beta`。查看本机帮助和实际版本。
 
 ```sh
 clado --version
@@ -42,3 +42,5 @@ clado update --check
 ```
 
 `clado install` 面向外部客户端的技能集成。`clado plugin install` 安装本地插件目录。要留在 Beta 通道，使用 `npm install -g cladogram@beta`。
+
+命令行也会从插件的同级目录查找依赖。出现提示时按回车只装主插件，输入 `y` 一起安装。非交互模式默认只装主插件，使用 `clado plugin install ./starter ./project-a --with-dependencies` 可明确同意联动安装。
