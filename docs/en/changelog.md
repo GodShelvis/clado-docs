@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.3 · Command execution and mobile split view
+
+- Reduced repeated plugin validation between tool calls. Changes to configuration still go through validation.
+- Chat previews recent Bash output while a command runs, including for delegated experts. Streaming updates redraw less of the conversation.
+- Improved large directory browsing, canvas connection updates and background polling.
+- Reopen chat at the lower right. On portrait phones, drag the lower panel to resize it. Collapse it to switch canvases or open the workbench.
+
 ## 0.6.1-beta.2 · Collaboration and plugin fixes
 
 - New workspaces are selected automatically. Home marks recent selections and shows progress while matching existing experts. Switch workspaces from the top-left menu.
