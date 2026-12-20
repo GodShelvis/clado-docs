@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.6 · Fast bundled loading, Win/Mac hardening and proposal/question notifications
+
+- Static studio CSS and JS are bundled into content-hashed immutable assets with Gzip and ETag/304 caching, cutting initial requests and speeding up warm reloads to ~260ms. Workbench Git diff inspection now runs asynchronously in parallel without blocking the server.
+- Hooks, permissions, and room message logs use mtime+size validated RAM caches with immediate invalidation on disk edits, eliminating redundant per-turn `SettingsManager` setup. Streaming Markdown uses frozen-prefix incremental patching for smooth 60fps long replies without disrupting text selection, and the canvas pointer glow runs on an independent GPU `translate3d` layer.
+- Added Studio-styled floating in-page notification cards, OS desktop notifications, tab title unread counts, and subtle chimes covering execution proposals (with steps, acceptance criteria, and one-click Approve & Run), expert questions with quick options, experience proposals, and completed replies—synced bidirectionally with chat and configurable under Settings → General → Messages & Desktop Notifications.
+- Hardened Windows local terminal sessions (`chcp 65001`, `\r\n`, `charset=utf-8` JSON parsing, `400` on malformed payloads) and Windows drive-letter root path checks. Harmonized dark Settings segmented controls, softened dark canvas dots, fixed desktop Workbench Refresh button wrapping, and fixed 390px mobile empty-state team cards and composer placeholder clipping.
+
 ## 0.6.1-beta.5 · Chat, canvas and settings refinements
 
 - Chat now marks the lead with a crown. Hover over a member to see the model, context use and activity. Questions and proposals wait for a decision without a timer.
