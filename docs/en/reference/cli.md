@@ -1,6 +1,6 @@
 # CLI reference
 
-These examples target `cladogram@0.6.1-beta.4`. Install with `npm install -g cladogram@beta`. Check the local version and help.
+These examples target `cladogram@0.6.1-beta.5`. Install with `npm install -g cladogram@beta`. Check the local version and help.
 
 ```sh
 clado --version

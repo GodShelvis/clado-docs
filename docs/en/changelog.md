@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.5 · Chat, canvas and settings refinements
+
+- Chat now marks the lead with a crown. Hover over a member to see the model, context use and activity. Questions and proposals wait for a decision without a timer.
+- A single dot grid sits behind the canvas. Plugin backgrounds replace it. Card content, editor avatars, diagrams, code blocks and corner controls share updated spacing.
+- Full-screen settings have separate profile and detail panes for teams and experts. Search skills, tools, templates and experience from their libraries. Plugins show a count of declared configuration fields.
+- The file viewer adds tabs, filtering and line wrapping. Diff supports unified and side-by-side views. Windows loads a locally served, subsetted Chinese variable font.
+
 ## 0.6.1-beta.4 · Optional plugin dependencies and chat fix
 
 - Review missing Clado plugins, versions, sources and permissions. Install them together or install only the selected plugin. Existing plugins are left in place.

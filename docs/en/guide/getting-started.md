@@ -4,7 +4,7 @@ Start with a local folder. Reading a canvas requires no model. Set up a provider
 
 ## Install and launch
 
-Use Node.js 22.19 or later. Install the npm package `cladogram` and run the `clado` command. This guide covers **0.6.1-beta.4**.
+Use Node.js 22.19 or later. Install the npm package `cladogram` and run the `clado` command. This guide covers **0.6.1-beta.5**.
 
 ```sh
 node --version
@@ -28,6 +28,12 @@ Open the local URL printed in the terminal. The default port is 4317. Keep the p
 Review the team name, roles, prompts and lead. Click **开始工作** to send the goal to the lead as the first group message. The screenshots use local demonstration data.
 
 ![确认阵容 / Lineup review](/images/lineup.png)
+
+## Check members and pending decisions
+
+The crown identifies the lead. Each avatar ring shows context usage. Hover to see the model, usage and activity. Gold question cards wait for your reply. Proposals wait for your decision. Neither expires automatically. Use Stop to cancel the run.
+
+Open the workbench at bottom left. Filter files in expanded folders and click a file to open a tab. Switch between unified and side-by-side diffs when reviewing changes.
 
 ## Resume work
 
