@@ -1,6 +1,8 @@
 # Narrow windows and touch
 
-Collapse the chat first on small screens. Pinch the canvas to zoom, drag empty space to pan, or switch to **文档** for continuous reading.
+On a portrait phone, the canvas stays above chat. Drag the handle at the top of chat to resize it. Collapse the panel for a full canvas. Use the lower left to switch canvases or open the workbench, and the lower right to reopen chat. The canvas list and workbench have the same drag handle.
+
+Pinch to zoom, drag empty space to pan, or switch to **文档** for continuous reading.
 
 <img src="/images/mobile.png" alt="390 × 844 viewport" width="310" />
 
