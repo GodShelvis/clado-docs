@@ -9,7 +9,11 @@
 - `configuration.scopes` 至少包含 `project` 和 `need`。具备 SDK 挂载点才能增加 `instance`。
 - 顶层权限应等于所有贡献所需权限的并集。多余权限和漏报权限都会被拒绝。
 
-运行 `npm pack cladogram@0.6.1-beta.4` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
+运行 `npm pack cladogram@0.6.1-beta.5` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
+
+## 在设置中显示字段
+
+宿主按照 `configuration.schema.properties` 生成配置表单。插件列表会显示字段数，悬停可查看字段名称。没有声明属性时，列表隐藏配置按钮。请为每一项填写 `title` 和 `description`，用 `required` 标记必填项。脚本需要的变量映射应随插件提供，用户只需填写表单。
 
 ## 声明插件依赖
 
