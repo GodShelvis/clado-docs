@@ -4,7 +4,7 @@
 
 ## 安装与启动
 
-请使用 Node.js 22.19 或更新版本。npm 包名为 `cladogram`，安装后运行 `clado`。本手册对应 **0.6.1-beta.3**。
+请使用 Node.js 22.19 或更新版本。npm 包名为 `cladogram`，安装后运行 `clado`。本手册对应 **0.6.1-beta.4**。
 
 ```sh
 node --version

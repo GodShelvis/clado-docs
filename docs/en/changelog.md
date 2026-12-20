@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1-beta.4 · Optional plugin dependencies and chat fix
+
+- Review missing Clado plugins, versions, sources and permissions. Install them together or install only the selected plugin. Existing plugins are left in place.
+- Both manifest versions support `dependencies` with plugin IDs or version ranges. The CLI accepts `--with-dependencies`.
+- Chat shows tool activity and live output immediately. The reply bubble appears when the first visible text arrives.
+
 ## 0.6.1-beta.3 · Command execution and mobile split view
 
 - Reduced repeated plugin validation between tool calls. Changes to configuration still go through validation.

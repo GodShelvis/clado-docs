@@ -1,6 +1,6 @@
 # CLI reference
 
-These examples target `cladogram@0.6.1-beta.3`. Install with `npm install -g cladogram@beta`. Check the local version and help.
+These examples target `cladogram@0.6.1-beta.4`. Install with `npm install -g cladogram@beta`. Check the local version and help.
 
 ```sh
 clado --version
@@ -42,3 +42,5 @@ clado update --check
 ```
 
 Use `clado install` for external client skills and `clado plugin install` for local plugin folders. To stay on the beta channel use `npm install -g cladogram@beta`.
+
+The CLI also checks sibling directories. Press Enter to install only the selected plugin or type `y` to include available dependencies. Non-interactive installs default to the selected plugin. Run `clado plugin install ./starter ./project-a --with-dependencies` to opt in explicitly.

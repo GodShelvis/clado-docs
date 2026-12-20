@@ -9,7 +9,24 @@
 - `configuration.scopes` 至少包含 `project` 和 `need`。具备 SDK 挂载点才能增加 `instance`。
 - 顶层权限应等于所有贡献所需权限的并集。多余权限和漏报权限都会被拒绝。
 
-运行 `npm pack cladogram@0.6.1-beta.3` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
+运行 `npm pack cladogram@0.6.1-beta.4` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
+
+## 声明插件依赖
+
+在 v1 或 v2 的 `clado-plugin.json` 顶层加入 `"dependencies": ["acme.notes", "acme.search"]`。如需指定版本范围，可以改用下面的写法。
+
+```json
+{
+  "dependencies": {
+    "acme.notes": "^1.2.0",
+    "acme.search": "*"
+  }
+}
+```
+
+在设置中添加包含依赖插件的目录或索引。Clado 会从已启用的来源查找缺少的插件并展示来源、版本和权限。选 **一起安装** 会联动安装可用项。选 **仅安装当前插件** 或按 Esc 仍会安装主插件。已有版本不会被自动替换，缺少依赖可能让部分功能暂时不可用。这里只填写 Clado 插件 ID。
+
+命令行也会从插件的同级目录查找依赖。出现提示时按回车只装主插件，输入 `y` 一起安装。非交互模式默认只装主插件，使用 `clado plugin install ./starter ./project-a --with-dependencies` 可明确同意联动安装。
 
 ## 选择挂载点
 
