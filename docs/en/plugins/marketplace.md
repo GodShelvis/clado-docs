@@ -24,7 +24,7 @@ Use `clado plugin search <keyword> --registry <path-or-url>` to search a specifi
 ## Troubleshooting
 
 - **Validation fails**. Check v1 object versus v2 array syntax, field spelling, grant union and case-sensitive paths.
-- **No button**. Verify the project, enablement, current view and activation condition. Restart the service and refresh.
+- **No button**. Verify the project, UI mount, current view and activation condition. Role-only and hook-only plugins have no button. Restart the service and refresh.
 - **Empty view**. Check the entry path, SDK and CSP console messages. Launch inside the host and retain sandbox restrictions.
 - **Stale settings**. Check defaults, types, scope, save state and subscriptions. Verify which copy you edited.
 - **No selection**. Check both permission lists, the triggering action and empty-state handling. Keep access limited to the selection.

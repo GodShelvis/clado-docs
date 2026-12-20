@@ -1,6 +1,6 @@
 # 源码与模块地图
 
-从[当前版本发布包](https://registry.npmjs.org/cladogram/-/cladogram-0.6.1-beta.1.tgz)开始。改动一个界面时，先看对应模块及其数据入口。
+从[当前版本发布包](https://registry.npmjs.org/cladogram/-/cladogram-0.6.1-beta.2.tgz)开始。改动一个界面时，先看对应模块及其数据入口。
 
 ## 页面与组件
 

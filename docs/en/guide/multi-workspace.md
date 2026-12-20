@@ -7,7 +7,7 @@ A project groups related work. Each workspace has one group conversation and can
 ## Choose the right entry
 
 - Switch the canvas with the lower-left filename. The conversation stays in place.
-- Resume by clicking the logo, expanding the project and choosing **直接进入**.
+- Switch workspaces in the upper-left menu. On the home screen, expand the project, hover over a workspace and choose **直接进入**.
 - For a separate task create another workspace and choose its team and goal.
 - Start multiple projects with `clado start ./project-a ./project-b`. Each project has a separate service URL. Point external tools at the matching MCP URL.
 

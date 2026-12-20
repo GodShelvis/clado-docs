@@ -1,4 +1,4 @@
-# Tools, permissions and connectors
+# Tool library and permissions
 
 ## Start with defaults
 
@@ -6,7 +6,7 @@ Check default tools and approvals for edits and commands under **设置 → 权�
 
 ## Assign capabilities
 
-Manage MCP services under **连接器**. Allow skills and connectors in each expert profile. The temporary lineup can narrow access further. Templates belong to the team. Enable strict mode per member in the workbench.
+Manage MCP services under **工具库**. Allow skills and tools in each expert profile. The temporary lineup can narrow access further. Templates belong to the team. Enable strict mode per member in the workbench.
 
 ## Diagnose a missing tool
 
