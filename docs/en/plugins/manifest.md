@@ -6,7 +6,7 @@ Copy the outer structure from the [working manifest](/en/plugins/development). T
 
 Name the file `clado-plugin.json`. Use numeric `manifestVersion: 2`, `apiVersion: 2` and `platforms: ["web"]`. Use a dotted lower-case ID such as `studio.notes`, with each segment starting with a letter. Use a three-part numeric version and unique contribution IDs. Include both `project` and `need` scopes. Only SDK mounts support `instance`. Top-level permissions must match the union of contribution permissions.
 
-Download the published package with `npm pack cladogram@0.6.1-beta.9`. Extract the archive and compare `package/src/config/plugin-v2.schema.json` with the Web adapter in `package/src/server/plugin-v2.js`. The adapter accepts only implemented combinations.
+Download the published package with `npm pack cladogram@0.6.1-beta.10`. Extract the archive and compare `package/src/config/plugin-v2.schema.json` with the Web adapter in `package/src/server/plugin-v2.js`. The adapter accepts only implemented combinations.
 
 ## Show fields in settings
 

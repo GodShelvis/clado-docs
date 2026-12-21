@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.10 · Workspace wrap-up and conversation order
+
+- Review each expert's working notes before archiving. Edit, drag, or save several at once. Restore a workspace from Home.
+- Browse retained experience and share copies across scopes. Global sharing requires explicit confirmation.
+- Replies resume in a new message after interruptions. Interleaved experts speak in paragraphs. Questions and proposals stay with the relevant text.
+- Choose reasoning effort per chat member and compression settings per model. Switch projects and workspaces separately, resize the task board and remove canvas links.
+
 ## 0.6.1-beta.9 · Group chat and task board
 
 - Each expert streams into one message per turn. Compact answers stay where the question was asked, even after reopening the workspace. Quote cards use less space.

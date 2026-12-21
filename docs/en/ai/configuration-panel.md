@@ -17,12 +17,12 @@ Open **Collaboration → Teams → 官方内置预设开关** in full-screen set
 
 ## Per-member models
 
-Add the provider endpoint, credentials and model ID under **模型**. Click the context reading in the composer to select a model for each member, or inherit defaults. Chat shows the highest known usage or a placeholder if no data exists.
+Add the provider endpoint, credentials and model ID under **模型**. Click the context reading in the composer to select a model and reasoning effort for each member, or inherit defaults. Chat shows the highest known usage or a placeholder if no data exists.
 
 ![模型与上下文 / Models and context](/images/members.png)
 
-Configure infinite context per model in **Settings → Models**. After reserving required context, Clado summarizes older chat at 70% of the remaining budget by default. It keeps the last three full turns (adjustable from 1 to 20). Infinite mode still has a per-request context limit. Compaction summarizes older content and may lose details.
+Configure infinite context per model under **Settings → AI Models → Configured services → Model list → 详细参数**. After reserving required context, Clado summarizes older chat at 70% of the remaining budget by default. It keeps the last three full turns (adjustable from 1 to 20). Infinite mode still has a per-request context limit. Compaction summarizes older content and may lose details.
 
 ## Workspace settings
 
-The chat gear opens the workbench. Manage the name, task handoff, member safety and [memory scopes](/en/ai/memory-and-context) here.
+The chat gear opens the workbench. Manage the name, task handoff notifications and [memory scopes](/en/ai/memory-and-context) here.
