@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.1-beta.8 · Chat & Toolchain Fixes, Manual Wire Editing, Dot-Only Cursor Glow
+
+- Fixed `clado_poke` registration, `canvas.focus` events, duplicate streaming deltas, `@` mentions inside code, ask_user hijacking, permission gaps, and disabled tools leaking into model schemas.
+- MCP and skills inherit by default; room temporary grants are a union; added `clado_rename` and `clado_delete`.
+- New default "General Cards" template; other built-in templates cleaned of emoji with semantic tags; platform context auto-upgrades with local override support.
+- Assistants now perceive view mode, selected cards, sticky notes, panel slots and the template catalog; `#[title with spaces]` refs; Quote/Ask-assistant actions on cards, stickies and workbench; new-message pill and message-to-task.
+- Manual wire adjustment: drag handles, curve/orthogonal/straight modes, double-click to reset.
+- Canvas cursor glow now only lights up the background dots, with no flashlight overlay.
+
 ## 0.6.1-beta.7 · 200K+ Unified Two-Stage Compaction, Dual-Pool Staging Memory & Memory Triage Panel
 
 - Replaced legacy Pi compaction with a unified Two-Stage Compaction Engine built for 200K+ context models: Stage 1 performs zero-LLM micro-compaction of bulky older tool results (`read` keeps head/tail excerpts, `bash`/`grep` archive to stubs), and Stage 2 silently archives older turns under 200K+ soft ceilings (Compact 80K / Balanced 110K / Extended 160K, keeping 6 recent rounds by default). Manual compaction now runs the same engine and hot-splices active warm sessions.
