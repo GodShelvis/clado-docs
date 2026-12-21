@@ -4,7 +4,7 @@ Start with a local folder. Reading a canvas requires no model. Set up a provider
 
 ## Install and launch
 
-Use Node.js 22.19 or later. Install the npm package `cladogram` and run the `clado` command. This guide covers **0.6.1-beta.5**.
+Use Node.js 22.19 or later. Install the npm package `cladogram` and run the `clado` command. This guide covers **0.6.1-beta.9**.
 
 ```sh
 node --version
@@ -32,6 +32,10 @@ Review the team name, roles, prompts and lead. Click **开始工作** to send th
 ## Check members and pending decisions
 
 The crown identifies the lead. Each avatar ring shows context usage. Hover to see the model, usage and activity. Gold question cards wait for your reply. Proposals wait for your decision. Neither expires automatically. Use Stop to cancel the run.
+
+Answered cards stay in the original reply. In the workbench, open the task board and choose **方案与结果** to review proposals and results. On an approved proposal, choose **新建关联任务** to draft a linked task. Check existing links, the assignee and the notes before creating it.
+
+Use **共享经验** to share a reusable conclusion with a selected scope. Global sharing requires manual confirmation. Use the experience library in Settings to find and manage saved entries.
 
 Open the workbench at bottom left. Filter files in expanded folders and click a file to open a tab. Switch between unified and side-by-side diffs when reviewing changes.
 
