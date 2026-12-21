@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.9 · Group chat and task board
+
+- Each expert streams into one message per turn. Compact answers stay where the question was asked, even after reopening the workspace. Quote cards use less space.
+- Open the task board to review proposals and results. Create linked tasks from approved proposals and return to the original decision.
+- Search saved experience by owner. Skill labels and model context controls are simpler. Expert experience collection defaults to on and respects explicit opt-outs.
+- The workbench matches the chat background and responds more smoothly to drag and resize.
+
 ## 0.6.1-beta.8 · Chat & Toolchain Fixes, Manual Wire Editing, Dot-Only Cursor Glow
 
 - Fixed `clado_poke` registration, `canvas.focus` events, duplicate streaming deltas, `@` mentions inside code, ask_user hijacking, permission gaps, and disabled tools leaking into model schemas.

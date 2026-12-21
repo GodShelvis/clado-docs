@@ -1,6 +1,6 @@
 # Source and module map
 
-Start with the [published archive](https://registry.npmjs.org/cladogram/-/cladogram-0.6.1-beta.5.tgz). Trace a screen to its module and data entry point before changing it.
+Start with the [published archive](https://registry.npmjs.org/cladogram/-/cladogram-0.6.1-beta.9.tgz). Trace a screen to its module and data entry point before changing it.
 
 ## Screens and components
 
