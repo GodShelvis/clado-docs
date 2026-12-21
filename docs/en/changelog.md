@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.11 · Live Avatar Work States, Chat & Canvas Overhaul, 2D Spatial Guidance
+
+- Added live pixel avatar work states (zero-emoji animated pixel expressions + ring accents) across the member strip and streaming message avatars so you can tell at a glance whether an assistant is thinking, speaking, running terminal, reading/writing canvas, reading/writing files, running tools, waiting for confirmation, or errored; fixed dead thinking state and inactive member-strip SVG keyframes.
+- Hardened group chat concurrency and decisions: prevented mid-fence code splits on human interruption, enforced `seq` ordering and NDJSON/SSE race protection, preserved proposal/question input drafts and focus across streaming updates, restored pending questions on reload, synced `room.ask_user_answered` over SSE, unblocked waiting members when `@`-mentioned, fixed `@`/`#`/`/` shortcut popovers, stopped background meta refreshes from kicking users back to the primary room, protected code blocks from `@`/`#` pill substitution, and cleaned up concurrent aborts and pending cards on stop.
+- Deep canvas & card fixes: lowered `#wires-ctrl` z-index below cards so hidden wires never hijack card clicks/selection, updated wire hover/select/drag in place (fixing first double-click reset and 60fps jank), restored `.focus-line` specificity, fixed `cladoBusBroadcast` `ReferenceError`, right-click stuck pan, touch pointer leak, wheel zoom SVG thrash, text-selection Lens trigger, `pendingOpen` race, `canvas.updated` SSE handling, live hot-patched doc sync in screenshots, multiline sticky editing, and removed remaining pictograph characters.
+- Calibrated canvas spatial awareness and natural linking: `graphCheck` now reports 2D column layout profiles and aspect ratio with gentle tips for overly long snakes, tall stacks, standalone tail-links, and extreme prose walls; upgraded `clado-context` (v3) and `general-cards` template for natural semantic links and readable, working cards.
+
 ## 0.6.1-beta.10 · Workspace wrap-up and conversation order
 
 - Review each expert's working notes before archiving. Edit, drag, or save several at once. Restore a workspace from Home.
