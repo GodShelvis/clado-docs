@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.7 · 200K+ Unified Two-Stage Compaction, Dual-Pool Staging Memory & Memory Triage Panel
+
+- Replaced legacy Pi compaction with a unified Two-Stage Compaction Engine built for 200K+ context models: Stage 1 performs zero-LLM micro-compaction of bulky older tool results (`read` keeps head/tail excerpts, `bash`/`grep` archive to stubs), and Stage 2 silently archives older turns under 200K+ soft ceilings (Compact 80K / Balanced 110K / Extended 160K, keeping 6 recent rounds by default). Manual compaction now runs the same engine and hot-splices active warm sessions.
+- Introduced a Dual-Pool Memory architecture (Persistent Pool + Runtime Staging Pool): durable long-term memory stays read-only and frozen in the prompt prefix during active work so KV Cache hit rates stay intact across automatic distillations and multi-member switches, while newly extracted insights stage into `runtime-staging.json` and append at the conversation tail via Delta updates.
+- Added the Light & Dark **Memory Triage Panel** accessible from the Chat Context Popover, Settings → Experience Library, Workbench Workspace Settings, and the post-acceptance bar: drag-and-drop or one-click assign runtime notes into Current Space Memory, Project Shared Memory, Global Experience, any Expert's personal pool, or Discard, with inline editing, one-click AI auto-classification, and Undo.
+- Upgraded multi-agent context fidelity and eliminated user-facing internal jargon (`L0/L1/L2a/L2b/L4`): 200K tiered room increments keep recent/targeted messages up to 3,000 chars with canvas/file artifact trails, Poke handoffs carry task notes and delegator excerpts, task completion triggers decoupled async experience reviews, and inherited subagents carry space/runtime memory plus 8 high-fidelity parent turns.
+
 ## 0.6.1-beta.6 · Fast bundled loading, Win/Mac hardening and proposal/question notifications
 
 - Static studio CSS and JS are bundled into content-hashed immutable assets with Gzip and ETag/304 caching, cutting initial requests and speeding up warm reloads to ~260ms. Workbench Git diff inspection now runs asynchronously in parallel without blocking the server.
