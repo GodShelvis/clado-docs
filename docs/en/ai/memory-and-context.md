@@ -19,3 +19,13 @@ Only a person can select **全局经验** and confirm **确认共享到全局**.
 ![共享经验 / Share experience](/images/share.png)
 
 The model also receives system instructions, persona and team guidance, relevant memories and recent messages. Permissions govern tools. Summarization can lose earlier details, so write important conclusions back to the document.
+
+## Review notes before archiving
+
+Each expert has a private staging area in each workspace. Those notes follow the expert’s long-term context. In Workspace settings, select an expert, edit a note and drag it to a destination. You can also select several notes and save them together. The next turn uses the new scope.
+
+When archiving, review every remaining note. Save or discard all notes before completing the wrap-up. You can leave and return later. Completed saves persist. Restore archived workspaces from Home.
+
+![Reviewing staged notes during workspace wrap-up](/images/settlement.png)
+
+The experience library in Settings shows retained items only. Sharing creates an independent copy. To move an item, verify the destination copy and then delete the original.
