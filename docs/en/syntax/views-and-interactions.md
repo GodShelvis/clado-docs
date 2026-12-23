@@ -23,3 +23,9 @@ Read in source order to review paragraphs, tables and deliverables. Switching vi
 ## Interactive content
 
 Cards can display images, code, SVG, Mermaid and tables. Interactive previews adapt to the available width and offer code and expanded views. For a custom tool see the [working example](/en/plugins/development).
+
+## Share a document or high-resolution capture
+
+Choose **Clado → 导出画布 → Markdown 文档**. Text, ordinary code and tables stay in Markdown. If the selection contains SVG, Mermaid, HTML, interactive blocks or local images, extract the ZIP and keep `assets` beside the Markdown file. Screenshots are static and may omit remote or authenticated resources.
+
+Choose **Clado → 导出画布截图** for a 2× PNG. If either dimension exceeds 16,384 pixels or the image exceeds 80 million pixels, extract the entire ZIP and open `index.html` in a browser. Use **100%** for native pixels and **适应窗口** for the overview.

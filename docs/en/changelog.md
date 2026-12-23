@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1-beta.16 · Chat recipients and high-resolution exports
+
+- Messages without an explicit recipient go to the lead, even while another member is working.
+- Markdown exports replace SVG, Mermaid, HTML and interactive blocks with images. Documents with image assets download as a ZIP. Plain documents remain standalone Markdown.
+- Manual canvas captures render at twice the layout resolution. Lines use their original stroke colors. Very large canvases include a tiled offline viewer.
+
 ## 0.6.1-beta.15 · Full-screen previews, peer messages and review retries
 
 - Full-screen web previews use the available viewport and zoom inside the page to keep text sharp.

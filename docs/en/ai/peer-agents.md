@@ -23,3 +23,7 @@ Try `/skill:create-skill Create a daily-brief skill summarizing decisions, owner
 The switches are independent. Scheduling alone keeps the description out of the expert’s context. You can also trigger by event or turn count. Pause or remove the rule when done.
 
 ![触发方式 / Triggers](/images/skills.png)
+
+## Who receives the next message?
+
+A message without an @mention goes to the lead. To follow up with a different member, mention them again. Filtering the chat by avatar does not change the recipient.
