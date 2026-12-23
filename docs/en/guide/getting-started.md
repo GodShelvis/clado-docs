@@ -4,7 +4,7 @@ Start with a local folder. Reading a canvas requires no model. Set up a provider
 
 ## Install and launch
 
-Use Node.js 22.19 or later. Install the npm package `cladogram` and run the `clado` command. This guide covers **0.6.1-beta.10**.
+Use Node.js 22.19 or later. Install the npm package `cladogram` and run the `clado` command. This guide covers **0.6.1-beta.15**.
 
 ```sh
 node --version

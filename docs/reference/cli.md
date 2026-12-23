@@ -1,6 +1,6 @@
 # 命令行速查
 
-以下命令针对 `cladogram@0.6.1-beta.10`。首次安装运行 `npm install -g cladogram@beta`。查看本机帮助和实际版本。
+以下命令针对 `cladogram@0.6.1-beta.15`。首次安装运行 `npm install -g cladogram@beta`。查看本机帮助和实际版本。
 
 ```sh
 clado --version

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.1-beta.15 · Full-screen previews, peer messages and review retries
+
+- Full-screen web previews use the available viewport and zoom inside the page to keep text sharp.
+- Assistants can continue working after messaging a busy teammate.
+- Failed reviews retry after the next turn. Review requests during cooldown are deferred. Deduplication now checks for changes in numbers and negation.
+- MCP reload checks each enabled direct server for registered tools.
+
+## 0.6.1-beta.14 · Canvas zoom and duplicate notes
+
+- Improved embedded page zoom and reduced repeated notes. Accepting a suggestion saves it to the current workspace by default.
+
+## 0.6.1-beta.13 · Card connections and project lists
+
+- Drag between card anchors to connect them. Automatic focus on edits is off by default. Improved initial page scaling and poke handling. Projects and workspaces can be hidden and restored.
+
+## 0.6.1-beta.12 · Workspace notifications and review prompts
+
+- Jump to the source workspace from a notification. Added 30-second experience prompts, directed interruptions and mid-turn compaction. Adjust several members’ models and reasoning effort without closing the panel.
+
 ## 0.6.1-beta.11 · Live Avatar Work States, Chat & Canvas Overhaul, 2D Spatial Guidance
 
 - Added live pixel avatar work states (zero-emoji animated pixel expressions + ring accents) across the member strip and streaming message avatars so you can tell at a glance whether an assistant is thinking, speaking, running terminal, reading/writing canvas, reading/writing files, running tools, waiting for confirmation, or errored; fixed dead thinking state and inactive member-strip SVG keyframes.

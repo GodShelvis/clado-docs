@@ -29,3 +29,9 @@ When archiving, review every remaining note. Save or discard all notes before co
 ![Reviewing staged notes during workspace wrap-up](/images/settlement.png)
 
 The experience library in Settings shows retained items only. Sharing creates an independent copy. To move an item, verify the destination copy and then delete the original.
+
+## Why are there no new notes?
+
+With collection enabled, each expert normally reviews after six turns or a clear preference or correction. Reviews triggered during the five-minute cooldown are deferred. Failed reviews retry after the next turn. A review can finish without adding anything if the material is already covered or has no lasting value.
+
+The prompt lasts 30 seconds. Accept saves to the current workspace by default. You can still review staged notes in workspace settings after the prompt closes.
