@@ -1,5 +1,11 @@
 # 版本更新日志
 
+## 0.6.1-beta.20 · 聊天、记忆压缩、SPA 无缝切空间与 Webhook 全链路深度稳定性修复
+
+- **记忆、经验与纯上下文压缩修复**：修复 `clado_memory` 卡片字段缺失导致的空白卡片与「共享到共识」400、修复漏传 `opId` 导致「驳回」400、修复归档经验 Diff JSON 数组解析失败；`memory-triage.js` 完整接入个人记忆与群体共识双池；`memory-store.js` 为共享元数据与撤回日志加序锁；修复孤立 `tool_use` 锁死压缩切点与 `reactive_overflow` 强制恢复，彻底清除压缩链路的记忆/经验写入副作用。
+- **聊天系统与活动卡片闭环**：修复 `applyMeta` 踢回主群并引入 `workspaceEpoch` 杜绝切空间串流污染；修复历史提案「暂不批准」误变批准并补发 `room.ask_user_answered` 同步消掉总控与浮卡；修复总控「停止工单」调用真实 `bridge.cancel()`；修复「立即打断」竞态抹掉新回合状态；对齐压缩通知/交接单/任务卡字段，加固专家名片长按压缩与实时刷新防打断。
+- **SPA 无缝切工作区、总控与 Webhook 加固**：修复 `/library/workspace-bootstrap` 500 崩溃与 `SuperInbox.onNavigate` 绝对路径 400；`store.js` 持久化保留 `externalSources`，`sources.js` 补齐慢路径去重、飞书 token 校验、真实 `onAutoTicket` 唤醒专家与观察模式「升级为自动」写回，并支持 `--remote` 下带密钥的外部 Webhook；修复 Watchdog `budget_exceeded` 无限重报与统一页内通知静音逻辑。
+
 ## 0.6.1-beta.19 · Super-Agent 运行时端到端闭环、无缝切工作区、统一页内通知与外部 Webhook 事件源
 
 - **Super-Agent 持久化总线与调度全链路加固**：`store.js` 升级为 Key 级增量 Delta WAL（`__delta`）与集合容量上限；修复 Watchdog `error_loop` 被工具启动事件清零及只读工具误判 `file_thrash`；子代理完整透传不可变授权令（Mandate）与 `worktreePath` 并加固符号链接校验；超大工具输出自动溢出至 `contextCache` 供 `clado_recall` 真实召回；补齐总控收件箱 `暂不批准` 真实驳回、`停止工单`、`重试工单`、健康红灯与相对 `workspaceId` 定位画布。
