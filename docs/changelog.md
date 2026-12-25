@@ -1,5 +1,12 @@
 # 版本更新日志
 
+## 0.6.1-beta.22 · 全链路四维深度 QC 加固（Windows 路径 / 无缝 SPA 切换 / 聊天弹窗与卡片 / 记忆压缩 / Super-Agent）
+
+- **彻底根除 Windows 子工作区切换误弹「选择协作团队」与「画布读取失败」**：全链路统一 `canonicalPathKey()` / `samePath()` / `contained()`，修复 Windows 盘符大小写导致 `workspacePath` 403（「画布读取失败」）及缺失 `.cladospace/doc` 触发 `scanDirectory` 500；修复 `library.js` 切换工作区时的 TDZ 声明与必 404 请求，在 `switchWorkspaceInPlace()` 中先同步清理画布/选区/交付状态并重绑插件宿主、能力桥、SSE 与 `CladoChatDock`，Workbench 四面板监听 `clado:workspace-switched` 自动清理重载。
+- **聊天悬浮名片、下拉选择、活动卡片与插话体验加固**：修复 `select.js` 聊天流式自动滚动意外关闭 `#cladoOptions` 下拉菜单与顶边裁切；`members.js` 新增 `updateLive()` 原地更新在线状态与用量条，配合 `busyCount` 杜绝切换模型或长按压缩时被 SSE 刷新销毁弹框；长按压缩直连 `/library/agent/sessions`（消除必 400）并原地刷新用量条；补齐 `acceptance` / `watchdog_alert` 落盘持久化、`@所有人`/多 `@`/`Ctrl+Enter` 插话与头像单击防抖。
+- **记忆、归档提案与上下文压缩闭环**：移除旧 `clado_runtime_memory` 脑裂工具；修复预热会话 `AGENTS.md` 与 `consensus.md` 变更同步、`selectSafeCompactionCut(..., { force: true })` 强制切点与 `skipMemoryExtraction` 纯文本摘要；禁止空数组 `consolidate` 清空池子，打通 `wm_cons_*`/`wm_mine_*` 编辑、共识共享与团队经验提案落盘。
+- **Super-Agent 运行态、总控收件箱与统一通知加固**：修复飞书 token 校验崩溃、`effects.js` 同步抛错死锁与 `scheduler.js` `waitForSlot` 超时槽位泄漏；加固 `worktree.js` Windows 保留名校验与 `mandate.js` 路径边界；总控收件箱补齐提问选项与自定义回复框、看门狗「发指令引导」、工单「定位画布」及「外部事件源与 Webhook」配置区，统一通知修复跨工作区 `ws:*:ask:*` 自动关闭与高优保留待决策卡片。
+
 ## 0.6.1-beta.21 · 修复「模型与上下文」名片布局塌陷、切模型秒关弹框与全量 UI 样式冲突
 
 - **修复「模型与上下文」名片挤压塌陷**：限定旧 `.member-config` 规则不作用于 `.clado-expert-card`，锁定头像与主体双列网格并补齐模型下拉框最小宽度与长按压缩条全宽，彻底修复模型框空白与长按压缩变小方块问题，新增真实 Chrome CDP 像素几何断言。
