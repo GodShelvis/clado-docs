@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.1-beta.17 · Unified Chat Activity Cards, Memory Tool, Pure Compaction, Specialist Classes & Expert Mini-Card Popover
+
+- **Expert Mini-Card Model & Context Popover**: Redesigned the composer popover into per-expert mini-cards with stay-open model & thinking-level selectors; removed the separate compact button in favor of **long-pressing the context usage bar (650ms)** with live usage and cache hit rate tooltips; added a 4-section collapsible pending tray (Tasks, Questions, Proposals, Staged Memories) at the bottom.
+- **Compact Single-Row Header & Persistent Activity Cards**: Condensed the group chat header to pixel avatars plus 4 action buttons; persisted Proposals, Questions, Memory updates, Task activity, Handoffs, and Acceptance cards directly in the chat stream for anytime historical approval; added non-blocking error banners and single-line compaction notices above the composer.
+- **Workspace Memory Tool & Guardrails**: Added `clado_memory` with clean Markdown personal & consensus pools (50-item cap each, zero numeric IDs), 5 hard guardrails, 30-second optimistic revert/promote, cleaned up the staging panel, and added archive-time 5-item-capped Experience Diff proposals.
+- **Deterministic Pure Context Compaction Engine**: Removed memory side effects from compaction; added Pre-Flight Gate, dynamic low watermark `max(45%, basePct + 20%)`, safe tool-boundary slicing (`minKeepTurns = 3`), and 3-tier anti-crash large-to-small summarization fallback.
+- **Specialist Classes & Focused Canvas Mounting**: Built in 5 specialist classes (General, Planner, Builder, Reviewer, Researcher) with toolset & prompt presets, added `clado_focus_canvas` (up to 2 full canvas snapshots), and unified handoff packets with incremental read cursors.
+
+## 0.6.1-beta.16 · Default Group Recipient & High-DPI Export
+
+- Unaddressed group messages now route cleanly to the lead specialist.
+- Markdown export renders SVG, Mermaid, HTML, and embedded web views to PNG inside ZIP archives; manual screenshots support 2x tiled rendering with an offline zoom viewer.
+
 ## 0.6.1-beta.15 · Full-screen previews, peer messages and review retries
 
 - Full-screen web previews use the available viewport and zoom inside the page to keep text sharp.
