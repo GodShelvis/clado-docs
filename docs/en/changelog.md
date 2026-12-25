@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.19 · Super-Agent End-to-End Polish, Seamless SPA Workspace Switching, Unified In-App Notifications & External Webhooks
+
+- **Super-Agent Bus & Runtime Hardening**: Upgraded `store.js` to key-level Delta WAL (`__delta`) with bounded collection caps; fixed Watchdog `error_loop` resets on `tool_execution_start` and excluded read-only tools from `file_thrash`; forwarded immutable Mandates & `worktreePath` to subagents with symlink guards; wired large tool output spilling to `contextCache` for real `clado_recall`; fixed Super Inbox rejection (`approved: false`), real `stop_ticket`/`retry_ticket`, health red-light detection, relative `workspaceId` navigation, and expert mini-card live updates.
+- **Seamless SPA Sub-Workspace Switching**: Added `GET /library/workspace-bootstrap` and in-place `switchWorkspaceInPlace` (`history.pushState`, `popstate`, SSE reconnect, and `CladoChatDock.switchWorkspace`), eliminating full-page reloads while preserving the Super Inbox drawer and notification stack.
+- **Unified Global In-App Notifications**: Removed the duplicate settings card that corrupted sound preferences; unified global in-app notifications, chime, and trigger toggles in Appearance settings with automatic card dismissal upon approval anywhere.
+- **External Event Sources & Webhook Connectors**: Added `src/runtime/sources.js` and `/library/runtime/sources` + `/library/runtime/webhook/:sourceId` supporting GitHub HMAC-SHA256, Feishu (`url_verification` & v2 messages), and generic JSON webhooks with safe `observe`-by-default ledger logging and `auto` ticket creation.
+
 ## 0.6.1-beta.18 · Super-Agent Session Bus, Global Super Inbox, Watchdog, Mandates & Chat Polish
 
 - **Super-Agent Persistent Session Bus & Scheduler (RFC-009)**: Added zero-dependency `src/runtime/` foundation with atomic snapshot + JSONL WAL persistence, coalesced `Effects` queue, head-of-line ordered `Outbox`, `WorkerSlots` pool with reserved Human `Spare Slot`, burst input coalescing, and task/card subscription pass-through.

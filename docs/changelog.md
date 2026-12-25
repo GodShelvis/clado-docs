@@ -1,5 +1,12 @@
 # 版本更新日志
 
+## 0.6.1-beta.19 · Super-Agent 运行时端到端闭环、无缝切工作区、统一页内通知与外部 Webhook 事件源
+
+- **Super-Agent 持久化总线与调度全链路加固**：`store.js` 升级为 Key 级增量 Delta WAL（`__delta`）与集合容量上限；修复 Watchdog `error_loop` 被工具启动事件清零及只读工具误判 `file_thrash`；子代理完整透传不可变授权令（Mandate）与 `worktreePath` 并加固符号链接校验；超大工具输出自动溢出至 `contextCache` 供 `clado_recall` 真实召回；补齐总控收件箱 `暂不批准` 真实驳回、`停止工单`、`重试工单`、健康红灯与相对 `workspaceId` 定位画布。
+- **无缝 SPA 子工作区切换**：新增 `GET /library/workspace-bootstrap`，在顶栏、目录、跨工作区通知浮卡与总控收件箱之间切换子空间时，通过 `history.pushState`、SSE 重连与 `CladoChatDock.switchWorkspace` 原地热切换画布与群聊，保留总控抽屉与通知栈不闪屏重载。
+- **统一全局页内通知设置**：移除重复覆盖且会损坏提示音偏好的旧通知卡片，统一由「外观与通用 -> 全局通知提醒」管理页内浮卡、轻柔提示音与触发时机；跨处批复自动关闭对应浮卡。
+- **外部事件源与 Webhook 接入**：新增 `src/runtime/sources.js` 与 `/library/runtime/sources`、`/library/runtime/webhook/:sourceId`，支持 GitHub HMAC-SHA256、飞书事件（`url_verification`/v2 消息）与通用 JSON Webhook，默认零副作用 `observe` 观察模式，确认后可切 `auto` 自动落单。
+
 ## 0.6.1-beta.18 · Super-Agent 全局会话总线、总控收件箱、看门狗、授权令与聊天名片打磨
 
 - **Super-Agent 持久化会话总线与并发调度（RFC-009）**：新增 `src/runtime/` 零依赖持久化底座（原子快照 + JSONL WAL、`Effects` 防抖合并与退避、`Outbox` 同工单保序与 3 次失败解阻、`WorkerSlots` 并发池 + 人类回复/审批专属绿色通道 `Spare Slot`、连发合批与任务/卡片订阅直通）。
