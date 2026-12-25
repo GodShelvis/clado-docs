@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1-beta.21 · Fix Model & Context Card Layout Collapse, Stay-Open Model Switch & UI CSS Collisions
+
+- **Fix Model & Context Mini-Card Collapse**: Scoped legacy `.member-config` CSS rules with `:not(.clado-expert-card)` and locked avatar/body grid columns so the model `<select>` and long-press compact bar render at full readable width instead of being crushed into the 38px avatar column; added real Chrome CDP bounding-box layout assertions in E2E tests.
+- **Stay-Open Model Switching & CSS Isolation**: Stopped click propagation from `#cladoOptions` so switching models keeps the Expert Mini-Card popover open; scoped floating `.clado-notify-card` toast styles under `.clado-notify-stack`; fixed sticky "全部" chip background transparency, Super Inbox diagnostic/mandate overflow bounds, and narrow-width Memory Triage wrapping.
+
 ## 0.6.1-beta.20 · Chat, Memory/Compaction, Seamless SPA Switching & Webhook Stability Fixes
 
 - **Memory, Experience & Pure Compaction Fixes**: Fixed missing top-level `title/category/content` in `clado_memory` cards (fixing blank cards & 400 on Promote to Consensus) and missing `opId` (fixing 400 on Revert); fixed `extractJsonFromLlmText` top-level JSON array parsing for archive Experience Diff; wired `memory-triage.js` to both personal & consensus pools; added ordered write locks for shared memory metadata/revert logs; fixed orphaned `tool_use` compaction lockouts, `reactive_overflow` forced recovery without duplicate prompts, and removed remaining memory/experience write side effects from compaction.
