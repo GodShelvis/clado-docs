@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.18 · Super-Agent Session Bus, Global Super Inbox, Watchdog, Mandates & Chat Polish
+
+- **Super-Agent Persistent Session Bus & Scheduler (RFC-009)**: Added zero-dependency `src/runtime/` foundation with atomic snapshot + JSONL WAL persistence, coalesced `Effects` queue, head-of-line ordered `Outbox`, `WorkerSlots` pool with reserved Human `Spare Slot`, burst input coalescing, and task/card subscription pass-through.
+- **Global Super Inbox**: Added a quiet-by-default top-bar Super Inbox drawer aggregating cross-workspace approvals, questions, watchdog alerts, system health, Observe calibration ledger, and 8-stage live ticket tracking with in-place actions and natural-language Watchdog diagnostics.
+- **Router Hard Isolation, Immutable Mandates & Watchdog**: Added pure-dispatch `routerMode` toggle (structurally blocking write/exec tools), immutable proposal-minted Mandates with pre-tool scope/budget enforcement, independent Watchdog loop detection, `off / observe / auto` autonomy gating, Git Worktree sandboxing, and `clado_recall` multi-hop retrieval.
+- **Chat Header, Mini-Card & Tool Schema Polish**: Enabled drag-to-reorder persistence and active status pills on compact header avatars; redesigned Expert Mini-Cards into a horizontal 2-column layout (model + thinking on one row + live status); added a quick-hide `确认` button for staged memories; documented code-token `sourcePoint.text` and full `targetPoint` schemas across `clado_links`, `clado_create`, and MCP.
+
 ## 0.6.1-beta.17 · Unified Chat Activity Cards, Memory Tool, Pure Compaction, Specialist Classes & Expert Mini-Card Popover
 
 - **Expert Mini-Card Model & Context Popover**: Redesigned the composer popover into per-expert mini-cards with stay-open model & thinking-level selectors; removed the separate compact button in favor of **long-pressing the context usage bar (650ms)** with live usage and cache hit rate tooltips; added a 4-section collapsible pending tray (Tasks, Questions, Proposals, Staged Memories) at the bottom.

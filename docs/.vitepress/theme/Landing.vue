@@ -13,7 +13,7 @@ const topics = [
 <template>
   <div class="manual">
     <header>
-      <a class="version" :href="path('changelog')"><i />0.6.1-beta.17</a>
+      <a class="version" :href="path('changelog')"><i />0.6.1-beta.18</a>
       <h1>{{ english ? 'A canvas for your team’s work' : '一张画布，和团队一起工作' }}</h1>
       <p>{{ english ? 'Organize local Markdown, follow the work in chat and extend Clado with plugins.' : '用 Markdown 整理资料，在群聊里分配任务，用插件扩展工作区。' }}</p>
       <div class="actions">
