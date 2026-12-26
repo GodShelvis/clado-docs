@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1-beta.23 · Proposal approvals, inbox and memory undo
+
+- Replies to ordinary questions in chat and the inbox no longer authorize execution. Proposals require explicit approval. Failed or mismatched submissions no longer fall back to sending a chat message.
+- Replayed questions keep their existing inbox status across restarts. Stopping an expert clears pending questions.
+- Undo checks for subsequent edits to protect newer work. Undo is disabled for legacy memory consolidations without a verifiable result revision.
+- Re-adding the original text of an edited experience now creates a separately editable entry.
+
 ## 0.6.1-beta.22 · Full 4-Way QC Hardening (Windows Paths, Seamless SPA Switching, Chat Popover & Cards, Memory/Compaction, Super-Agent)
 
 - **Windows Path & Seamless SPA Sub-Workspace Switching**: Unified `canonicalPathKey()` / `samePath()` / `contained()` across server, SSE, and storage layers; fixed Windows drive-letter casing causing HTTP 403 ("画布读取失败") and missing `.cladospace/doc` causing HTTP 500; hoisted TDZ declarations and removed 404 fetches in `library.js`; synchronized canvas/selection/delivery resets and plugin/SSE/chat rebinding inside `switchWorkspaceInPlace()`, eliminating false "选择协作团队" onboarding popups; wired all 4 Workbench panes to `clado:workspace-switched`.
