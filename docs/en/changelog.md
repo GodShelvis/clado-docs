@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1-beta.24 · Proposal review, handoffs and workspace wrap-up
+
+- Simple requests can finish directly. Open the task board to review an approved proposal, compare canvas revisions, check files and accept delivery or return selected parts. Saving a snapshot does not accept a proposal.
+- Pause, resume or reassign a task. Reopening an upstream task blocks its dependents and preserves unrelated results. Chat entries link back to the proposal.
+- New workspaces retain the team's original instructions. Experts receive a fresh identity when rejoining. Long messages arrive in batches and concurrent replies stay available for subsequent turns.
+- Archive immediately or review notes first. Preview the destination before saving. Undo the last eligible transfer to workspace or project memory while the target is unchanged. Global sharing requires manual confirmation.
+- Fixed concurrent compaction, matching keys across memory scopes, pagination of archived text and missing skill draft content.
+
 ## 0.6.1-beta.23 · Proposal approvals, inbox and memory undo
 
 - Replies to ordinary questions in chat and the inbox no longer authorize execution. Proposals require explicit approval. Failed or mismatched submissions no longer fall back to sending a chat message.
