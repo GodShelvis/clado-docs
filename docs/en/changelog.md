@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1-beta.25 · Message recovery and proposal revisions
+
+- Interrupted replies are marked as stopped so later messages can reach the team. Active replies continue streaming.
+- Chat and inbox approvals check the referenced canvas before proceeding. You can still decline an outdated proposal and add a separate note in the inbox.
+- Returning work stops affected tasks and prevents stale results from overwriting new assignments. The task board shows blocked dependencies. A card-level return also reopens tasks without a card assignment in the same proposal.
+- Reconnect a moved or renamed card under Proposals and delivery. Preview and approve the revision to clear earlier change requests.
+- Save team instructions repeatedly during wrap-up. Archiving asks for confirmation if experts are running, tasks are unfinished or proposals still need acceptance.
+
 ## 0.6.1-beta.24 · Proposal review, handoffs and workspace wrap-up
 
 - Simple requests can finish directly. Open the task board to review an approved proposal, compare canvas revisions, check files and accept delivery or return selected parts. Saving a snapshot does not accept a proposal.
