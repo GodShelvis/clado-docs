@@ -1,18 +1,24 @@
-# Projects, workspaces and canvases
+# Choose a workspace and team
 
-A project groups related work. Each workspace has one group conversation and can contain multiple canvases. A city guide can have separate conversations for walking routes and interviews.
+Create a Community events folder with two subfolders, Saturday walk and Street interviews. Each workspace has its own conversation and tasks. Keep the invitation, route and rain plan on separate canvases within Saturday walk.
 
-![项目与工作空间 / Projects and workspaces](/images/start.png)
+## Start the first job
 
-## Choose the right entry
+1. Run `clado start`. Open the local address printed in the terminal. Keep the terminal running and press Ctrl+C when done.
+2. Choose **Add project**. Pick Community events, then Saturday walk inside it as the workspace. Folder names supply the defaults. Check the paths before giving assistants access.
+3. For AI work, [connect a model](/en/ai/configuration-panel). Pick a team or generate one from a goal. Give a concrete request.
 
-- Switch the canvas with the lower-left filename. The conversation stays in place.
-- Click the project or workspace name at the top left to switch it. Click Clado for settings or Home. On the home screen, expand the project, hover over a workspace and choose **直接进入**.
-- For a separate task create another workspace and choose its team and goal.
-- Start multiple projects with `clado start ./project-a ./project-b`. Each project has a separate service URL. Point external tools at the matching MCP URL.
+> Plan a half-day walk. Verify the library’s Saturday hours and cite the source. Include a rain plan. Mark anything you cannot verify as pending.
 
-## Where data lives
+![Project, team and goal in 0.6](/images/start.png)
 
-Projects normally use `.clado/` and child workspaces use `.cladospace/`. The respective `doc/` folders contain canvases unless a different document root is configured. Preserve hidden folders and the root `AGENTS.md` in backups. Keep global provider credentials out of the repository.
+## Confirm the lineup
 
-[Workspace memory and project knowledge](/en/ai/memory-and-context)
+1. Check the [lineup](/en/ai/modes-and-workflow), confirm the lead and remove unneeded roles. Start work and check the first message and workspace.
+2. Open the [workbench](/en/ai/live-collaboration) to check tasks and files. Handle [questions and proposals](/en/ai/peer-agents) as they arrive.
+
+## Come back later
+
+Expand the project and hover over the workspace row to enter it directly. If a folder is missing, check whether it was added or moved. Removing an entry from the list leaves local files in place. Use the filename at the lower left to change canvases within the same job. Switch workspaces to start on Street interviews.
+
+[Read local files](/en/core/what-is-core) · [What carries over](/en/ai/memory-and-context)

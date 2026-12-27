@@ -1,8 +1,16 @@
 # Semantic Tags & Precision Links
 
-Clado unifies line-level linking across prose, lists, tables, code blocks, and Mermaid diagrams with a **2-Target Model**: link to a **Card** (`[Open](CardTitle)`) or any unique **Semantic Tag** (`#tagId`).
+For a card, use `[rain plan](#Rain)`. To target a precise spot in the text, use a unique tag. To connect an existing call to a definition, use the word already in the code.
 
+## Connect a call without adding a duplicate label
 
+Ask the assistant to connect the `getUser` call on the first line of the first code paragraph to its definition in another card. Read both paragraphs first. In `clado_links` set `sourcePoint` and `targetPoint` separately. For this source point use:
+
+```json
+{"kind":"code","paragraph":1,"line":1,"text":"getUser"}
+```
+
+Paragraphs and lines start at 1. Use a unique literal match on that line for `text`. Omit it to link the entire line. Verify the actual occurrence at both ends. If the word is ambiguous, ask for clarification.
 
 ## 1. Six-Color Semantic Palette
 

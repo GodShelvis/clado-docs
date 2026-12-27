@@ -1,69 +1,58 @@
-# Your first workspace
+# Make your first canvas
 
-Start with a local folder. Reading a canvas requires no model. Set up a provider before asking the team to respond.
+Tell people where to meet on Saturday and where to go if it rains. You’ll make a file called `walk.html` that opens in a browser. **No model, API key or team is required.**
 
-## Install and launch
+## Install and check your version
 
-Use Node.js 22.19 or later. Install the npm package `cladogram` and run the `clado` command. This guide covers **0.6.1-beta.15**.
+Install Node.js 22.19 or newer. Run these lines in a terminal. The npm package is `cladogram` and the command is `clado`.
 
 ```sh
 node --version
 npm install -g cladogram@beta
 clado --version
-clado start
+clado --help
 ```
 
-Open the local URL printed in the terminal. The default port is 4317. Keep the process running and press Ctrl+C to stop it.
+The `@beta` tag moves with releases. Keep your version number handy. Steps marked **0.7 preview** require a build that provides those controls. Check local help if a command is missing.
 
-## Start with a goal
+## Write two cards
 
-1. In the left column select **新建项目**, choose a folder and name it. Expand the project and choose **新建工作空间**. Pick a folder inside the project or enter a new subfolder name. Clado selects the new workspace and marks the last project and workspace you used.
-2. Choose a saved team or **按目标自动组队** to generate one from the goal, giving priority to existing experts.
-3. Describe a deliverable such as a half-day walk with a timetable and a rainy-day alternative. Use **配置模型** to configure a provider, select a model and click **查看团队阵容**.
-
-![项目、团队与任务 / Project, team and task](/images/start.png)
-
-## Confirm the lineup and first message
-
-Review the team name, roles, prompts and lead. Click **开始工作** to send the goal to the lead as the first group message. The screenshots use local demonstration data.
-
-![确认阵容 / Lineup review](/images/lineup.png)
-
-## Check members and pending decisions
-
-The crown identifies the lead. Each avatar ring shows context usage. Hover to see the model, usage and activity. Gold question cards wait for your reply. Proposals wait for your decision. Neither expires automatically. Use Stop to cancel the run.
-
-Answered cards stay in the original reply. In the workbench, open the task board and choose **方案与结果** to review proposals and results. On an approved proposal, choose **新建关联任务** to draft a linked task. Check existing links, the assignee and the notes before creating it.
-
-Use **共享经验** to share a reusable conclusion with a selected scope. Global sharing requires manual confirmation. Use the experience library in Settings to find and manage saved entries.
-
-Open the workbench at bottom left. Filter files in expanded folders and click a file to open a tab. Switch between unified and side-by-side diffs when reviewing changes.
-
-## Resume work
-
-Expand a project, hover over a workspace and click **直接进入** next to the workspace. This restores the conversation without sending the goal again. For an empty workspace, try the following example separately.
-
-## Try the canvas without a model
-
-Run the commands in a new terminal. Save the Markdown below as `walk/.clado/doc/route.md`, then run `clado serve ./walk`.
-
-```sh
-mkdir walk
-clado init ./walk
-```
+In an empty folder, save the following as a plain UTF-8 file named `walk.md`. Check that the editor hasn’t added a trailing `.txt`.
 
 ```md
-# Weekend walk
+# Saturday walk
 
-See the [rain plan](Rain).
-
-## Station
-
-Meet at two.
+Meet at the south entrance of the library at 09:00 on Saturday. Check the [rain plan](#Rain) before leaving.
 
 # Rain
 
-Meet inside the bookshop.
+Check the forecast at 08:00. If it rains, meet in the library lobby at the same time.
 ```
 
-Switch [views](/en/syntax/views-and-interactions) in the upper right to see how headings become cards and branches.
+Each heading starts a card. Readers see `[rain plan]`. The destination `(#Rain)` connects the invitation to the second card.
+
+## Build and check
+
+Open a terminal in the same folder, run the command and open `walk.html` in a browser.
+
+```sh
+clado build walk.md --out walk.html
+```
+
+![Built with 0.6.1-beta.25. Saturday walk links to Rain](/images/walk-en.png)
+
+1. In **Canvas**, follow the line from the invitation to the rain plan.
+2. In **Mind map**, the two headings are peers. Heading depth describes structure while a link describes a reference.
+3. In **Document**, read the entire notice. In `walk.md` change only `09:00` to `09:30`, save, rebuild and refresh. The forecast check should still say `08:00`.
+
+## If something looks wrong
+
+| Symptom | Check |
+|---|---|
+| Command missing | Reopen the terminal. Check Node, npm and the global npm executable directory on PATH |
+| File missing | Run the command in the folder containing `walk.md` |
+| Isolated cards or no line | Match the heading exactly, including case. Use `#Rain` here. Run `clado build walk.md --out walk.html --strict` for diagnostics |
+| Missing document title | This example uses the first heading as the title. You can open the output |
+| No chat | A static file is for reading. Run `clado start` to open the workbench |
+
+[Edit one passage](/en/guide/edit-canvas) · [Work with a team](/en/guide/multi-workspace) · [Share the notice](/en/guide/delivery)

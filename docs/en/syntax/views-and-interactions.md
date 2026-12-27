@@ -1,5 +1,7 @@
 # Canvas, mind map and document
 
+This page covers the file view. For the 0.7 preview, see [working copy edits](/en/guide/edit-canvas) and [export scope](/en/guide/delivery).
+
 The upper-right controls switch views for the current file. Use the lower-left filename to switch canvases and **工作台** to open project tools.
 
 ## Canvas

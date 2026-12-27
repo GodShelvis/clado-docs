@@ -9,7 +9,7 @@
 - `configuration.scopes` 至少包含 `project` 和 `need`。具备 SDK 挂载点才能增加 `instance`。
 - 顶层权限应等于所有贡献所需权限的并集。多余权限和漏报权限都会被拒绝。
 
-运行 `npm pack cladogram@0.6.1-beta.15` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
+运行 `npm pack cladogram@beta` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
 
 ## 在设置中显示字段
 
@@ -167,3 +167,7 @@ if (event.prompt?.trim()) {
 工作目录仍是当前工作区。标准输入是一条 JSON 事件。用户输入读 `prompt` 或 `text`，工具调用读 `toolName` 和 `input`。环境变量有 `CLADO_HOOK_EVENT`、`CLADO_WORKSPACE`、`CLADO_PLUGIN_DIR` 和当前插件合并配置 `CLADO_PLUGIN_CONFIG_JSON`。不要把提示词或凭据写入日志。
 
 目录安装会保留 `roles.json`、`agents.json`、`experts.json`、`clado-role.json`，以及 `agents/`、`roles/`、`experts/` 下的直接子文件（Markdown 和 JSON）。脚本放到 `scripts/` 或 `hooks/`，不要使用符号链接。旧包缺文件时请重新安装。v1 显示已安装后无需再次启用，原地更新与回滚仅支持 v2。
+
+## 工作副本组件 · 0.7 预览
+
+需要把组件保存到画布时，见 [canvasBlocks 声明与事件约定](https://github.com/GodShelvis/clado/blob/b412f6c/docs/plugin-canvas-sdk.md)。提供可单独阅读的降级正文。停用插件和离线导出时分别核对一次。收到正式提交事件后再记录结果。
