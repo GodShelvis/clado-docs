@@ -170,4 +170,28 @@ if (event.prompt?.trim()) {
 
 ## 工作副本组件 · 0.7 预览
 
-需要把组件保存到画布时，见 [canvasBlocks 声明与事件约定](https://github.com/GodShelvis/clado/blob/b412f6c/docs/plugin-canvas-sdk.md)。提供可单独阅读的降级正文。停用插件和离线导出时分别核对一次。收到正式提交事件后再记录结果。
+需要把组件保存到画布时，在 v2 清单的 `canvasBlocks` 数组里添加以下条目。还需要在包内提供对应的渲染文件。
+
+```json
+{
+  "id": "survey",
+  "schemaVersion": 1,
+  "renderer": "views/survey.html",
+  "propsSchema": {
+    "type": "object",
+    "properties": {
+      "caption": { "type": "string", "maxLength": 80 }
+    },
+    "additionalProperties": false
+  },
+  "defaults": { "caption": "反馈" },
+  "anchors": ["option"],
+  "snapshot": ["png"],
+  "summary": true
+}
+```
+
+1. 渲染文件路径必须在插件包内。设置 `additionalProperties: false`，用声明的属性规则校验默认值。保存的版本要与属性规则版本匹配。
+2. 使用一次性握手和实例端口。沙盒仅允许脚本运行，保持同源访问与网络连接禁用。
+3. 只对当前实例、当前版本提出 `element.patch`。收到 `commit` 后再记录结果，`preview` 可能取消。
+4. 停用插件后检查原属性仍保留。给组件提供可单独阅读的降级正文，并核对离线导出。

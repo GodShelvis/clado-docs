@@ -167,4 +167,28 @@ Directory installation includes `roles.json`, `agents.json`, `experts.json`, `cl
 
 ## Working copy components · 0.7 preview
 
-For a component saved in the canvas, see the [canvasBlocks SDK and event contract](https://github.com/GodShelvis/clado/blob/b412f6c/docs/plugin-canvas-sdk.md). Give it a readable fallback. Verify it with the plugin disabled and in an offline export. Treat a preview as provisional until a commit event arrives.
+Register a saved component as an item in the v2 manifest’s `canvasBlocks` array. This fragment requires a renderer inside your package.
+
+```json
+{
+  "id": "survey",
+  "schemaVersion": 1,
+  "renderer": "views/survey.html",
+  "propsSchema": {
+    "type": "object",
+    "properties": {
+      "caption": { "type": "string", "maxLength": 80 }
+    },
+    "additionalProperties": false
+  },
+  "defaults": { "caption": "反馈" },
+  "anchors": ["option"],
+  "snapshot": ["png"],
+  "summary": true
+}
+```
+
+1. Keep the renderer path inside the package. Set `additionalProperties` to false. Validate defaults against the schema. The saved version matches the schema version.
+2. Use the one-time handshake and the instance port. The sandbox allows scripts only. Keep same-origin access and network connections disabled.
+3. Propose `element.patch` only for this instance and the current revision. Wait for `commit` before recording a result. A `preview` can be cancelled.
+4. Check that disabling the plugin keeps the original properties. Include useful fallback text and verify the offline export.

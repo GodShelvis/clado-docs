@@ -19,6 +19,10 @@
 
 Undo applies to one commit, including all its parts. Text fields have their own undo. Recheck file sync after undoing.
 
+### Sending selected text to a model
+
+If your build offers **仅本次** and **本轮复用**, the first option covers one submission. The second covers up to ten minutes in this working copy for the same service, model and selection. Up to three successful instructions can supply context. Each edit still needs your input. Revoke access with **撤回授权**. If the provider configuration changes, reopen the working copy and verify the recipient.
+
 ## Which copy will I see?
 
 A file build reads that file on disk. A workspace build in the preview prefers the committed library version. The normal browser view starts on disk. Compare **预览本机库（试用）** with **切回磁盘预览** to see the difference without editing.
