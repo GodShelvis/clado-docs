@@ -6,7 +6,7 @@ Copy the outer structure from the [working manifest](/en/plugins/development). T
 
 Name the file `clado-plugin.json`. Use numeric `manifestVersion: 2`, `apiVersion: 2` and `platforms: ["web"]`. Use a dotted lower-case ID such as `studio.notes`, with each segment starting with a letter. Use a three-part numeric version and unique contribution IDs. Include both `project` and `need` scopes. Only SDK mounts support `instance`. Top-level permissions must match the union of contribution permissions.
 
-Download the published package with `npm pack cladogram@0.6.1-beta.15`. Extract the archive and compare `package/src/config/plugin-v2.schema.json` with the Web adapter in `package/src/server/plugin-v2.js`. The adapter accepts only implemented combinations.
+Download the published package with `npm pack cladogram@beta`. Extract the archive and compare `package/src/config/plugin-v2.schema.json` with the Web adapter in `package/src/server/plugin-v2.js`. The adapter accepts only implemented combinations.
 
 ## Show fields in settings
 
@@ -164,3 +164,31 @@ if (event.prompt?.trim()) {
 The working directory remains the workspace. Standard input contains one JSON event. Read `prompt` or `text` for user input, and `toolName` and `input` for tool calls. The environment provides `CLADO_HOOK_EVENT`, `CLADO_WORKSPACE`, `CLADO_PLUGIN_DIR` and the current plugin’s merged `CLADO_PLUGIN_CONFIG_JSON`. Never log prompts or credentials.
 
 Directory installation includes `roles.json`, `agents.json`, `experts.json`, `clado-role.json`, direct Markdown and JSON files under `agents/`, `roles/` or `experts/` and scripts under `scripts/` or `hooks/`. Symlinks are rejected. Reinstall old packages to restore missing files. An installed v1 plugin does not require a second enable step. In-place upgrade and rollback are limited to v2.
+
+## Working copy components · 0.7 preview
+
+Register a saved component as an item in the v2 manifest’s `canvasBlocks` array. This fragment requires a renderer inside your package.
+
+```json
+{
+  "id": "survey",
+  "schemaVersion": 1,
+  "renderer": "views/survey.html",
+  "propsSchema": {
+    "type": "object",
+    "properties": {
+      "caption": { "type": "string", "maxLength": 80 }
+    },
+    "additionalProperties": false
+  },
+  "defaults": { "caption": "反馈" },
+  "anchors": ["option"],
+  "snapshot": ["png"],
+  "summary": true
+}
+```
+
+1. Keep the renderer path inside the package. Set `additionalProperties` to false. Validate defaults against the schema. The saved version matches the schema version.
+2. Use the one-time handshake and the instance port. The sandbox allows scripts only. Keep same-origin access and network connections disabled.
+3. Propose `element.patch` only for this instance and the current revision. Wait for `commit` before recording a result. A `preview` can be cancelled.
+4. Check that disabling the plugin keeps the original properties. Include useful fallback text and verify the offline export.

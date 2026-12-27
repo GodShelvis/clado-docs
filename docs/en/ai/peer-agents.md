@@ -1,4 +1,4 @@
-# Tasks, decisions and nudges
+# Tasks, proposals and review
 
 ## Find the owner
 
@@ -11,6 +11,15 @@ For example, Lin delegates a source check to Nan. With completion nudges enabled
 ## Questions and proposals
 
 Questions request a missing choice or piece of text. Proposals present a longer plan. Review scope, outputs and risk before approval or revision. If an approved operation fails, inspect its state before trying again.
+
+## Review one result at a time · 0.7 preview
+
+A quick question can be answered directly. Once you approve a proposal, check the resulting work separately in the workbench.
+
+1. Before approval, ask for two checkable items, a route and a verified rain location. Read the scope and sources.
+2. After delivery, open the results. Select just the route and choose **通过验收** if it is ready. Leaving the list unchecked can accept all remaining items.
+3. Select the rain plan and choose **退回修改**. Say “Saturday lobby hours have no source. Verify them or mark them pending.” Check that the route remains accepted.
+4. If the canvas changed, open **对比画布变化**. Read revised terms before **批准修订**. Check the revised result after delivery.
 
 ## One skill, three ways to run it
 

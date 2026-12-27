@@ -1,37 +1,27 @@
-# Project knowledge and workspace memory
+# What carries over to the next job?
 
-Click the gear in chat or open **工作台 → 工作区设置**. Decide who needs the information before saving it.
+Ask **who will need this and when**. The next walk will have a different meeting time. The method for checking weekend access will still be useful.
 
-![工作台设置 / Workspace settings](/images/workspace.png)
+## Where information belongs in the 0.7 preview
 
-## Where to save information
+| Information | Where to keep it | Audience |
+|---|---|---|
+| Meet at the south entrance at 09:30 | Canvas text with a verified source | Everyone who receives the invitation |
+| This walk must fit in half a day | Workspace consensus | Members continuing this job |
+| Check weekend entrances as well as opening hours | Expert experience, stripped of names and dates | Future jobs involving that expert |
+| Every event must include an accessible route | Human-maintained project `AGENTS.md` or `.clado/rules` | Work following project rules |
 
-- **Project knowledge** is shared across the project. Keep stable rules in the root `AGENTS.md` and reusable findings in project knowledge.
-- **Workspace memory** records constraints for this task, such as a rainy-day route only. Other workspaces do not need that constraint.
-- **Team and personal experience** appear in the corresponding global profiles. The former describes collaboration and the latter concerns one role.
+## Review one conversation
 
-## Share a reviewed entry
+1. Open workspace settings from the chat gear in the workbench. In **记忆整理台**, begin with **全部**, then check expert and **群体共识** filters.
+2. Read the staged items. If “The library is always open at weekends” is unverified, dismiss it or change it to “Check weekend hours before publishing.”
+3. Keep current decisions in this workspace. Remove names, addresses and sensitive details before retaining a reusable method for an expert. Check the version in the expert profile.
+4. At the end, use **查看本次收获** to review saved, ignored and pending items. [Export the deliverable](/en/guide/delivery) separately. Readers cannot see workspace memory.
 
-Manage individual records in workspace settings. Only the project has a fixed `AGENTS.md`. Choose **共享经验** on a record, review the copy and select the workspace, project, a team, an expert or global scope. The original stays in place.
+## Why is there no new entry, or why hasn’t it been used?
 
-Only a person can select **全局经验** and confirm **确认共享到全局**. Remove project details and secrets first. Edit or delete the global copy in **Settings → Collaboration → Experience library → Global experience**. Assistants cannot promote entries automatically.
+Earlier chat can be summarized during compaction or manual review. There may be nothing new to retain. Check the workspace and filters. Active work can keep an earlier expert snapshot until context is safely rebuilt. Recall depends on relevance and available space. Include critical constraints in the request and lasting policies in project rules.
 
-![共享经验 / Share experience](/images/share.png)
+## If you still see an experience library
 
-The model also receives system instructions, persona and team guidance, relevant memories and recent messages. Permissions govern tools. Summarization can lose earlier details, so write important conclusions back to the document.
-
-## Review notes before archiving
-
-Each expert has a private staging area in each workspace. Those notes follow the expert’s long-term context. In Workspace settings, select an expert, edit a note and drag it to a destination. You can also select several notes and save them together. The next turn uses the new scope.
-
-When archiving, review every remaining note. Save or discard all notes before completing the wrap-up. You can leave and return later. Completed saves persist. Restore archived workspaces from Home.
-
-![Reviewing staged notes during workspace wrap-up](/images/settlement.png)
-
-The experience library in Settings shows retained items only. Sharing creates an independent copy. To move an item, verify the destination copy and then delete the original.
-
-## Why are there no new notes?
-
-With collection enabled, each expert normally reviews after six turns or a clear preference or correction. Reviews triggered during the five-minute cooldown are deferred. Failed reviews retry after the next turn. A review can finish without adding anything if the material is already covered or has no lasting value.
-
-The prompt lasts 30 seconds. Accept saves to the current workspace by default. You can still review staged notes in workspace settings after the prompt closes.
+Some 0.6 builds let you share a copy and require explicit confirmation for global sharing. The 0.7 preview retains old files and stops adding to or automatically injecting team, project and global experience pools. Keep a copy before upgrading. Turn valid requirements into explicit rules without copying private details into shared files.

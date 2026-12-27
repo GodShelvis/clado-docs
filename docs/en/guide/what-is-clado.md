@@ -1,16 +1,15 @@
-# What is Clado?
+# Choose a starting point
 
-Clado lets you and a team of AI experts work on local documents. Start with a question or open existing Markdown. Collapse the floating conversation to read across the entire window.
+Clado turns material into cards you can follow from one idea to another. Write by hand, ask for a targeted change or bring in a team for the entire job.
 
-![工作区 / Workspace](/images/canvas.png)
+| What you have | First step | A useful stopping point |
+|---|---|---|
+| A Markdown file | [Build your first canvas](/en/guide/getting-started) | Open the resulting HTML |
+| A correction | [Edit one passage](/en/guide/edit-canvas) | Verify the change in history and on disk |
+| An open question | [Choose a workspace and team](/en/guide/multi-workspace) | [Review the delivery](/en/ai/peer-agents) and keep the sources |
+| Finished work | [Choose a format](/en/guide/delivery) | The recipient can read or restore it independently |
+| An old project or backup | [Recover to a fresh folder](/en/reference/recovery) | Verify content and assets before switching |
 
-## One source, three ways to read
+![Canvas and floating chat in the 0.6 interface](/images/canvas.png)
 
-The canvas shows references, the mind map follows headings and the document preserves reading order. All three read the same Markdown source.
-
-## Choose a starting point
-
-- [Run your first task](/en/guide/getting-started)
-- [Understand projects, workspaces and canvases](/en/guide/multi-workspace)
-- [Configure experts and skills](/en/ai/configuration-panel)
-- [Build a card plugin](/en/plugins/development)
+Screenshots in this guide show the 0.6 series. Pages marked 0.7 preview describe new controls separately. Files live locally. A cloud model may receive selected material and conversation history. See [local files and runtime](/en/core/what-is-core).

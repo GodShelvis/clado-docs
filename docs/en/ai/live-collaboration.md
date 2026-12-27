@@ -10,7 +10,7 @@ Hover over an avatar on an active card to inspect the current action. Member sta
 - **文件 Diff** compares added and removed lines.
 - **执行检查器** shows execution records and tool results.
 - **任务看板** tracks assignments and results.
-- **工作区设置** controls conversation settings and project knowledge.
+- **工作区设置** controls conversation settings and workspace memory.
 
 ## Terminal
 

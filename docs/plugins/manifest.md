@@ -9,7 +9,7 @@
 - `configuration.scopes` 至少包含 `project` 和 `need`。具备 SDK 挂载点才能增加 `instance`。
 - 顶层权限应等于所有贡献所需权限的并集。多余权限和漏报权限都会被拒绝。
 
-运行 `npm pack cladogram@0.6.1-beta.15` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
+运行 `npm pack cladogram@beta` 下载发布包。解压后查看 `package/src/config/plugin-v2.schema.json` 和 `package/src/server/plugin-v2.js`。先通过字段校验，再检查 Web 宿主支持的组合。
 
 ## 在设置中显示字段
 
@@ -167,3 +167,31 @@ if (event.prompt?.trim()) {
 工作目录仍是当前工作区。标准输入是一条 JSON 事件。用户输入读 `prompt` 或 `text`，工具调用读 `toolName` 和 `input`。环境变量有 `CLADO_HOOK_EVENT`、`CLADO_WORKSPACE`、`CLADO_PLUGIN_DIR` 和当前插件合并配置 `CLADO_PLUGIN_CONFIG_JSON`。不要把提示词或凭据写入日志。
 
 目录安装会保留 `roles.json`、`agents.json`、`experts.json`、`clado-role.json`，以及 `agents/`、`roles/`、`experts/` 下的直接子文件（Markdown 和 JSON）。脚本放到 `scripts/` 或 `hooks/`，不要使用符号链接。旧包缺文件时请重新安装。v1 显示已安装后无需再次启用，原地更新与回滚仅支持 v2。
+
+## 工作副本组件 · 0.7 预览
+
+需要把组件保存到画布时，在 v2 清单的 `canvasBlocks` 数组里添加以下条目。还需要在包内提供对应的渲染文件。
+
+```json
+{
+  "id": "survey",
+  "schemaVersion": 1,
+  "renderer": "views/survey.html",
+  "propsSchema": {
+    "type": "object",
+    "properties": {
+      "caption": { "type": "string", "maxLength": 80 }
+    },
+    "additionalProperties": false
+  },
+  "defaults": { "caption": "反馈" },
+  "anchors": ["option"],
+  "snapshot": ["png"],
+  "summary": true
+}
+```
+
+1. 渲染文件路径必须在插件包内。设置 `additionalProperties: false`，用声明的属性规则校验默认值。保存的版本要与属性规则版本匹配。
+2. 使用一次性握手和实例端口。沙盒仅允许脚本运行，保持同源访问与网络连接禁用。
+3. 只对当前实例、当前版本提出 `element.patch`。收到 `commit` 后再记录结果，`preview` 可能取消。
+4. 停用插件后检查原属性仍保留。给组件提供可单独阅读的降级正文，并核对离线导出。

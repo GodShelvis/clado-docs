@@ -1,6 +1,6 @@
 # 源码与模块地图
 
-从[当前版本发布包](https://registry.npmjs.org/cladogram/-/cladogram-0.6.1-beta.15.tgz)开始。改动一个界面时，先看对应模块及其数据入口。
+先用 `clado --version` 查当前版本。将 `npm pack cladogram@VERSION` 中的 `VERSION` 换成对应的已发布版本，解压后再沿着界面操作查找模块。
 
 ## 页面与组件
 
@@ -17,3 +17,7 @@
 ## 服务与扩展
 
 `src/server/workspace.js` 提供 HTTP 接口，`src/server/agent.js` 连接群聊与模型。插件清单经 `plugin-v2.js` 和 `plugins.js` 校验后再加载。外部插件使用[公开 SDK](/plugins/sdk)，不导入宿主的内部模块。
+
+## 0.7 预览的工作副本
+
+从 `src/server/assets/canvas-draft.js` 进入 `src/server/canvas-service.js` 和 `src/canvas`。分别核对临时预览、本机提交和磁盘输出。[对照不同版本](/guide/edit-canvas)。

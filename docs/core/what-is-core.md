@@ -22,3 +22,7 @@ project/
 ## 三种启动方式
 
 `clado start` 用于项目协作，`clado serve` 用于打开已有目录，`clado build` 用于导出静态 HTML。离线交付文件不会启动本机工作台、对话和插件服务。查看[命令速查](/reference/cli)。
+
+## 0.7 预览要多看一步
+
+工作副本可能比磁盘 Markdown 更新。发文件前[在两种视图中核对同一句话](/guide/edit-canvas)。要保留尚未同步的内容，先[验证私有库备份](/reference/recovery)。另行保管原项目文件与配置。

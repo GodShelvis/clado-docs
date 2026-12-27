@@ -1,6 +1,13 @@
 # Global and workspace settings
 
-On the home screen open the upper-left menu. On a canvas click the project name and select **打开设置**. Search to filter the navigation.
+On the home screen open the upper-left menu. On a canvas open the Clado menu and select **打开设置**. Search to filter the navigation.
+
+## Connect one expert first
+
+1. Open **AI 模型**. Pick a provider you already use. For a compatible endpoint, use the service URL and model ID provided by its operator. Put the key in the credentials field. Keep it out of chat, canvas text and screenshots.
+2. Save, choose an available default model and open a test workspace without private files. Check which model the lead inherits in **模型与上下文**.
+3. Ask “Restate the meeting time from this sentence, without tools. Meet at 09:00.” Check that the lead answers. This checks a basic request. It does not test tool access or file writes.
+4. If the request fails, check provider, endpoint, key and model ID. If chat works but an action fails, [check tool access](/en/ai/tools-and-permissions) before changing models.
 
 ![专家档案 / Expert profile](/images/team.png)
 
@@ -9,7 +16,7 @@ On the home screen open the upper-left menu. On a canvas click the project name 
 | Group | Pages | Purpose |
 |---|---|---|
 | System | General, Models | Appearance, preferences, providers and defaults |
-| Collaboration | Teams, Experts, Skills, Tools, Templates, Experience | Team templates, prompts, triggers and records |
+| Collaboration | Teams, Experts, Skills, Tools, Templates | Team templates, prompts, triggers and records |
 | Extensions | Plugins and marketplace, Permissions | Packages and default permissions |
 | Developer options | Bottom of sidebar | Advanced configuration and diagnostics |
 
@@ -26,3 +33,7 @@ Configure infinite context per model under **Settings → AI Models → Configur
 ## Workspace settings
 
 The chat gear opens the workbench. Manage the name, task handoff notifications and [memory scopes](/en/ai/memory-and-context) here.
+
+## Where did the experience library go?
+
+The 0.7 preview separates workspace memory and reusable expert experience. [Choose where to keep a fact or a method](/en/ai/memory-and-context).

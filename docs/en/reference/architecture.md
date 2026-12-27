@@ -1,6 +1,6 @@
 # Source and module map
 
-Start with the [published archive](https://registry.npmjs.org/cladogram/-/cladogram-0.6.1-beta.15.tgz). Trace a screen to its module and data entry point before changing it.
+Run `clado --version` and replace `VERSION` in `npm pack cladogram@VERSION` with the exact published version. Check the corresponding sources before following a UI action.
 
 ## Screens and components
 
@@ -17,3 +17,7 @@ Start with the [published archive](https://registry.npmjs.org/cladogram/-/cladog
 ## Services and extensions
 
 `src/server/workspace.js` serves HTTP. `src/server/agent.js` connects chat with the model runtime. Manifests pass through `plugin-v2.js` and `plugins.js`. External plugins use the [public SDK](/en/plugins/sdk) instead of importing internal host modules.
+
+## Working copies in the 0.7 preview
+
+Trace the local editor from `src/server/assets/canvas-draft.js` to `src/server/canvas-service.js` and `src/canvas`. Check preview, committed state and disk output separately. [See how to compare versions](/en/guide/edit-canvas).
